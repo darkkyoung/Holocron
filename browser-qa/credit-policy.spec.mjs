@@ -17,22 +17,22 @@ async function openEditor(page){
   await expect(async()=>{await page.getByRole('button',{name:'최신 값 확인'}).click();await expect(page.getByRole('status')).toContainText('다시 확인했습니다',{timeout:1000});}).toPass({timeout:15000});
 }
 async function preview(page,value){
-  await page.locator('#qaCredits').fill(String(value));
-  await page.locator('#qaCredits').locator('..').getByRole('button',{name:'변경 확인'}).click();
+  await page.locator('#guestFirst').fill(String(value));
+  await page.locator('#guestFirst').locator('..').getByRole('button',{name:'변경 확인'}).click();
   await expect(page.getByRole('region',{name:'저장 전 변경 확인'})).toBeVisible();
 }
 for(const width of [375,390,1440])test(`real Admin D1 preview cancel save ${width}`,async({page,context,browser},info)=>{
   await login(context);await page.setViewportSize({width,height:824});await openEditor(page);
-  const before=await dashboard(context),next=before.policy.values.qaCredits===5?6:5;
+  const before=await dashboard(context),next=before.policy.values.guestFirst===5?6:5;
   await preview(page,next);
-  await expect(page.getByRole('region',{name:'저장 전 변경 확인'})).toContainText(`${before.policy.values.qaCredits} → ${next}`);
+  await expect(page.getByRole('region',{name:'저장 전 변경 확인'})).toContainText(`${before.policy.values.guestFirst} → ${next}`);
   await page.screenshot({path:info.outputPath(`preview-${width}.png`),fullPage:true});
   await page.getByRole('button',{name:'취소',exact:true}).click();
   expect((await dashboard(context)).policy.version).toBe(before.policy.version);
   await preview(page,next);
   await page.getByRole('button',{name:'변경 저장',exact:true}).click();
   await expect(page.getByRole('status')).toContainText('저장 완료');
-  const after=await dashboard(context);expect(after.policy.version).toBe(before.policy.version+1);expect(after.policy.values.qaCredits).toBe(next);
+  const after=await dashboard(context);expect(after.policy.version).toBe(before.policy.version+1);expect(after.policy.values.guestFirst).toBe(next);
   await expect(page.getByRole('heading',{name:`현재 정책 · revision ${after.policy.version}`})).toBeVisible();
   await expect(page.getByText('월 경고 기준 도달',{exact:true})).toBeVisible();
   await expect(page.getByText(/상한.*30/).first()).toBeVisible();
@@ -47,7 +47,7 @@ test('real authentication, CSRF, validation and stale revision rejection',async(
   expect((await context.request.post(endpoint,{headers:{Origin:origin},data:{}})).status()).toBe(401);
   await page.goto('/admin/credit-policy');await expect(page).toHaveURL(/\/admin\/login$/);
   await login(context);await openEditor(page);const before=await dashboard(context);
-  const body={expectedVersion:before.policy.version,values:{...before.policy.values,qaCredits:8}};
+  const body={expectedVersion:before.policy.version,values:{...before.policy.values,guestFirst:8}};
   expect((await context.request.post(endpoint,{headers:{Origin:'https://invalid.example'},data:body})).status()).toBe(403);
   expect((await context.request.post(endpoint,{headers:{Origin:origin},data:{...body,values:{...body.values,monthlyWarningUsd:31}}})).status()).toBe(400);
   expect((await dashboard(context)).policy.version).toBe(before.policy.version);
@@ -55,8 +55,8 @@ test('real authentication, CSRF, validation and stale revision rejection',async(
   expect((await context.request.post(endpoint,{headers:{Origin:origin},data:body})).status()).toBe(200);
   await page.getByRole('button',{name:'변경 저장',exact:true}).click();
   await expect(page.getByRole('status')).toContainText('다른 관리자 작업');
-  expect((await dashboard(context)).policy.values.qaCredits).toBe(8);
-  await page.getByRole('button',{name:'최신 값 확인'}).click();await expect(page.locator('#qaCredits')).toHaveValue('8');
+  expect((await dashboard(context)).policy.values.guestFirst).toBe(8);
+  await page.getByRole('button',{name:'최신 값 확인'}).click();await expect(page.locator('#guestFirst')).toHaveValue('8');
 });
 test('stale quote refresh requires a second deliberate action (mock transport)',async({page})=>{
   const api=await openAssistant(page);let credit={...account};
@@ -89,5 +89,5 @@ test('monthly warning and lower limit display from actual saved D1 policy',async
 });
 test('Full Draft direct local API request rejected before generation',async({context})=>{
   const response=await context.request.post('/api/assistant/generate',{headers:{Origin:origin},data:{requestId:crypto.randomUUID(),mode:'script',receipt:'synthetic-invalid-receipt',selectedStoryIds:['s0'],instructions:'',includeDraft:true,policyVersion:1}});
-  expect(response.status()).toBe(400);expect((await response.json()).error.code).toBe('INVALID_REQUEST');
+  expect(response.status()).toBe(503);expect((await response.json()).error.code).toBe('ASSISTANT_UNAVAILABLE');
 });

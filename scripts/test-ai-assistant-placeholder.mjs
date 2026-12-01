@@ -27,7 +27,7 @@ assert.match(assistant, /COMING SOON/, 'the dialog clearly marks the placeholder
 assert.match(assistant, /if\(enabled\)return <AssistantOverlay/, 'enabled entry opens the shared conversation overlay');
 assert.match(newsroom, /assistantEnabled=false/, 'launcher fails closed without a server-owned flag');
 assert.match(await source('../app/page.tsx'), /assistantRetrievalConfig\(\)\.enabled/, 'the server passes its disabled-by-default flag');
-assert.match(await source('../app/assistant/page.tsx'), /enabled&&archive\?<AssistantWorkspace/, 'direct assistant access is gated server-side');
+assert.match(await source('../app/assistant/page.tsx'), /freeAssistantApproved&&assistantRetrievalConfig\(\)\.enabled\?<FreeAssistantWorkspace/, 'direct assistant access is gated server-side');
 assert.match(assistant, /AI 도우미는 준비 중입니다\./, 'the dialog says the assistant is not ready');
 assert.match(assistant, /DialogClose asChild[\s\S]*?닫기/, 'the dialog has a labelled close button');
 assert.match(assistant, /showCloseButton=\{false\}/, 'the visible close control has a Korean label');

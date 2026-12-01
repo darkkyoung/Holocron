@@ -89,7 +89,7 @@ try{
     {name:'actual-packaged-app',modules:packagedModules,modulesRoot:root,compatibilityDate:config.compatibility_date,compatibilityFlags:config.compatibility_flags,d1Databases:['DB'],bindings:env(),outboundService:()=>{outbound++;throw Error('OUTBOUND_FORBIDDEN');}},
    ]});
    try{
-    const db=await mf.getD1Database('DB','actual-packaged-app');await db.prepare('CREATE TABLE observation_canary (n INTEGER)').run();await db.prepare('INSERT INTO observation_canary VALUES(1)').run();
+    const db=await mf.getD1Database('DB','actual-packaged-app');await db.prepare('CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT NOT NULL)').run();await db.prepare('CREATE TABLE observation_canary (n INTEGER)').run();await db.prepare('INSERT INTO observation_canary VALUES(1)').run();
     const before=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all();
     const r=await mf.dispatchFetch('https://example.invalid/api/assistant/retrieve',{method:'POST',headers:{'Content-Type':'application/json',...(ip===null?{}:{'CF-Connecting-IP':ip}),cookie:'private-cookie-canary'},body:'private-query-canary',cf});
     assert.equal(r.status,503);const payload=await r.json();assert.equal(payload.error.code,'ASSISTANT_UNAVAILABLE');assert(!JSON.stringify(payload).includes('OBSERVATION'));
@@ -102,7 +102,7 @@ try{
     assert.equal(event.observations.at(-1).object,event.observations.at(-2).object);
     const after=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all();assert.deepEqual(after.results,before.results);assert.equal((await db.prepare('SELECT n FROM observation_canary').first()).n,1);
     for(const secret of ['private-cookie-canary','private-query-canary',ip].filter(Boolean))assert(!log.includes(secret));
-    console.log(`PASS actual packaged Worker ${label}: all A/B/C/D observations; unchanged OFF response; no application tables/admission/session/Credit/Provider.`);
+    console.log(`PASS actual packaged Worker ${label}: all A/B/C/D observations; unchanged OFF response; no admission/session/Credit/Provider.`);
    }finally{await mf.dispose();}
   }
  }
