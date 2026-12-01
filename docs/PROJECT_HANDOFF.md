@@ -26,7 +26,7 @@
 | 3-E | `51697fddd632e161ddd494ec7fa2588c2231a002` | [운영 QA·105경기 수치 비교·실환경 차단 항목](racing/9R_PHASE3E_OPERATIONAL_QA.md) | [#8](https://github.com/darkkyoung/Holocron/pull/8) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/45015452906) |
 | 3-F | `673305d12b88d457c171e177117f2abe87e43955` | [FINAL 시계와 다시보기 커서 분리·버전별 키 복원](racing/9R_PHASE3F_HARDENING.md) | [#9](https://github.com/darkkyoung/Holocron/pull/9) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/45017083522) |
 | 4-A | `36a58763bbae925c0c9b2b135fe3d03ea4962d90` | [무료 AI·정지·운영 기준선 분석](operations/PHASE_4A_FREE_AI.md) | [#10](https://github.com/darkkyoung/Holocron/pull/10) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/46579533986) |
-| **4-B** | [현재 브랜치 HEAD](https://github.com/darkkyoung/Holocron/commits/feature/racing-private-premiere/) | [사전 생성형 Private Alpha·QA·출시 후보 분리](racing/PHASE_4B_PREMIERE.md) | [Draft PR #11](https://github.com/darkkyoung/Holocron/pull/11) · [최종 SHA별 CI](https://github.com/darkkyoung/Holocron/pull/11/checks) |
+| **4-B** | [`159f8709ea00f9f2d0578e5942074dea6d13d8d2`](https://github.com/darkkyoung/Holocron/commit/159f8709ea00f9f2d0578e5942074dea6d13d8d2) | [사전 생성형 Private Alpha·QA·출시 후보 분리](racing/PHASE_4B_PREMIERE.md) | [Draft PR #11](https://github.com/darkkyoung/Holocron/pull/11) · [구현 CI](https://github.com/darkkyoung/Holocron/actions/runs/46582554245) · [최종 SHA별 CI](https://github.com/darkkyoung/Holocron/pull/11/checks) |
 
 4-B의 변경 기준은 #10이다. #11의 최종 SHA와 실행 번호는 PR 본문에도 기록한다. 행을 추가할 때 이전 단계의 해시와 실행 링크를 보존한다.
 
