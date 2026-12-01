@@ -1,0 +1,26 @@
+name: Phase 4-A isolated free AI
+on:
+  pull_request:
+    branches: [fix/racing-phase3f-release-hardening]
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: pnpm/action-setup@v4
+        with: {version: 11.25.0}
+      - run: pnpm install --frozen-lockfile
+      - run: npm ci --prefix prototypes/galactic-racing-v2 --ignore-scripts
+      - run: node --import ./scripts/sites-env.mjs scripts/test-free-ai-phase4a.mjs
+      - run: |
+          for suite in news-work news-explorer works quiz google-account guest-rewards credit-foundation credit-policy-ui assistant-refund-safety backup ai-placeholder; do
+            pnpm "test:$suite"
+          done
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm lint
+      - run: pnpm build
