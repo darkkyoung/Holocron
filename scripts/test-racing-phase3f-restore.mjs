@@ -27,7 +27,7 @@ async function attach(root){
  env={RACING_ISOLATED_DB:db,RACING_PRIVATE_OBJECTS:await runtime.getR2Bucket('VAULT'),RACING_SEAL_KEY:legacy};
 }
 async function service(role){
- return domain.racingService({db,key:await priv.keyFor(env),artifacts:priv.objects(env),now:()=>now,role:()=>role,entropy:async ref=>c.digest(ref)});
+ return domain.racingService({generationPolicy:'strict-scheduled-start-v1',db,key:await priv.keyFor(env),artifacts:priv.objects(env),now:()=>now,role:()=>role,entropy:async ref=>c.digest(ref)});
 }
 async function finish(id,time){
  now=time;

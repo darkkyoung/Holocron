@@ -1,4 +1,7 @@
 import {env} from 'cloudflare:workers';
-import {gateway,type SnapshotReader} from '@/lib/racing-broadcast/gateway';
+import {getAdminSession} from '@/lib/admin/session';
+import {gateway,policy,type SnapshotReader} from '@/lib/racing-broadcast/gateway';
 export const dynamic='force-dynamic';
-export function GET(req:Request){return gateway(req,(env as unknown as {RACING_BROADCAST_READER?:SnapshotReader}).RACING_BROADCAST_READER);}
+export async function GET(req:Request){
+ if(!await getAdminSession())return Response.json({phase:'COMING_SOON'},{status:403,headers:policy});
+ return gateway(req,(env as unknown as {RACING_BROADCAST_READER?:SnapshotReader}).RACING_BROADCAST_READER);}

@@ -11,15 +11,17 @@ const bounds=MAIN_SAMPLES.reduce((b,[x,z])=>[Math.min(b[0],x),Math.min(b[1],z),M
 const phases:Record<string,string>={GRID:'예선 최종 그리드',PRESHOW:'본경기 프리쇼',RACE:'본경기',FINAL:'공식 최종 순위',FINISH:'완주 · 잠정 순위',WAITING:'공식 기록을 준비하고 있습니다',OFFLINE:'아직 시작한 경기가 없습니다',SCHEDULED:'방송 예정',UNAVAILABLE:'방송 중지','QUALIFYING INTRO':'퀄리파잉 프리쇼','PODIUM overview':'포디엄 입장','PODIUM third':'3위 입장','PODIUM second':'2위 입장','PODIUM first':'우승자 입장','PODIUM winner':'우승자 소개','PODIUM celebration':'포디엄 축하','PODIUM final':'시상식','PODIUM alert':'포디엄 조사 중','PODIUM evidence':'조사 증거 공개','PODIUM verdict':'실격 및 순위 재분류'};
 const format=(ms:number)=>[Math.floor(Math.abs(ms)/60000),String(Math.floor(Math.abs(ms)/1000)%60).padStart(2,'0')].join(':');
 export default function Viewer(){
+ const [accessEnded,endAccess]=useState(false);
  const [archive,setArchive]=useState<{race:string;start:number}[]>([]);
- useEffect(()=>{const abort=new AbortController();fetch('/api/racing/watch?archive=1',{cache:'no-store',credentials:'omit',signal:abort.signal}).then(async r=>{if(r.ok){const v=await r.json() as {races?:{race:string;start:number}[]};setArchive(v.races??[]);}}).catch(()=>{});return ()=>abort.abort();},[]);
+ useEffect(()=>{const abort=new AbortController();fetch('/api/racing/watch?archive=1',{cache:'no-store',credentials:'same-origin',signal:abort.signal}).then(async r=>{if(r.ok){const v=await r.json() as {races?:{race:string;start:number}[]};setArchive(v.races??[]);}}).catch(()=>{});return ()=>abort.abort();},[]);
  const [view,set]=useState<View>({phase:'WAITING',riders:[]}),[replay,seek]=useState<number|null>(null),[paused,pause]=useState(false),[lost,offline]=useState(false);
  useEffect(()=>{
   const q=new URLSearchParams(location.search),race=q.get('race');let timer:ReturnType<typeof setTimeout>,closed=false;const abort=new AbortController(),anchor=performance.now();
   async function update(){
    try{const params=new URLSearchParams();if(race)params.set('race',race);
     if(replay!==null)params.set('offset',String(Math.min(view.replayEnd??replay,replay+(paused?0:Math.floor(performance.now()-anchor)))));
-    const response=await fetch('/api/racing/watch?'+params,{cache:'no-store',credentials:'omit',signal:abort.signal});
+    const response=await fetch('/api/racing/watch?'+params,{cache:'no-store',credentials:'same-origin',signal:abort.signal});
+    if(response.status===403||response.status===401){if(!closed)endAccess(true);return;}
     if(!response.ok)throw Error('unavailable');
     const v=await response.json() as View;if(!closed){set(v);offline(false);}
    }catch{if(!closed)offline(true);}
@@ -31,6 +33,7 @@ export default function Viewer(){
  const shown=replay===null&&held&&held.race===view.race?held:view;
  const displayMs=replay===null?shown.offset:shown.replayCursor;
  const names=new Map(shown.entries?.map(e=>[e.slot,e])),ordered=[...(shown.riders??[])].sort((a,b)=>(a.rank??99)-(b.rank??99));
+ if(accessEnded)return <p>COMING SOON · 비공개 Alpha 관람 세션이 종료되었습니다.</p>;
  return <section className="race-watch"><header><b>{replay===null?'공식 방송':'다시보기'}</b><strong data-testid="phase">{phases[shown.phase]??shown.phase}</strong>{displayMs!==undefined&&<time aria-label={replay===null?'방송 경과 시간':'다시보기 위치 시간'}>{displayMs<0?'−':''}{format(displayMs)}</time>}</header>
  {lost&&<p role="status">연결을 기다리는 중입니다. 복귀하면 서버 방송 시점에 맞춥니다.</p>}
  <LiveStage view={shown} map={<svg role="img" aria-label="베스퍼 서킷 실시간 위치" viewBox={[bounds[0]-22,bounds[1]-22,bounds[2]-bounds[0]+44,bounds[3]-bounds[1]+44].join(' ')}><polyline points={course}/><polyline points={branch}/>{ordered.filter(r=>r.x!==undefined).map(r=><g key={r.slot}><circle cx={r.x} cy={r.z} r={shown.cue?.slot===r.slot?9:6} fill={names.get(r.slot)?.color??'white'}/><title>{names.get(r.slot)?.name}</title></g>)}</svg>}/>

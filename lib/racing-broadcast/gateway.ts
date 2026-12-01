@@ -1,7 +1,7 @@
 // Public application capability: only a private snapshot-service binding.
 // No client credentials, debug headers, caller clock or host go to the reader.
 export interface SnapshotReader {fetch(request:Request):Promise<Response>}
-export const policy={'Cache-Control':'private, no-store, max-age=0','CDN-Cache-Control':'no-store','Cloudflare-CDN-Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+export const policy={'Vary':'Cookie','Cache-Control':'private, no-store, max-age=0','CDN-Cache-Control':'no-store','Cloudflare-CDN-Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 export async function gateway(req:Request,reader?:SnapshotReader){
  if(req.method!=='GET'||req.headers.has('upgrade'))return Response.json({error:'UNSUPPORTED'},{status:405,headers:policy});
  if(!reader)return Response.json({phase:'UNAVAILABLE'},{status:503,headers:policy});
