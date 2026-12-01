@@ -1,0 +1,44 @@
+# HOLOCRON 프로젝트 인계
+
+**2026-12-01 KST · Phase 4-B · 격리 구현 기준.** 새 채팅에서는 이 문서 → [개발일지](DEVLOG.md) → 아래 최신 PR의 HEAD와 Checks 순으로 확인한다. 날짜가 오래된 문서의 ‘현재’와 ‘출시 완료’는 그 문서가 작성된 시점의 상태를 뜻한다.
+
+## 제품과 운영 상태
+
+| 영역 | 확정 정책 및 구현 | 공개 전 남은 결정 |
+| --- | --- | --- |
+| HOLOCRON 본체 | 스타워즈 뉴스를 수집·분류하고 관련 보도를 묶어 보여주는 뉴스 아카이브가 메인이다. 작품·퀴즈·계정·Credit 획득을 유지한다. | 12/03 통합 QA, 12/04 담당자 GO/NO-GO, 12/07 목표. 본체 후보를 별도 검증한다. |
+| AI | 일반 채팅·뉴스 Q&A·재생성 무료. 비회원 3회/KST 일, 회원 개인 일일 상한 없음. 뉴스 검색은 별도 무료. 관리자 회원별 조회·기간 정지·해제·이력. 기존 정지·속도·동시성·월 비용 보호 유지. | 실제 Provider·공개 OFF. 이용 허가·비용·복원 및 실환경 검증 필요. 플래너 비공개. |
+| Credit | 잔액·원장·미결 거래·과거 환불 보존. 신규 소비처는 향후 Racing 전용이다. | 예측·후원·정산은 후속. 지금은 배팅·차감 없음. |
+| Racing | 본체와 별도 출시. v0.14, 8명, 기본 10랩. 관리자 전용 Private Alpha에서 사전 봉인한 기록을 20:00 예선, 20:58 프리쇼, 21:00 본경기(KST)에 재생한다. | 일반 관람은 COMING SOON. 격리 웹 QA → 승인된 스테이징 Alpha → 공개 Beta → 정규 시즌 순서다. |
+
+원격 main 확인값은 `93646c066aaf8a33f1a7c062f8404dd7cd7b211e`이다. 아래 PR은 main 위에 순차로 쌓인 별도 개발선이다. 체크 통과는 그 SHA에서 해당 테스트가 실행됐다는 뜻이다. 운영 적용 여부는 배포 기록에서 별도로 확인한다.
+
+## 개발 이력과 검증 위치
+
+뉴스 수집·편집·공개 아카이브, 작품 연동과 퀴즈, 계정·보상·원장·백업 기반의 과거 결정은 [기존 개발일지](DEVLOG.md), [계정·Credit 설계](ACCOUNT_CREDIT_DESIGN.md), [백업·복원](BACKUP_RESTORE.md)에 있다. 프로토타입의 룰·시뮬레이터·3D 카메라·HUD·궁극기는 [Racing 설계](RACING_DESIGN.md)와 [v0.14 측정](racing/9R_V014_MEASURED_QA.md)에 있다.
+
+| 단계 | 검증 HEAD | 변경과 상세 근거 | PR / CI |
+| --- | --- | --- | --- |
+| 3-A | `aa25e02b8055302bab3a39461e4967ca87784679` | [격리 시즌·봉인·엔진·불변 기록](racing/9R_PHASE3A_QA.md) | [#4](https://github.com/darkkyoung/Holocron/pull/4) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/44445182819) |
+| 3-B | `c761cc1cf7a02f32500e0548c7acadaa1a724087` | [관리자 역할·주간/미니 시즌](racing/9R_PHASE3B_ADMIN.md) | [#5](https://github.com/darkkyoung/Holocron/pull/5) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/44452421685) |
+| 3-C | `edd322ab91a9f0e2ad24ba469b85fd2c107129dd` | [사설 runner/reader·시각별 방송 데이터](racing/9R_PHASE3C_QA.md) | [#6](https://github.com/darkkyoung/Holocron/pull/6) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/44523362096) |
+| 3-D | `c94ad47abeb772f1549ae4cbe8ea28e94fe2f5cc` | [WebGL·HUD·수동/자동 카메라](racing/9R_PHASE3D_LIVE_WEBGL.md) | [#7](https://github.com/darkkyoung/Holocron/pull/7) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/45010896235) |
+| 3-E | `51697fddd632e161ddd494ec7fa2588c2231a002` | [운영 QA·105경기 수치 비교·실환경 차단 항목](racing/9R_PHASE3E_OPERATIONAL_QA.md) | [#8](https://github.com/darkkyoung/Holocron/pull/8) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/45015452906) |
+| 3-F | `673305d12b88d457c171e177117f2abe87e43955` | [FINAL 시계와 다시보기 커서 분리·버전별 키 복원](racing/9R_PHASE3F_HARDENING.md) | [#9](https://github.com/darkkyoung/Holocron/pull/9) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/45017083522) |
+| 4-A | `36a58763bbae925c0c9b2b135fe3d03ea4962d90` | [무료 AI·정지·운영 기준선 분석](operations/PHASE_4A_FREE_AI.md) | [#10](https://github.com/darkkyoung/Holocron/pull/10) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/46579533986) |
+| **4-B** | [현재 브랜치 HEAD](https://github.com/darkkyoung/Holocron/commits/feature/racing-private-premiere/) | [사전 생성형 Private Alpha·QA·출시 후보 분리](racing/PHASE_4B_PREMIERE.md) | [Draft PR #11](https://github.com/darkkyoung/Holocron/pull/11) · [최종 SHA별 CI](https://github.com/darkkyoung/Holocron/pull/11/checks) |
+
+4-B의 변경 기준은 #10이다. #11의 최종 SHA와 실행 번호는 PR 본문에도 기록한다. 행을 추가할 때 이전 단계의 해시와 실행 링크를 보존한다.
+
+## 운영 증거와 격리 증거의 경계
+
+- 실제 운영에 대해 이전 조사에서 확인·보고한 기준은 Sites v97 / 환경 66, AI OFF 및 v10/0020 백업이다. 11/24 백업 검증 요약은 16개 데이터셋·3,087행, Wallet 155개, Ledger 489건이다. 이번 단계에서 운영 원본을 열거나 현재 journal을 입증하지 않았다.
+- 소스의 exporter는 v12/0022를 선언한다. Sites는 대기 migration을 Worker보다 먼저 적용하는 배포 경로가 있다. 0020 또는 0021 운영 DB에 이 개발선 전체를 그대로 배포하면 DB 무변경을 보장할 수 없다. [배포 절차](DEPLOYMENT.md) · [버전별 판정](operations/PHASE_4A_FREE_AI.md)
+- Racing 전용 D1/R2와 서명 기여값, 사설 reader는 격리 fixture에서 검증했다. 호스팅 구성은 본체 D1과 R2 미지정을 나타낸다. 독립 스테이징 자원·권한·실제 GPU/휴대폰·CDN·클라우드 Worker 성능은 미검증이다. 운영 키, 원본, 회원별 기록은 인계 문서에 저장하지 않는다.
+
+## 다음 작업과 권한
+
+1. **본체** — 실제 설치 journal·트리거·최신 전체 복원·미결 원장을 별도 감사에서 확인한다. 확인한 운영 소스에 뉴스 중심 변경만 얹은 후보를 비교한다. AI OFF, Racing COMING SOON을 유지한 후보로 12/03 QA를 진행한다.
+2. **Racing** — 독립 스테이징, 사설 reader 경계, 복구 가능한 키와 서명 기여값 공급, 배포·롤백 담당자를 승인받은 뒤 Private Alpha를 리허설한다. 관리자 세션, KST 공개 경계, 미준비 경기, 실제 단말과 동시 관람을 검증한다. Beta·정규 시즌은 별도 결정이다.
+3. **AI** — Provider 계약과 단가, 지출 상한, 관리자 정지·비용 예약 복원, 익명 edge 식별을 확인한다. [관리자가 조정할 항목과 고정 제품 정책](racing/PHASE_4B_PREMIERE.md#ai-보호값) 참조.
+4. **작업 권한** — 사용자가 지정한 범위의 격리 구현·합성 테스트·Draft PR만 수행한다. main/기존 PR 병합, Production·운영 D1/Migration·Wallet/Ledger·실제 Cron·Secret·환경 변경, 실제 AI 호출은 별도 명시 승인 전 금지한다. 출시 GO는 담당자가 결정한다.

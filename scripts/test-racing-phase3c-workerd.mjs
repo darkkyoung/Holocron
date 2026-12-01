@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url),wr=require('wrangler'),dep=createRequire(require.resolve('wrangler')),{Miniflare}=dep('miniflare');
 async function bundle(contents){return (await dep('esbuild').build({bundle:true,format:'esm',target:'es2022',write:false,stdin:{contents,resolveDir:process.cwd(),loader:'ts'}})).outputFiles[0].text;}
 const runner=await bundle(`import {wake} from './lib/racing-broadcast/runner';import {racingOperations} from './lib/racing/phase3a/operations';import {keyFor} from './lib/racing-broadcast/private';
-export default {async fetch(r,e){const t=Number(r.headers.get('qa-time'));if(new URL(r.url).pathname==='/seal'){await racingOperations({db:e.RACING_ISOLATED_DB,key:await keyFor(e),now:()=>t,role:()=>'scheduler'}).createRegular('2026-12-07');}else{await wake(e,()=>t);}return new Response('ok');}}`);
+export default {async fetch(r,e){const t=Number(r.headers.get('qa-time'));if(new URL(r.url).pathname==='/seal'){await racingOperations({generationPolicy:'strict-scheduled-start-v1',db:e.RACING_ISOLATED_DB,key:await keyFor(e),now:()=>t,role:()=>'scheduler'}).createRegular('2026-12-07');}else{await wake(e,()=>t);}return new Response('ok');}}`);
 const reader=await bundle(`import {watch} from './lib/racing-broadcast/http';export default {fetch(r,e){return watch(r,e,()=>Number(r.headers.get('qa-time')));}}`);
 const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
 const measure=process.argv.includes('--resources'), resources=[];

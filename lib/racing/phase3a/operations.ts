@@ -1,3 +1,4 @@
+import {PREMIERE,type GenerationPolicy} from './generation-window';
 import type {SealKey} from './keyring';
 import {RacingRepository} from './repository';
 import {authorize,clock,mondaySchedule,roster,SCORING,type Role} from './domain';
@@ -5,7 +6,7 @@ import {canonical,digest,encrypt,secret} from './crypto';
 import {descriptor} from './engine';
 import {SOURCE_HASH} from './source-manifest';
 
-export function racingOperations(d:{db:D1Database;key:SealKey;now:()=>number;role:()=>Role},
+export function racingOperations(d:{generationPolicy?:GenerationPolicy;db:D1Database;key:SealKey;now:()=>number;role:()=>Role},
  write:(statements:D1PreparedStatement[],command:string,target:string)=>Promise<unknown> = s=>d.db.batch(s)){
  const repo=new RacingRepository(d.db),now=()=>clock(d.now());
  async function createRegular(monday:string,laps=10){
@@ -41,8 +42,11 @@ export function racingOperations(d:{db:D1Database;key:SealKey;now:()=>number;rol
     return {slotId:slots[i].id,participantId:id,name:profile?.display_name??fallback!.name,bio:profile?.bio??'',revision:profile?.revision??0};
    }));
   }
-  const manifest=canonical({id,kind:monday?'regular':'custom',timezone:'Asia/Seoul',schedule,...(entrants?{participantContract:'engine-slot-map-v1',entrants}:{}),roster:roster(),engine,sourceHash:SOURCE_HASH,scoring:SCORING,entropyPolicy:'isolated-external-v1',generationPolicy:'strict-scheduled-start-v1'});
-  const inputHash=await digest(manifest),previous=await repo.season(id);
+  const previous=await repo.season(id);
+  // Replaying an old seal command must reproduce its original manifest and commitments.
+  const generationPolicy=previous?JSON.parse(previous.manifest).generationPolicy:d.generationPolicy??PREMIERE;
+  const manifest=canonical({id,kind:monday?'regular':'custom',timezone:'Asia/Seoul',schedule,...(entrants?{participantContract:'engine-slot-map-v1',entrants}:{}),roster:roster(),engine,sourceHash:SOURCE_HASH,scoring:SCORING,entropyPolicy:'isolated-external-v1',generationPolicy});
+  const inputHash=await digest(manifest);
   if(previous){if(previous.input_hash!==inputHash)throw Error('SEASON_CONFLICT');return id;}
   if(at>=schedule[0].qualifyingAt)throw Error('SEAL_DEADLINE');
   const statements=[repo.statement('INSERT OR IGNORE INTO racing_seasons(id,monday,manifest,input_hash,created_at) VALUES(?,?,?,?,?)',id,monday,manifest,inputHash,at),repo.guard('(SELECT input_hash FROM racing_seasons WHERE id=?)=?',id,inputHash)];

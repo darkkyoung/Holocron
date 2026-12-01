@@ -1,3 +1,4 @@
+import {generationWindow,PREMIERE,STRICT,QUALIFYING_LEAD,MAIN_LEAD,type GenerationPolicy} from './generation-window';
 import type {SealKey} from './keyring';
 import {racingOperations} from './operations';
 import {RacingRepository,type GenerationRow} from './repository';
@@ -11,7 +12,7 @@ import type {Meeting} from '../v2/types';
 // clock, keys, entropy or object stores. Phase 3-B will provide authenticated adapters.
 export interface PrivateArtifacts {put(hash:string,ciphertext:string):Promise<void>;get(hash:string):Promise<string>}
 export type GenerationMark='job-started'|'seed-verified'|'engine-finished'|'encrypted'|'stored'|'verified'|'committed';
-export interface Dependencies {mark?:(stage:Stage,name:GenerationMark)=>void;db:D1Database;key:SealKey;artifacts:PrivateArtifacts;now:()=>number;role:()=>Role;entropy:(reference:string)=>Promise<string>}
+export interface Dependencies {generationPolicy?:GenerationPolicy;mark?:(stage:Stage,name:GenerationMark)=>void;db:D1Database;key:SealKey;artifacts:PrivateArtifacts;now:()=>number;role:()=>Role;entropy:(reference:string)=>Promise<string>}
 export function racingService(d:Dependencies){
  const repo=new RacingRepository(d.db);
  const now=()=>clock(d.now());
@@ -30,13 +31,14 @@ export function racingService(d:Dependencies){
   if(['CANCELLED','QUARANTINED'].includes(race.state))throw Error('RACE_UNAVAILABLE');
   const g=await repo.generation(id,stage);if(!g)throw Error('NOT_FOUND');
   if(g.state==='READY')return {hash:g.output_hash};
-  if(at<(stage==='qualifying'?race.qualifying_at:race.starts_at))throw Error('NOT_DUE');
-  if(stage==='qualifying'&&at>=race.starts_at)throw Error('QUALIFYING_MISSED');
-  const q=await repo.generation(id,'qualifying');
-  if(stage==='main'&&q?.state!=='READY')throw Error('GRID_NOT_READY');
   const season=await repo.season(race.season_id);if(!season)throw Error('NOT_FOUND');
   const manifest=JSON.parse(season.manifest);
   if(await digest(season.manifest)!==season.input_hash||canonical(manifest.engine)!==canonical(await descriptor(manifest.engine.laps))||manifest.sourceHash!==SOURCE_HASH)throw Error('ENGINE_MISMATCH');
+  const window=generationWindow(manifest.generationPolicy,stage,race);
+  if(at<window.opens)throw Error('NOT_DUE');
+  if(at>=window.closes)throw Error(manifest.generationPolicy===PREMIERE?'PREPARATION_MISSED':'QUALIFYING_MISSED');
+  const q=await repo.generation(id,'qualifying');
+  if(stage==='main'&&q?.state!=='READY')throw Error('GRID_NOT_READY');
   const owner=crypto.randomUUID();if(!await repo.claim(id,stage,owner,at))throw Error('IN_PROGRESS');
   try{
    if(stage==='main'&&race.state==='SEALED')await repo.transition(race,'GENERATING','generator',at);
@@ -62,6 +64,7 @@ export function racingService(d:Dependencies){
    if(await digest(await decrypt(d.key,await d.artifacts.get(hash),hash))!==hash)throw Error('ARTIFACT_HASH_MISMATCH');
    d.mark?.(stage,'verified');
    const finished=now();
+   if(manifest.generationPolicy===PREMIERE&&finished>=window.closes)throw Error('PREPARATION_MISSED');
    const statements=[repo.statement("UPDATE racing_generations SET state='READY',output_hash=?,output_ref=? WHERE race_id=? AND stage=? AND owner=? AND state='GENERATING' AND lease_until>?",hash,hash,id,stage,owner,finished),repo.guard('changes()=1')];
    if(stage==='main'){
     const meeting=output as Meeting;
@@ -77,14 +80,23 @@ export function racingService(d:Dependencies){
  }
  async function dueWork(){
   authorize(d.role(),'scheduler');const at=now();
-  const rows=await repo.statement(`SELECT g.race_id AS raceId,g.stage,
-   CASE WHEN g.stage='qualifying' THEN r.qualifying_at ELSE r.starts_at END AS dueAt
-   FROM racing_generations g JOIN racing_races r ON r.id=g.race_id
-   WHERE r.state IN ('SEALED','GENERATING') AND
-   (g.state IN ('SEALED','FAILED') OR (g.state='GENERATING' AND g.lease_until<=?)) AND
-   ((g.stage='qualifying' AND r.qualifying_at<=? AND r.starts_at>?) OR
-   (g.stage='main' AND r.starts_at<=? AND EXISTS(SELECT 1 FROM racing_generations q WHERE q.race_id=r.id AND q.stage='qualifying' AND q.state='READY')))
-   ORDER BY dueAt,g.race_id LIMIT 14`,at,at,at,at).all<{raceId:string;stage:Stage;dueAt:number}>();
+  const rows=await repo.statement(`WITH pending AS (
+    SELECT g.race_id AS raceId,g.stage,r.qualifying_at,r.starts_at,
+      json_extract(s.manifest,'$.generationPolicy') AS policy
+    FROM racing_generations g JOIN racing_races r ON r.id=g.race_id
+    JOIN racing_seasons s ON s.id=r.season_id
+    WHERE r.state IN ('SEALED','GENERATING') AND
+      (g.state IN ('SEALED','FAILED') OR (g.state='GENERATING' AND g.lease_until<=?1))
+   ), windows AS (
+    SELECT *, CASE WHEN stage='qualifying' THEN qualifying_at ELSE starts_at END -
+      CASE WHEN policy<>?2 THEN 0 WHEN stage='qualifying' THEN ?3 ELSE ?4 END AS dueAt
+    FROM pending WHERE policy IN (?2,?5)
+   ) SELECT raceId,stage,dueAt FROM windows WHERE dueAt<=?1
+    AND (stage<>'qualifying' OR ?1<CASE WHEN policy=?2 THEN qualifying_at ELSE starts_at END)
+    AND (stage<>'main' OR ((policy<>?2 OR ?1<starts_at) AND
+      (EXISTS(SELECT 1 FROM racing_generations q WHERE q.race_id=raceId AND q.stage='qualifying' AND q.state='READY')
+       OR (policy=?2 AND ?1<qualifying_at AND EXISTS(SELECT 1 FROM pending q WHERE q.raceId=windows.raceId AND q.stage='qualifying')))))
+    ORDER BY dueAt,raceId LIMIT 14`,at,PREMIERE,QUALIFYING_LEAD,MAIN_LEAD,STRICT).all<{raceId:string;stage:Stage;dueAt:number}>();
   return rows.results;
  }
  return {...racingOperations(d),generate,dueWork};

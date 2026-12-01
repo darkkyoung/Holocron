@@ -1,5 +1,11 @@
 # HOLOCRON Product Specification
 
+## 2026-12-01 · 현재 제품 정책
+
+스타워즈 뉴스 아카이브가 메인이다. 작품·퀴즈·계정과 Credit 획득·원장을 유지한다. AI 일반 채팅·뉴스 Q&A·재생성은 무료이며, 비회원 3회/KST 일·회원 일일 무제한·관리자 기간 정지를 적용한다. 뉴스 검색은 별도 무료다. 실제 Provider 연결과 공개는 승인 전까지 OFF다. 플래너는 비공개다. 과거 AI 결제·공개 범위는 아래 날짜별 기록으로 남긴다.
+
+Racing은 별도 출시한다. 관리자 Private Alpha에서 사전 생성된 3D Premiere를 검증한 후 공개 Beta, 정규 시즌으로 진행한다. 미래의 신규 Credit 소비처는 Racing 전용이며 예측·후원·정산은 후속이다. [현행 근거와 공개 범위](PROJECT_HANDOFF.md)
+
 ## 2026-10-28 — Final two-function MVP (canonical implementation, not Production acceptance)
 
 The current user-facing modes are **뉴스 Q&A** and **영상 구성안 플래너**. This checkpoint supersedes older output-contract descriptions below; historical evaluation records remain unchanged.

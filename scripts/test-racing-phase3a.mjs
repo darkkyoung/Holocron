@@ -38,7 +38,7 @@ try{
  let time=Date.parse('2026-12-06T00:00:00Z'),role='scheduler',failPut=false,entropy='a'.repeat(64);
  const key=await crypto.subtle.importKey('raw',new Uint8Array(32).fill(7),'AES-GCM',false,['encrypt','decrypt']);
  const artifacts={put:async(h,c)=>{if(failPut)throw Error('OBJECT_WRITE_FAILURE');try{await writeFile(join(directory,h),c,{flag:'wx'});}catch(e){if(e.code!=='EEXIST')throw e;}},get:h=>readFile(join(directory,h),'utf8')};
- const deps=()=>({db,key,artifacts,now:()=>time,role:()=>role,entropy:async()=>entropy});
+ const deps=()=>({generationPolicy:'strict-scheduled-start-v1',db,key,artifacts,now:()=>time,role:()=>role,entropy:async()=>entropy});
  let service=m('service').racingService(deps());
  role='viewer';await assert.rejects(service.createRegular('2026-12-07'),/FORBIDDEN/);role='scheduler';
  const ids=await Promise.all([service.createRegular('2026-12-07',1),service.createRegular('2026-12-07',1)]);assert.equal(ids[0],ids[1]);

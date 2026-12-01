@@ -17,7 +17,7 @@ try{
  const sql=await readFile('db/racing-phase3a/migrations/'+name+'.sql','utf8');await db.batch(wr.unstable_splitSqlQuery(sql).map(s=>db.prepare(s)));}
  const signer=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
  const env={RACING_ISOLATED_DB:db,RACING_PRIVATE_OBJECTS:bucket,RACING_BEACON:kv,RACING_SEAL_KEY:c.secret(),RACING_BEACON_PUBLIC_JWK:JSON.stringify(await crypto.subtle.exportKey('jwk',signer.publicKey))};
- const start=Date.parse('2026-12-07T12:00:00Z'),season=await ops.racingOperations({db,key:await priv.keyFor(env),now:()=>start-86400000,role:()=>'scheduler'}).createRegular('2026-12-07');
+ const start=Date.parse('2026-12-07T12:00:00Z'),season=await ops.racingOperations({generationPolicy:'strict-scheduled-start-v1',db,key:await priv.keyFor(env),now:()=>start-86400000,role:()=>'scheduler'}).createRegular('2026-12-07');
  const race=season+':R1';
  for(const stage of ['qualifying','main']){
   const ref='isolated-external-v1:'+race+':'+stage,value=c.secret();

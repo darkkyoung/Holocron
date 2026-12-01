@@ -47,7 +47,6 @@ export async function admitFree(db:D1Database,actor:FreeActor,id:string,now:numb
       ?8 + COALESCE((SELECT SUM(cost) FROM recent WHERE month=?9),0)
         + COALESCE((SELECT reserved_micros-reconciled_reserved_micros+actual_micros FROM assistant_monthly_costs WHERE month=?9),0)
       THEN 'budget'
-    WHEN (SELECT count(*) FROM recent WHERE at>=?4)>=40 THEN 'limit'
     WHEN (SELECT count(*) FROM recent WHERE lease>?3)>=3 THEN 'limit'
     WHEN ?5 IS NULL AND ((SELECT count(*) FROM recent WHERE network=?6 AND at>=?4)>=3
       OR (SELECT count(*) FROM recent WHERE browser=?7 AND at>=?4)>=3) THEN 'guest'

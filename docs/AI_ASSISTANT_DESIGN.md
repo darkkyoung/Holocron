@@ -1,5 +1,7 @@
 # Phase 9C — Grounded HOLOCRON AI Assistant
 
+**2026-12-01 현행 정책.** 일반 채팅·뉴스 Q&A·재생성 무료, 플래너 비공개, 실제 Provider OFF다. 아래 과거 차감 설계는 거래 복원 근거로 보존한다. [4-A 무료 계약](operations/PHASE_4A_FREE_AI.md) · [4-B 사용량·비용 보호값](racing/PHASE_4B_PREMIERE.md#ai-보호값)
+
 ## 2026-10-28 — Final two-function MVP (canonical implementation, not Production acceptance)
 
 The current user-facing modes are **뉴스 Q&A** and **영상 구성안 플래너**. This checkpoint supersedes older output-contract descriptions below; historical evaluation records remain unchanged.

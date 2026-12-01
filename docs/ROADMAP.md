@@ -1,5 +1,13 @@
 # HOLOCRON Roadmap
 
+## 2026-12-01 · 출시 경로
+
+1. 뉴스 중심 본체 후보의 운영 DB 버전·백업 복원·기존 서비스 회귀를 검토한다. 12/03 통합 QA, 12/04 GO/NO-GO, 12/07 출시 목표를 유지한다.
+2. Racing은 별도 관리자 Private Alpha에서 Premiere를 검증한다. 독립 스테이징과 실기기 QA 승인 후 공개 Beta와 정규 시즌을 차례로 결정한다. Racing 공개는 본체 출시의 필수 조건에서 제외한다.
+3. Provider 승인 후 무료 AI 공개 여부를 결정한다. Racing Credit 예측·후원·정산은 별도 후속 단계다.
+
+아래는 이전 개발 순서와 당시 정책이다. [프로젝트 인계와 우선순위](PROJECT_HANDOFF.md)
+
 > This roadmap describes implementation order, not product priority forever. Keep each phase independently understandable and avoid combining unrelated work into one large patch.
 
 ---

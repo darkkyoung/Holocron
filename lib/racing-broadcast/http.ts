@@ -23,6 +23,7 @@ export async function watch(req:Request,env:Bindings,clock=Date.now){
   const final=race.state==='FINAL'&&race.final_at!==null&&now>=race.final_at;
   if(archiveOnly&&!final)return reply({phase:'OFFLINE'});
   if(seek!==null&&!final)return reply({error:'LIVE_ONLY'},409);
+  if(now<race.qualifying_at)return reply({phase:'SCHEDULED'});
   const offset=seek===null?now-race.starts_at:Number(seek),end=final?race.final_at!-race.starts_at:undefined;
   if(seek!==null&&(offset<race.qualifying_at-race.starts_at||offset>end!))return reply({error:'OUT_OF_RANGE'},400);
   let t=Math.min(offset,end??offset);const at=race.starts_at+t;

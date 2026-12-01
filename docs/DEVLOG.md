@@ -1,5 +1,11 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-01 · Phase 4-B / Phase 4-A 인계
+
+4-B에서 본체와 Racing 출시를 분리했다. 새 시즌은 사전 생성형 Premiere, 웹 관람은 관리자 Private Alpha, 일반 방문자는 COMING SOON이다. 회원 AI 공유 일일 40회 제한을 해제했으며 Provider는 OFF다. 실제 운영 배포와 DB 감사는 미결이다. [4-B 구현·재현 절차](racing/PHASE_4B_PREMIERE.md) · [PR #11와 최종 검증](https://github.com/darkkyoung/Holocron/pull/11/checks)
+
+직전 4-A는 PR #10 `36a58763bbae925c0c9b2b135fe3d03ea4962d90`에서 무료 AI, 비회원 KST 3회, 관리자 제재, 기존 Credit 보존을 검증했다. [4-A 기록](operations/PHASE_4A_FREE_AI.md) · [3-A~4-B 단계별 PR·SHA·CI와 미결 사항](PROJECT_HANDOFF.md)
+
 - [2026-10-18 Phase 9D-F.1 — Dynamic Credit Policy release preflight; browser pending / Production NO-GO](devlog/2026-10-18-credit-policy-release-preflight.md)
 
 ## 2026-10-18 — Dynamic Credit Policy & AI Budget Control

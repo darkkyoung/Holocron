@@ -1,5 +1,9 @@
 # Galactic Racing — Product & Simulation Design
 
+## 2026-12-01 · 현행 구현
+
+새로 봉인하는 시즌은 v0.14 엔진과 Phase 3의 불변 기록을 사용한 사전 생성형 Premiere다. 예선 20:00, 프리쇼 20:58, 본경기 21:00 KST는 공개 시각이다. 3-C의 정각 생성 규칙은 기존 strict 시즌에만 적용된다. 관리자 전용 웹 Alpha, 일반 COMING SOON, 독립 출시가 현재 정책이다. 아래 버전 설명은 당시 기록이다. [4-B 설계·QA](racing/PHASE_4B_PREMIERE.md)
+
 > Status: **Phase 2-D.1.1 viewer / simulator v0.8 — isolated validation; see latest measured report / NOT DEPLOYED**
 > Latest decision date: 2026-11-02 KST; historical v0.1–v0.4 records retained below
 > Galactic Racing is a planned fan-participation feature and Credit sink. It is intentionally separated from the core archive/AI implementation.

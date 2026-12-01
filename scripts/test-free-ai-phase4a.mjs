@@ -113,6 +113,11 @@ async function testSchema(version){
     assert.equal(await snapshot(),before,'historical and financial tables must match exactly');
     const seq=await Promise.all(Array.from({length:8},()=>call()));
     assert.ok(seq.some(r=>r.status===429));assert.ok(seq.every(r=>[200,429].includes(r.status)));
+    // A steady member can cross the former service-wide 40/day ceiling on one KST date.
+    now=Date.parse('2026-12-16T15:00:00Z');
+    for(let n=0;n<41;n++){assert.equal((await call()).status,200);now+=10*60000;}
+    assert.equal((await (await get()).json()).today,41);
+    assert.equal(await snapshot(),before);
     // Consume the month's budget in the isolated fixture. Transport must remain untouched.
     const dashboard=await modules['lib/credit/policy-settings/repository.ts'].policyDashboard(db,now);
     assert.ok(dashboard.freeReservedMicros>0);assert.equal(dashboard.usedMicros,dashboard.freeReservedMicros);
