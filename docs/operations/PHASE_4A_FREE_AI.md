@@ -49,7 +49,9 @@
 | --- | --- |
 | PASS · 0020/21/22 | `node --import ./scripts/sites-env.mjs scripts/test-free-ai-phase4a.mjs`. 매 버전 빈 Miniflare D1에 해당 버전까지 순차 적용. 12개 병렬 비회원 요청 중 3개 승인, 쿠키 초기화, KST 자정, 회원 3회 초과, 재생성·UUID 재전송, 뉴스 인용, 관리자 권한·정지·자동 만료, 월 예산 거부를 검증한다. 가입/지급·과거 차감은 테스트 시작 전의 합성 데이터다. |
 | PASS · 기존 데이터 | 성공·거부 후 지갑, 원장, principal, 유료 admission·검색·월 비용 행을 전체 비교한다. 기존 환불 중복과 실패 후 복구는 `pnpm test:assistant-refund-safety`로 검증한다. |
-| 회귀 | CI의 news-work/news-explorer/works/quiz/google-account/guest-rewards/credit-foundation/credit-policy-ui/backup/ai-placeholder, tsc, lint, build. Racing은 기존 v1~v14·Phase 3-F 테스트. PASS는 실행 결과가 있는 항목에만 해당한다. |
+| PASS · 브라우저 | Linux headless Chromium, 390×844. 실제 무료 workspace의 재생성에서 원래 질문·새 UUID·미전송 초안 보존, 실제 관리자 폼에서 직접 지정 정지·해제·이력 표시 확인. HTTP는 fixture로 대체했다. 실기기 측정은 없다. `node scripts/test-free-ai-browser.mjs` |
+| PASS · Worker | `pnpm build` 후 `node --import ./scripts/sites-env.mjs scripts/test-assistant-network-observation.mjs --built-worker`. 패키지된 Worker의 OFF 진단 경로에서 네 가지 edge 입력, 503과 외부 호출 0건 확인. |
+| PASS · 회귀 | news-work/news-explorer/works/quiz/google-account/guest-rewards/credit-foundation/credit-policy/credit-policy-ui/backup/ai-placeholder, tsc, lint, build. Racing v1~v14 및 Phase 3-F 키 복원 테스트도 실행했다. |
 | BLOCKED · 운영 | Provider 계약·비용, 실제 edge 식별·분산 부하, 실제 journal, 최신 운영 전체 복원, 배포 사전 대조. 이번 변경에 hosted/실기기 성능 측정은 없다. |
 
 ## 출시 게이트 재분류

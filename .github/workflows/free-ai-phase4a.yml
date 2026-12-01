@@ -18,9 +18,17 @@ jobs:
       - run: npm ci --prefix prototypes/galactic-racing-v2 --ignore-scripts
       - run: node --import ./scripts/sites-env.mjs scripts/test-free-ai-phase4a.mjs
       - run: |
-          for suite in news-work news-explorer works quiz google-account guest-rewards credit-foundation credit-policy-ui assistant-refund-safety backup ai-placeholder; do
+          for suite in news-work news-explorer works quiz google-account guest-rewards credit-foundation credit-policy credit-policy-ui assistant-refund-safety backup ai-placeholder; do
             pnpm "test:$suite"
           done
+      - run: node scripts/test-free-ai-browser.mjs
       - run: pnpm exec tsc --noEmit
       - run: pnpm lint
       - run: pnpm build
+      - run: node --import ./scripts/sites-env.mjs scripts/test-assistant-network-observation.mjs --built-worker
+      - name: Racing regression
+        run: |
+          mkdir -p out
+          node scripts/test-racing.mjs
+          for i in $(seq 2 14); do node scripts/test-racing-v${i}.mjs; done
+          node --import ./scripts/sites-env.mjs scripts/test-racing-phase3f-restore.mjs

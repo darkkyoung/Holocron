@@ -26,9 +26,9 @@ export default function FreeAssistantWorkspace({active=true}:{active?:boolean}){
     if(inFlight.current||next===mode)return;
     setMode(next);setQuery('');setSubmitted('');setResult(null);setError('');setCopyStatus('');
   }
-  async function generate(question:string){
+  async function generate(question:string,regenerate=false){
     if(inFlight.current||!active||!question.trim())return;
-    inFlight.current=true;setBusy(true);setError('');setCopyStatus('');setResult(null);setSubmitted(question.trim());
+    inFlight.current=true;setBusy(true);setError('');setCopyStatus('');if(!regenerate)setResult(null);setSubmitted(question.trim());
     const id=crypto.randomUUID();
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),45000);
@@ -49,7 +49,7 @@ export default function FreeAssistantWorkspace({active=true}:{active?:boolean}){
       }
       if(!raw||typeof raw!=='object'||!('answer' in raw))throw new Error('응답 형식이 올바르지 않습니다.');
       setResult(raw as FreeAnswer);
-      setQuery('');
+      if(!regenerate)setQuery('');
     }catch(reason){
       setError(controller.signal.aborted?'응답 시간이 초과되어 결과를 확인하지 못했습니다. 자동 재시도는 하지 않습니다.':reason instanceof Error?reason.message:'네트워크 오류로 요청 결과를 확인할 수 없습니다.');
     }finally{
@@ -85,7 +85,7 @@ export default function FreeAssistantWorkspace({active=true}:{active?:boolean}){
     {busy&&<p className={styles.status} role="status" aria-live="polite">AI 답변을 생성하고 있습니다…</p>}
     {error&&<div className={styles.error} role="alert"><strong>요청 실패</strong><p>{error}</p><a href="/api/auth/google/start">로그인하기</a></div>}
     {result&&<article className={styles.answer} aria-live="polite">
-      <div className={styles.answerHead}><h2>HOLOCRON 답변</h2><button type="button" disabled={busy||!active} onClick={()=>void generate(submitted)}>다시 생성</button><button type="button" onClick={copyAnswer}>답변 복사</button></div>
+      <div className={styles.answerHead}><h2>HOLOCRON 답변</h2><button type="button" disabled={busy||!active} onClick={()=>void generate(submitted,true)}>다시 생성</button><button type="button" onClick={copyAnswer}>답변 복사</button></div>
       {copyStatus&&<p role="status" className={styles.hint}>{copyStatus}</p>}
       <p className={styles.answerText}>{result.answer}</p>
       {result.sources.length>0&&<section className={styles.references} aria-label="참고 뉴스">

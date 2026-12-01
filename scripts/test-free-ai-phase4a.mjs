@@ -7,9 +7,10 @@ const {Miniflare}=createRequire(require.resolve('wrangler'))('miniflare');
 const split=require('wrangler').unstable_splitSqlQuery;
 const externals=['js-tiktoken/lite','js-tiktoken/ranks/o200k_base'];
 const load=await loadTestModules(['lib/assistant/free-mvp.ts','lib/assistant/member-controls.ts','lib/assistant/credit.ts',
-  'lib/credit/repository.ts','lib/identity/repository.ts','lib/identity/account-session.ts','lib/credit/service.ts',
+  'lib/credit/repository.ts','lib/credit/policy-settings/repository.ts','lib/identity/repository.ts','lib/identity/account-session.ts','lib/credit/service.ts',
   ...['generate','retrieve','free'].map(r=>'app/api/assistant/'+r+'/route.ts')],{externals,
   stubs:{'@/lib/news':'export function db(){throw Error("public route touched D1")}',
+    '@/lib/observability/assistant-network':'export const networkObservationActive=()=>false;export const observeNetwork=()=>{};',
     'cloudflare:workers':'export const env={HOLOCRON_ASSISTANT_ENABLED:"true",HOLOCRON_ASSISTANT_FREE_MVP_ENABLED:"true"}'}});
 const modules=load.modules;
 const service=modules['lib/assistant/free-mvp.ts'].handleFreeMvp;
@@ -113,6 +114,8 @@ async function testSchema(version){
     const seq=await Promise.all(Array.from({length:8},()=>call()));
     assert.ok(seq.some(r=>r.status===429));assert.ok(seq.every(r=>[200,429].includes(r.status)));
     // Consume the month's budget in the isolated fixture. Transport must remain untouched.
+    const dashboard=await modules['lib/credit/policy-settings/repository.ts'].policyDashboard(db,now);
+    assert.ok(dashboard.freeReservedMicros>0);assert.equal(dashboard.usedMicros,dashboard.freeReservedMicros);
     const prior=calls;
     await db.prepare("INSERT INTO assistant_monthly_costs VALUES('2026-12',30000000,0,0,1,0) ON CONFLICT(month) DO UPDATE SET reserved_micros=30000000").run();
     assert.equal((await (await call()).json()).error.code,'MONTHLY_BUDGET_EXCEEDED');assert.equal(calls,prior);
