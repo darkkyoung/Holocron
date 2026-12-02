@@ -10,6 +10,7 @@ import {admitRetrieval,type AdmissionDependencies} from './admission';
 
 export type RetrievalDependencies=AdmissionDependencies&{database:()=>D1Database};
 const messages:Record<string,string>={
+  AI_SUSPENDED:'이 계정의 AI 이용이 일시 정지되었습니다.',GUEST_DAY_LIMIT:'비회원 AI 3회를 모두 사용했습니다. 한국 시간 00시에 초기화됩니다.',
   PRICE_CHANGED:'Credit 정책이 변경되었습니다. 새 가격을 확인한 뒤 다시 생성해 주세요.',MONTHLY_BUDGET_EXCEEDED:'이번 달 AI 운영 예산에 도달해 새 생성을 받을 수 없습니다.',
   PROVIDER_CONFIGURATION:'AI 제공자 설정을 확인할 수 없습니다.',PROVIDER_UNAVAILABLE:'AI 제공자를 이용할 수 없습니다.',PROVIDER_RATE_LIMIT:'AI 제공자 요청 한도에 도달했습니다.',
   PROVIDER_TIMEOUT:'AI 응답 시간이 초과됐습니다.',SERVICE_TIMEOUT:'요청 처리 시간이 초과됐습니다.',REQUEST_CANCELLED:'요청이 취소됐습니다.',
@@ -44,6 +45,7 @@ export async function handleRetrieve(request:Request,deps:RetrievalDependencies)
     const site=request.headers.get('sec-fetch-site');
     if(site&&site!=='same-origin')throw new PublicMutationError(403,'');
     const raw=await publicJson(request,16*1024);
+    if(raw&&typeof raw==='object'&&(raw as {mode?:unknown}).mode==='script')throw new AssistantError('ASSISTANT_UNAVAILABLE',503);
     if(deps.accessPolicy==='account-v1')return privateJson(await accountSearch(deps.database(),request,raw,deps));
     const now=deps.now?.()??Date.now(),input=validateRetrieval(raw,now);
     const session=await assistantSession(request,deps.secret,now);

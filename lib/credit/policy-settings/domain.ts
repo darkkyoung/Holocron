@@ -15,6 +15,6 @@ export function validatePolicy(input:unknown):CreditPolicy{
   return Object.fromEntries(keys.map(k=>[k,value[k]])) as CreditPolicy;
 }
 export function publicPolicy(p:PolicySnapshot):PublicCreditPolicy{
-  const v=p.values;return {version:p.version,prices:{qa:v.qaCredits,planner:v.plannerCredits},rewards:{guestFirst:v.guestFirst,opening:v.opening,attendanceDaily:v.attendanceDaily,attendanceDay7:v.attendanceDay7,quizCorrect:v.quizCorrect,accountFirst:v.accountFirst}};
+  const v=p.values;return {version:p.version,prices:{qa:0,planner:v.plannerCredits},rewards:{guestFirst:v.guestFirst,opening:v.opening,attendanceDaily:v.attendanceDaily,attendanceDay7:v.attendanceDay7,quizCorrect:v.quizCorrect,accountFirst:v.accountFirst}};
 }
 export function kstMonth(now:number){return new Date(now+9*3600000).toISOString().slice(0,7);}

@@ -1,6 +1,5 @@
-import {db} from '@/lib/news';
-import {assistantRetrievalConfig} from '@/lib/assistant/config';
-import {handleRetrieve} from '@/lib/assistant/http';
+import {assistantErrorResponse} from '@/lib/assistant/http';
+import {AssistantError} from '@/lib/assistant/types';
 import {networkObservationActive,observeNetwork} from '@/lib/observability/assistant-network';
 import {trustedEdgeNetwork} from '@/lib/assistant/abuse-identity';
 function handle(request:Request){
@@ -10,7 +9,7 @@ function handle(request:Request){
     // No admission/session/DB call; normal OFF response is still returned below.
     observeNetwork('D_CHECK',request,trustedEdgeNetwork(request)!==null);
   }
-  return handleRetrieve(request,{...assistantRetrievalConfig(),database:db});
+  return assistantErrorResponse(new AssistantError('ASSISTANT_UNAVAILABLE',503));
 }
 export const POST=handle;
 export const GET=handle;

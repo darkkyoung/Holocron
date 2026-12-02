@@ -19,5 +19,25 @@ try{
  let r=await mf.dispatchFetch('https://local.test/api/admin/site-visibility',{headers:{Cookie:cookie}});assert.equal(r.status,200);assert.equal((await r.json()).value.mode,'MAINTENANCE');
  r=await mf.dispatchFetch('https://local.test/api/admin/site-visibility',{method:'POST',headers:{Cookie:cookie,Origin:'https://local.test','Content-Type':'application/json'},body:JSON.stringify({expectedRevision:1,fields:{mode:'PUBLIC',title:'점검 중',body:'테스트 안내'}})});assert.equal(r.status,200);
  r=await mf.dispatchFetch('https://local.test/api/assistant/retrieve',{method:'POST',headers:{Origin:'https://local.test','Content-Type':'application/json'},body:'{}'});assert.equal(r.status,503);assert.equal((await r.json()).error.code,'ASSISTANT_UNAVAILABLE');
+ // Exercise the Core entry points with the public site open and no business tables.
+ // An unexpected wallet/admission read would fail on this intentionally minimal D1.
+ for(const path of ['/api/assistant/free','/api/assistant/generate']){
+  const response=await mf.dispatchFetch('https://local.test'+path,{method:'POST',body:'{}',headers:{Origin:'https://local.test','Content-Type':'application/json'}});
+  assert.equal(response.status,503,path);assert.equal((await response.json()).error.code,'ASSISTANT_UNAVAILABLE');
+ }
+ for(const suffix of ['', '?archive=1','?race=regular:2026-12-07:R1&offset=0']){
+  for(const headers of [{},{Cookie:cookie}]){
+   const response=await mf.dispatchFetch('https://local.test/api/racing/watch'+suffix,{headers});
+   assert.equal(response.status,404);
+  }
+ }
+ for(const headers of [{},{Cookie:cookie}]){
+  const response=await mf.dispatchFetch('https://local.test/racing',{headers});
+  assert.equal(response.status,200);assert.match(await response.text(),/COMING SOON/);
+ }
+ for(const [path,method] of [['/api/admin/backup','POST'],['/api/admin/ai-access','GET'],['/api/admin/ai-access','POST']]){
+  const response=await mf.dispatchFetch('https://local.test'+path,{method});
+  assert.equal(response.status,401,path);
+ }
  assert.equal(outbound,0);console.log('PASS actual packaged Worker: assets worker-first, maintenance before real Vinext routes/RSC, real Admin Session GET/POST/CAS, PUBLIC transition and AI OFF; outbound ZERO');
 }finally{await mf.dispose();await loaded.dispose();}

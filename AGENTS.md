@@ -1,5 +1,9 @@
 # HOLOCRON — Agent Development Rules
 
+## Project continuity
+
+At the start of each new project chat, read [the project handoff](docs/PROJECT_HANDOFF.md) and the latest [development log](docs/DEVLOG.md), then fetch the referenced branch and PR. At the end of every phase, update both files with the current product decisions, implementation and release status, PR/head/check links, measured evidence, unresolved gates and next authorized work. Preserve superseded decisions as dated history. Keep private backup rows, tokens, keys and secrets out of all records.
+
 This file defines the persistent engineering rules for all AI agents and developers working on HOLOCRON.
 
 The purpose of these rules is to keep the project fast to develop, easy to understand, and resistant to architectural sprawl as features are added.

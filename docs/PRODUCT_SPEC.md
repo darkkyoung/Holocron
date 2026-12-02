@@ -1,5 +1,9 @@
 # HOLOCRON Product Specification
 
+## 2026-12-02 · Phase 4-C 본체 출시 후보
+
+본체는 뉴스 아카이브·작품·퀴즈·계정·Credit을 제공한다. AI 도우미는 무료 정책과 이용 제재를 유지하고 Provider와 공개는 OFF다. 본체의 Racing 경로는 모두에게 COMING SOON이다. Private Alpha는 별도 개발선이다. [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md)
+
 ## 2026-10-28 — Final two-function MVP (canonical implementation, not Production acceptance)
 
 The current user-facing modes are **뉴스 Q&A** and **영상 구성안 플래너**. This checkpoint supersedes older output-contract descriptions below; historical evaluation records remain unchanged.

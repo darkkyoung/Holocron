@@ -1,0 +1,50 @@
+name: Core RC on Sites v97 source
+on:
+  pull_request:
+    branches: [baseline/sites-v97-core]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: pnpm/action-setup@v4
+        with: {version: 11.25.0}
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/test-core-release-inputs.mjs
+      - run: |
+          for suite in news-work collection scheduled-collection news-explorer works quiz google-account google-runtime admin-auth admin-rate-limit guest-rewards credit-foundation credit-policy credit-policy-ui assistant-refund-safety backup ai-placeholder site-visibility; do
+            pnpm "test:$suite"
+          done
+      - run: node --import ./scripts/sites-env.mjs scripts/test-free-ai-phase4a.mjs
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm test:site-visibility-built
+      - run: node --import ./scripts/sites-env.mjs scripts/test-assistant-network-observation.mjs --built-worker
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: pnpm/action-setup@v4
+        with: {version: 11.25.0}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Prepare isolated v97 database with synthetic news
+        run: |
+          cat > browser-qa/wrangler.local.json <<'JSON'
+          {"name":"core-qa","compatibility_date":"2026-05-15","compatibility_flags":["nodejs_compat"],"d1_databases":[{"binding":"DB","database_name":"site-creator-d1","database_id":"00000000-0000-4000-8000-000000000000"}]}
+          JSON
+          cat drizzle/*.sql > "$RUNNER_TEMP/core-seed.sql"
+          node browser-qa/seed-mobile-news.mjs >> "$RUNNER_TEMP/core-seed.sql"
+          pnpm exec wrangler d1 execute DB --local --persist-to .wrangler/state --config browser-qa/wrangler.local.json --file "$RUNNER_TEMP/core-seed.sql" --yes
+      - run: pnpm exec playwright test --config browser-qa/playwright.config.mjs --project acceptance --no-deps mobile-news.spec.mjs
+      - run: node scripts/test-free-ai-browser.mjs
