@@ -1,5 +1,11 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-02 · Phase 5-A 본체 v98 운영 게시
+
+PR #12 `98dd02a792f36c05902363660af5992bdbc438ad`를 Sites v98로 정상 게시했다. 운영은 환경 revision 66이며, 이번 승인에 따른 게시 시도는 1/1회다. 소유자는 공식 packager가 manifest 끝에 추가한 LF를 허용했다. 운영 설치 Journal·전체 DDL·pending migration은 위험 수용 상태인 UNKNOWN이다.
+
+사후 백업에서 기존 16개 데이터셋의 기준선을 대조했다. 계정·퀴즈와 기존 원장 522건을 보존했고 증가한 원장 34건은 방문·출석 보상으로 지갑 변화와 일치했다. AI 도우미 OFF와 Racing COMING SOON을 운영 화면에서 확인했다. 다음 구현은 별도 브랜치의 관리자 읽기 전용 시스템 진단이다. [배포 이벤트·백업·운영 QA](operations/PHASE_5A_CONTROLLED_RELEASE.md) · [출시 감사 PR](https://github.com/darkkyoung/Holocron/pull/16)
+
 ## 2026-12-02 · Phase 5-A 운영 배포 전 인계
 
 소유자는 운영 설치 Journal·전체 DDL·후보별 pending migration의 미확인 위험을 수용했다. 세 항목은 **UNKNOWN**이다. 직전 백업과 데이터 검증을 통과하면 기존 운영 Sites에 [동결된 PR #12](https://github.com/darkkyoung/Holocron/pull/12) `98dd02a792f36c05902363660af5992bdbc438ad`의 정상 게시 1회를 승인했다. 4-D.3과 추가 Sites 리허설은 종료하고 Cloudflare 이전은 보류한다. 아래 4-D 계열의 보류 권고는 당시의 판단이다.
