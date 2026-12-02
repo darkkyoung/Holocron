@@ -2,7 +2,7 @@
 
 ## Phase 6-C · 간소화 Premiere 후보
 
-PR #20 엔진과 장면 projector를 재사용했다. 합성 1경기 재현 hash 일치, 7경기 입력 생성 및 실제 빌드의 관리자 3D·재접속·FINAL/Replay와 본체 회귀를 검증했다. 시험 경기는 영속 공식 시즌 기록을 작성하지 않는다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [후보와 CI](https://github.com/darkkyoung/Holocron/pulls?q=is%3Apr+head%3Afeat%2Fmanual-racing-premiere)
+PR #20 엔진과 장면 projector를 재사용했다. 합성 1경기 재현 hash 일치, 7경기 입력 생성 및 실제 빌드의 관리자 3D·재접속·FINAL/Replay와 본체 회귀를 검증했다. 시험 경기는 영속 공식 시즌 기록을 작성하지 않는다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [Draft PR #22](https://github.com/darkkyoung/Holocron/pull/22) · [최종 HEAD와 CI](https://github.com/darkkyoung/Holocron/pull/22/checks)
 
 ## Phase 6-B · Hosted Private Alpha 게시 보류
 

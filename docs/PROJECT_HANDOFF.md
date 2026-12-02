@@ -2,7 +2,7 @@
 
 ## Phase 6-C · 간소화 Premiere 후보
 
-운영은 Sites v100 / 환경 revision 66이다. 12/03 관리자 합성 경기 1건을 사전 봉인했다. 로컬 생성 + Sites 서버 시각 방송으로 분리한 후보이며 변경된 방식의 운영 게시 1회는 별도 승인 대상이다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [후보와 CI](https://github.com/darkkyoung/Holocron/pulls?q=is%3Apr+head%3Afeat%2Fmanual-racing-premiere)
+운영은 Sites v100 / 환경 revision 66이다. 12/03 관리자 합성 경기 1건을 사전 봉인했다. 로컬 생성 + Sites 서버 시각 방송으로 분리한 후보이며 변경된 방식의 운영 게시 1회는 별도 승인 대상이다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [Draft PR #22](https://github.com/darkkyoung/Holocron/pull/22) · [최종 HEAD와 CI](https://github.com/darkkyoung/Holocron/pull/22/checks)
 
 ## Phase 6-B · Hosted Private Alpha 게시 보류
 

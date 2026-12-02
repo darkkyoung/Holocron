@@ -2,7 +2,7 @@
 
 ## Phase 6-C · 간소화 Premiere 후보
 
-12/07 본체와 12/09~11 Racing 공개 Beta 목표를 유지한다. 다음 실운영 단계는 수동 관리자 시험 방송 후보 게시 승인과 실기기 확인이다. 자동 생성기·영속 FINAL·정규 시즌은 별도이며 기존 6-A/B 설계와 장기 경제 계획을 유지한다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [후보와 CI](https://github.com/darkkyoung/Holocron/pulls?q=is%3Apr+head%3Afeat%2Fmanual-racing-premiere)
+12/07 본체와 12/09~11 Racing 공개 Beta 목표를 유지한다. 다음 실운영 단계는 수동 관리자 시험 방송 후보 게시 승인과 실기기 확인이다. 자동 생성기·영속 FINAL·정규 시즌은 별도이며 기존 6-A/B 설계와 장기 경제 계획을 유지한다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [Draft PR #22](https://github.com/darkkyoung/Holocron/pull/22) · [최종 HEAD와 CI](https://github.com/darkkyoung/Holocron/pull/22/checks)
 
 ## Phase 6-B · Hosted Private Alpha 게시 보류
 

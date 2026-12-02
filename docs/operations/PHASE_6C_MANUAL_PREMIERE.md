@@ -27,6 +27,8 @@ node --import ./scripts/sites-env.mjs scripts/test-manual-premiere.mjs
 node --import ./scripts/sites-env.mjs scripts/test-core-4d-packaged.mjs
 ```
 
+GUI가 있는 PC에서는 Chromium 설치 후 위 시험 명령 끝에 `--inspect-replay`를 추가한다. 로컬 관리자 브라우저가 본경기 18초에서 멈추면 재생, 카메라와 다시보기 위치를 직접 조작할 수 있다. 테스트 주소는 해당 브라우저 안에서만 동작한다. Enter로 종료한다. 운영에서는 승인 후 관리자 로그인 → 레이싱 시즌 운영 → 시험 경기 관람으로 진입한다.
+
 출력의 recipe에는 재현용 시드가 들어간다. 운영 패키지에는 recipe를 넣지 않는다. pack은 장면 블록과 경기 원본의 검증용 hash를 담고, 현재 날짜에 대응하는 절대 시각으로 고정된다. 1~7일, 하루 1경기, 입력 최대 6 MiB다. 빌드 때 승인된 pack digest를 대조하고 RSC 서버 모듈에만 포함한다. 서버는 한 번에 최대 32개의 변경 장면을 압축 해제하며 마지막 블록을 재사용한다. 공개 배포용 정적 파일은 dist/client다. 서버 번들 및 개인 게시 패키지는 원본에 준하는 비공개 자료로 취급한다. GitHub CI는 별도의 일회용 합성 경기만 만들고 pack·recipe·dist를 업로드하지 않는다.
 
 ## 검증과 승인

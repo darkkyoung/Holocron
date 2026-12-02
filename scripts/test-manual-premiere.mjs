@@ -27,7 +27,7 @@ const terminal=frameRows.at(-1);
 assert.equal(terminal[0],race.end);
 assert.equal(terminal[1].phase,'FINAL');
 
-await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {manualCheck:async({dispatch,move,token,origin})=>{
+await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.argv.includes('--inspect-replay'),manualCheck:async({dispatch,move,token,origin})=>{
   const cookie={cookie:'holocron_admin_session='+token};
   const get=(suffix='',headers=cookie)=>dispatch(origin+'/api/racing/watch'+suffix,headers);
   async function json(suffix='',status=200,headers=cookie){
