@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-02 · Phase 5-A 관리자 진단 개발
+
+운영 v98 게시와 기준선 검증을 마친 뒤 별도 브랜치에서 관리자 수동 페이지·API를 구현했다. 기존 수집 상태와 인증 모듈을 재사용하고 v10 스키마 및 Credit 정합성을 읽기 전용으로 검사한다. 보고서에는 고정 코드와 관측 가능한 근거만 들어간다. 복사·JSON 내보내기 및 합성 장애 검증을 완료했다. Production 추가 배포는 별도 승인 대상이다. [진단 설계·검증](operations/PHASE_5A_SYSTEM_DIAGNOSTICS.md) · [본체 운영 기록](operations/PHASE_5A_CONTROLLED_RELEASE.md)
+
 ## 2026-12-02 · Phase 5-A 본체 v98 운영 게시
 
 PR #12 `98dd02a792f36c05902363660af5992bdbc438ad`를 Sites v98로 정상 게시했다. 운영은 환경 revision 66이며, 이번 승인에 따른 게시 시도는 1/1회다. 소유자는 공식 packager가 manifest 끝에 추가한 LF를 허용했다. 운영 설치 Journal·전체 DDL·pending migration은 위험 수용 상태인 UNKNOWN이다.

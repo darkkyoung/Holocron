@@ -1,7 +1,7 @@
 name: Core RC on Sites v97 source
 on:
   pull_request:
-    branches: [baseline/sites-v97-core]
+    branches: [baseline/sites-v97-core, qa/phase-5a-release-record]
 permissions:
   contents: read
 jobs:
@@ -64,5 +64,6 @@ jobs:
           node browser-qa/seed-mobile-news.mjs >> "$RUNNER_TEMP/core-seed.sql"
           pnpm exec wrangler d1 execute DB --local --persist-to .wrangler/state --config browser-qa/wrangler.local.json --file "$RUNNER_TEMP/core-seed.sql" --yes
       - run: pnpm build
+      - run: node scripts/test-admin-system-diagnostics.mjs
       - run: pnpm exec playwright test --config browser-qa/core-release.config.mjs
       - run: node scripts/test-free-ai-browser.mjs

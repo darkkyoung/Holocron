@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-02 · Phase 5-A 관리자 진단 개발
+
+운영 v98 게시와 기준선 검증을 마친 뒤 별도 브랜치에서 관리자 수동 페이지·API를 구현했다. 기존 수집 상태와 인증 모듈을 재사용하고 v10 스키마 및 Credit 정합성을 읽기 전용으로 검사한다. 보고서에는 고정 코드와 관측 가능한 근거만 들어간다. 복사·JSON 내보내기 및 합성 장애 검증을 완료했다. Production 추가 배포는 별도 승인 대상이다. [진단 설계·검증](operations/PHASE_5A_SYSTEM_DIAGNOSTICS.md) · [본체 운영 기록](operations/PHASE_5A_CONTROLLED_RELEASE.md)
+
 ## 2026-12-02 · Phase 5-A 본체 v98 운영 게시
 
 13:56 KST 일관 백업 3,211행과 기존 미결 의무를 확인한 뒤 13:57 KST v98 게시 성공을 확인했다. 운영 권한·환경 변경 없이 승인된 1회를 사용했다. 사후 백업 3,292행을 격리 복원하고 기존 원장 522건 전체를 대조했다. 뉴스 검색·작품·퀴즈·관리자·Credit·AI OFF·Racing COMING SOON과 홈 정적 자산 37개의 일치를 확인했다. [세부 관측과 한계](operations/PHASE_5A_CONTROLLED_RELEASE.md) · [감사 PR](https://github.com/darkkyoung/Holocron/pull/16)
