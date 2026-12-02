@@ -29,11 +29,11 @@ export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspect
    bindings:{HOLOCRON_ADMIN_SESSION_SECRET:secret},serviceBindings:manualCheck?{}:{RACING_BROADCAST_READER:r=>{
      assert.equal(r.headers.get('cookie'),null);reads++;return read(r);
    }},outboundService:()=>{throw Error('OUTBOUND_FORBIDDEN');}});
- const dispatch=(url,headers={},method='GET')=>mf.dispatchFetch(url,{method,headers:manualCheck?{...headers,'x-local-test-time':String(testTime)}:headers});
+ const dispatch=(url,headers={},method='GET',body)=>mf.dispatchFetch(url,{method,body,headers:manualCheck?{...headers,'x-local-test-time':String(testTime)}:headers});
  let browser;
  try{
   const db=await mf.getD1Database('DB');await db.prepare('CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT NOT NULL)').run();
-  if(manualCheck) await manualCheck({dispatch,move,token,start,end,origin});
+  if(manualCheck) await manualCheck({dispatch,move,token,start,end,origin,db});
   browser=await chromium.launch({headless:!inspectReplay,...(process.env.RACING_CHROME?{executablePath:process.env.RACING_CHROME}:{}),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const ctx=await browser.newContext(inspectReplay ? {viewport:{width:1280,height:800}} :
    {viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,hasTouch:true});
@@ -45,13 +45,36 @@ export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspect
     assert(path.startsWith(resolve('dist/client/_next/static')+sep));
     return route.fulfill({path});
    }
-   const r=await dispatch(url.href,await req.allHeaders());
+   const r=await dispatch(url.href,await req.allHeaders(),req.method(),req.postData()??undefined);
    return route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:Buffer.from(await r.arrayBuffer())});
   });
   const page=await ctx.newPage();await page.goto(origin+'/racing');
   await page.getByText('COMING SOON',{exact:true}).waitFor();assert.equal(reads,0);
   await ctx.addCookies([{name:'holocron_admin_session',value:token,url:origin,httpOnly:true,secure:true}]);
   const denied=await dispatch(origin+'/api/racing/watch');assert.equal(denied.status,403);assert.deepEqual(await denied.json(),{phase:'COMING_SOON'});
+  if(manualCheck && !inspectReplay) {
+    move(start-3600001);
+    await page.goto(origin+'/admin/racing');
+    const input=page.getByLabel('본경기 일시 (KST)');
+    const format=time=>new Date(time+9*3600000).toISOString().slice(0,16);
+    await input.fill(format(start+3600000));
+    await page.getByRole('button',{name:'예약 · 변경 저장'}).click();
+    await page.getByText('편성을 저장했습니다.').waitFor();
+    await page.reload();
+    await input.waitFor();
+    assert.equal(await input.inputValue(),format(start+3600000));
+    await input.fill(format(start));
+    await page.getByRole('button',{name:'예약 · 변경 저장'}).click();
+    await page.getByText('편성을 저장했습니다.').waitFor();
+    await page.getByLabel('시험 재생 구간').selectOption('main');
+    await page.getByRole('button',{name:'봉인 경기 시험 재생'}).click();
+    await page.getByRole('heading',{name:'봉인 경기 시험 재생'}).waitFor();
+    await page.getByTestId('phase').filter({hasText:'본경기'}).waitFor();
+    move(start-3600001+14000);
+    await page.reload();
+    await page.waitForFunction(()=>document.querySelector('time')?.textContent==='0:14');
+    await page.goto(origin+'/racing');
+  }
   move(start-3600000);await page.reload();await page.getByText('퀄리파잉 프리쇼',{exact:true}).waitFor();
   move(start-120000);await page.getByText('본경기 프리쇼',{exact:true}).waitFor();
   move(start);await page.getByText('본경기',{exact:true}).waitFor();
