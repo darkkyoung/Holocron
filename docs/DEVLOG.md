@@ -1,5 +1,13 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-02 · Phase 5-A 본체 v98 운영 게시
+
+13:56 KST 일관 백업 3,211행과 기존 미결 의무를 확인한 뒤 13:57 KST v98 게시 성공을 확인했다. 운영 권한·환경 변경 없이 승인된 1회를 사용했다. 사후 백업 3,292행을 격리 복원하고 기존 원장 522건 전체를 대조했다. 뉴스 검색·작품·퀴즈·관리자·Credit·AI OFF·Racing COMING SOON과 홈 정적 자산 37개의 일치를 확인했다. [세부 관측과 한계](operations/PHASE_5A_CONTROLLED_RELEASE.md) · [감사 PR](https://github.com/darkkyoung/Holocron/pull/16)
+
+## 2026-12-02 · Phase 5-A 운영 게시 사전 점검
+
+운영 v97 원복 대상과 후보 #12의 ZIP·COMMIT·325개 파일을 대조했다. 13:37 KST 새 백업 3,211행의 validate/plan과 메모리 DB 복원에 성공했다. 기존 원장 521건 보존, 정상 reward 1건(+1), 조회 시점 미결 거래 0건을 확인했다. 공식 패키징이 manifest 끝에 LF 1바이트를 추가한 사실을 찾아 새 버전 저장·게시 전에 중단했다. v97이 계속 서비스 중이며 hosted 사후 점검과 진단 기능 개발은 대기 중이다. 운영 설치 Journal·전체 DDL·pending migration은 소유자가 위험을 수용한 UNKNOWN이다. [검증값과 중단 기록](operations/PHASE_5A_CONTROLLED_RELEASE.md) · [감사 Draft PR](https://github.com/darkkyoung/Holocron/pull/16)
+
 ## 2026-12-02 · Phase 4-D.2 독립 Sites 리허설
 
 소유자가 포함 사용량 사용 및 새 프로젝트에서의 사전 확인을 명시해 1차 기록을 갱신했다. 새 사이트의 허용 사용자는 소유자 1명이다. v97 저장 버전 1, 배포 ID 없음. #12의 실제 목적지 패키지를 대조했다. 새 프로젝트의 공식 D1 조회는 저장 후에도 바인딩 0건이어서 게시·합성 데이터 입력·hosted 원복은 미실행이다. [4-D.2 결과와 재개 조건](operations/PHASE_4D2_HOSTED_REHEARSAL.md) · [감사 PR](https://github.com/darkkyoung/Holocron/pull/15) · [감사 Checks](https://github.com/darkkyoung/Holocron/pull/15/checks) · [동결 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)

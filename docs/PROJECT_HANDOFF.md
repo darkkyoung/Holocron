@@ -1,5 +1,17 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-02 · Phase 5-A 본체 v98 운영 게시
+
+PR #12 `98dd02a792f36c05902363660af5992bdbc438ad`를 Sites v98로 정상 게시했다. 운영은 환경 revision 66이며, 이번 승인에 따른 게시 시도는 1/1회다. 소유자는 공식 packager가 manifest 끝에 추가한 LF를 허용했다. 운영 설치 Journal·전체 DDL·pending migration은 위험 수용 상태인 UNKNOWN이다.
+
+사후 백업에서 기존 16개 데이터셋의 기준선을 대조했다. 계정·퀴즈와 기존 원장 522건을 보존했고 증가한 원장 34건은 방문·출석 보상으로 지갑 변화와 일치했다. AI 도우미 OFF와 Racing COMING SOON을 운영 화면에서 확인했다. 다음 구현은 별도 브랜치의 관리자 읽기 전용 시스템 진단이다. [배포 이벤트·백업·운영 QA](operations/PHASE_5A_CONTROLLED_RELEASE.md) · [출시 감사 PR](https://github.com/darkkyoung/Holocron/pull/16)
+
+## 2026-12-02 · Phase 5-A 운영 배포 전 인계
+
+소유자는 운영 설치 Journal·전체 DDL·후보별 pending migration의 미확인 위험을 수용했다. 세 항목은 **UNKNOWN**이다. 직전 백업과 데이터 검증을 통과하면 기존 운영 Sites에 [동결된 PR #12](https://github.com/darkkyoung/Holocron/pull/12) `98dd02a792f36c05902363660af5992bdbc438ad`의 정상 게시 1회를 승인했다. 4-D.3과 추가 Sites 리허설은 종료하고 Cloudflare 이전은 보류한다. 아래 4-D 계열의 보류 권고는 당시의 판단이다.
+
+13:37 KST 운영 백업은 v10, 16개 데이터셋 3,211행(지갑 165개, 원장 522건)으로 validate/plan·격리 복원·미결 거래 대조를 통과했다. Sites 소스 동기화 후 공식 packager가 manifest 끝에 LF 1바이트를 추가해 배포 입력 바이트 일치 검사에서 중단했다. 나머지 324개 파일과 manifest 필드·값은 모두 같다. 새 버전 저장 0회, 게시 0/1회, 운영은 v97·환경 revision 66이다. 원복은 필요하지 않았다. 본체 안정 확인 후 착수할 관리자 진단 개발은 대기 중이다. [상세 대조와 재개 조건](operations/PHASE_5A_CONTROLLED_RELEASE.md) · [감사 Draft PR](https://github.com/darkkyoung/Holocron/pull/16) · [동결 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
+
 ## 2026-12-02 · Phase 4-D.2 독립 Sites 리허설
 
 새 소유자 전용 비공개 프로젝트 1개에 v97을 버전 1로 저장했다. 공식 D1 조회는 저장 전·후 모두 바인딩 0개, 생략 0개였다. 운영과의 비공유를 입증할 수 없어 첫 게시 전 중단했다(0/3회). 원본 #12의 324개 파일과 manifest의 다른 필드가 신규 대상용 패키지에서 일치했다. 기존 테스트 사이트를 재사용하며 운영 v97 유지 권고다. [4-D.2 결과와 재개 조건](operations/PHASE_4D2_HOSTED_REHEARSAL.md) · [감사 PR](https://github.com/darkkyoung/Holocron/pull/15) · [감사 Checks](https://github.com/darkkyoung/Holocron/pull/15/checks) · [동결 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
