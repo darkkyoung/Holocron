@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-02 · Phase 6-F 운영 v102
+
+18:37:06 KST v102 게시. 관리자 시험 재생에서 8인 WebGL, 카메라와 포디엄, 본경기 재접속(2:35 → 2:38)을 관측했다. 사전 3,558행 전부 보존, 사후 3,645행과 별도 편성 JSON revision 0을 확인했다. 시상식 종료 후 작동 의미가 없는 실시간 복귀 버튼을 재현해 별도 후보에 수정·회귀 검사를 추가했다. [운영 게시·측정 및 관리자 관람 절차](operations/PHASE_6F_RACING_BROADCAST_QA.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46850785322) · [후속 검토와 CI](https://github.com/darkkyoung/Holocron/compare/feat/racing-control-center...qa/phase-6f-broadcast)
+
 ## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
 
 12/02 v101 게시 1회와 기존 백업 3,464행의 전체 필드 보존을 확인했다. Phase 6-E에서 기존 관리자 화면에 예약·연기·취소와 독립된 단계별 시험 재생을 구현했다. 실제 12/03 편성은 수정하지 않았다. settings 원자적 수정, 관리자 인증, 백업 파일 복원, 패키지 브라우저·본체 회귀를 격리 검증했다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md) · [Draft PR #23](https://github.com/darkkyoung/Holocron/pull/23) · [최종 HEAD의 검사](https://github.com/darkkyoung/Holocron/pull/23/checks)

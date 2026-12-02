@@ -1,7 +1,7 @@
 name: Manual Racing Premiere
 on:
   pull_request:
-    branches: [qa/phase-6b-hosted-readiness, feat/manual-racing-premiere]
+    branches: [qa/phase-6b-hosted-readiness, feat/manual-racing-premiere, feat/racing-control-center]
 permissions:
   contents: read
 jobs:

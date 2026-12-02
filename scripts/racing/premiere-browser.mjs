@@ -73,6 +73,23 @@ export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspect
     move(start-3600001+14000);
     await page.reload();
     await page.waitForFunction(()=>document.querySelector('time')?.textContent==='0:14');
+    // An individual preview freezes at its final snapshot. A viewer who paused
+    // earlier can still catch up, but the frozen snapshot has no live control.
+    await page.getByRole('button',{name:'화면 일시정지'}).click();
+    move(end);
+    await page.getByText('선택한 시험 재생 구간이 끝났습니다.').waitFor();
+    await page.getByRole('button',{name:'구간 마지막 장면으로'}).click({timeout:5000});
+    assert.equal(await page.getByRole('button',{name:'화면 일시정지'}).count(),0);
+    assert.equal(await page.getByRole('button',{name:'실시간으로 복귀'}).count(),0);
+    await page.goto(origin+'/admin/racing');
+    await page.getByLabel('시험 재생 구간').selectOption('full');
+    await page.getByRole('button',{name:'봉인 경기 시험 재생'}).click();
+    await page.getByTestId('phase').filter({hasText:'퀄리파잉 프리쇼'}).waitFor();
+    move(end+3600000+(end-start));
+    await page.getByText('선택한 시험 재생 구간이 끝났습니다.').waitFor();
+    await page.getByRole('button',{name:'본경기 다시보기'}).click();
+    await page.getByTestId('phase').filter({hasText:'본경기'}).waitFor();
+    assert.equal(await page.getByText('선택한 시험 재생 구간이 끝났습니다.').count(),0);
     await page.goto(origin+'/racing');
   }
   move(start-3600000);await page.reload();await page.getByText('퀄리파잉 프리쇼',{exact:true}).waitFor();

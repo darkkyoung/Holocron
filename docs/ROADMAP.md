@@ -1,5 +1,9 @@
 # HOLOCRON Roadmap
 
+## 2026-12-02 · Phase 6-F 운영 v102
+
+12/03 운영 관리자 방송 관람이 다음 단계다. 20:00 예선, 20:58 프리쇼, 21:00 본경기의 실제 전환·복귀, 모바일 터치·가독성과 물리 GPU를 관측한다. 12/07 본체와 12/09~11 Racing 공개 Beta 목표를 별도로 관리한다. 공개 경제 기능 전에는 실제 봉인 결과에 접근하는 관리자 시험과 독립 fixture를 분리한다. [운영 게시·측정 및 관리자 관람 절차](operations/PHASE_6F_RACING_BROADCAST_QA.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46850785322) · [후속 검토와 CI](https://github.com/darkkyoung/Holocron/compare/feat/racing-control-center...qa/phase-6f-broadcast)
+
 ## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
 
 현재 운영은 v101의 관리자 시험 방송이다. 12/03 실제 관람과 기기 측정을 거쳐 Beta 여부를 결정한다. 별도 승인 대상인 Phase 6-E 후보에서 기존 봉인 경기 편성을 재배포 없이 조정하고 단계별로 시험할 수 있다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md)
