@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · Phase 4-D.2 독립 Sites 리허설
 
-PR #12 보관 ZIP·내부 tar·추출 파일 325개와 v97 소스 tree를 재대조했다. 두 Worker에서 운영 OAuth 콜백을 찾았고, 자격 증명 없는 격리 origin에서 로그인 시작·콜백 모두 내부 303, 외부 요청 0건을 관측했다. 비용·D1 격리 조건 때문에 실제 게시·원복은 미실행이다. [4-D.2 결과와 재개 조건](operations/PHASE_4D2_HOSTED_REHEARSAL.md) · [감사 PR](https://github.com/darkkyoung/Holocron/pull/15) · [감사 Checks](https://github.com/darkkyoung/Holocron/pull/15/checks) · [동결 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
+소유자가 포함 사용량 사용 및 새 프로젝트에서의 사전 확인을 명시해 1차 기록을 갱신했다. 새 사이트의 허용 사용자는 소유자 1명이다. v97 저장 버전 1, 배포 ID 없음. #12의 실제 목적지 패키지를 대조했다. 새 프로젝트의 공식 D1 조회는 저장 후에도 바인딩 0건이어서 게시·합성 데이터 입력·hosted 원복은 미실행이다. [4-D.2 결과와 재개 조건](operations/PHASE_4D2_HOSTED_REHEARSAL.md) · [감사 PR](https://github.com/darkkyoung/Holocron/pull/15) · [감사 Checks](https://github.com/darkkyoung/Holocron/pull/15/checks) · [동결 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
 
 ## 2026-12-02 · Phase 4-D.1 · 과거 게시·DB 장애 모형·Worker 원복
 

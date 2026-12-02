@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · Phase 4-D.2 독립 Sites 리허설
 
-소유자의 독립 리허설 승인이 접수됐다. 추가 지출 0원과 운영 D1 비공유 근거를 확보하지 못해 사이트 생성 전에 중단했다. 신규 사이트·D1 각 0개, 게시 0/3회다. DDL/Journal이 보이지 않을 때의 부분 리허설도 승인 범위다. 운영 pending 0은 미확인이고 v97 유지 권고다. [4-D.2 결과와 재개 조건](operations/PHASE_4D2_HOSTED_REHEARSAL.md) · [감사 PR](https://github.com/darkkyoung/Holocron/pull/15) · [감사 Checks](https://github.com/darkkyoung/Holocron/pull/15/checks) · [동결 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
+새 소유자 전용 비공개 프로젝트 1개에 v97을 버전 1로 저장했다. 공식 D1 조회는 저장 전·후 모두 바인딩 0개, 생략 0개였다. 운영과의 비공유를 입증할 수 없어 첫 게시 전 중단했다(0/3회). 원본 #12의 324개 파일과 manifest의 다른 필드가 신규 대상용 패키지에서 일치했다. 기존 테스트 사이트를 재사용하며 운영 v97 유지 권고다. [4-D.2 결과와 재개 조건](operations/PHASE_4D2_HOSTED_REHEARSAL.md) · [감사 PR](https://github.com/darkkyoung/Holocron/pull/15) · [감사 Checks](https://github.com/darkkyoung/Holocron/pull/15/checks) · [동결 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
 
 ## 2026-12-02 · Phase 4-D.1 · 운영 배포 재검토
 
