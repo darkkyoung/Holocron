@@ -1,0 +1,38 @@
+name: Racing hosted readiness evidence
+on:
+  pull_request:
+    branches: [feat/phase-6a-racing-alpha]
+    paths:
+      - docs/operations/PHASE_6B_HOSTED_ALPHA.md
+      - .github/workflows/racing-hosted-evidence.yml
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.head_ref == 'qa/phase-6b-hosted-readiness'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Confirm the runtime and deployment inputs match the reviewed Alpha
+        run: |
+          git diff --exit-code 8b0bf64e9382f79292498a09dca84a6e8a193c99 HEAD -- . \
+            ':(exclude)docs/operations/PHASE_6B_HOSTED_ALPHA.md' \
+            ':(exclude)docs/PROJECT_HANDOFF.md' ':(exclude)docs/DEVLOG.md' \
+            ':(exclude)docs/ROADMAP.md' ':(exclude).github/workflows/racing-hosted-evidence.yml'
+      - name: Check the handoff and evidence links
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          report = Path('docs/operations/PHASE_6B_HOSTED_ALPHA.md')
+          for name in ('PROJECT_HANDOFF', 'DEVLOG', 'ROADMAP'):
+              document = Path('docs', name + '.md')
+              assert str(report.relative_to(document.parent)) in document.read_text(), name
+          for url in re.findall(r'\]\(([^)]+)\)', report.read_text()):
+              if not url.startswith('https://'):
+                  assert (report.parent / url).is_file(), url
+          PY
