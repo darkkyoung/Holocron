@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-02 · Phase 4-D.2 독립 Sites 리허설
+
+PR #12 보관 ZIP·내부 tar·추출 파일 325개와 v97 소스 tree를 재대조했다. 두 Worker에서 운영 OAuth 콜백을 찾았고, 자격 증명 없는 격리 origin에서 로그인 시작·콜백 모두 내부 303, 외부 요청 0건을 관측했다. 비용·D1 격리 조건 때문에 실제 게시·원복은 미실행이다. [4-D.2 결과와 재개 조건](operations/PHASE_4D2_HOSTED_REHEARSAL.md) · [감사 PR](https://github.com/darkkyoung/Holocron/pull/15) · [감사 Checks](https://github.com/darkkyoung/Holocron/pull/15/checks) · [동결 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
+
 ## 2026-12-02 · Phase 4-D.1 · 과거 게시·DB 장애 모형·Worker 원복
 
 Sites 97개 버전의 최신 게시 시도(성공 93·실패 4)를 각각 소스와 연결했다. 역사 백업 6개의 시간과 행을 대조했다. v89 도입 전후 기존 원장 403건과 v90~v97 재게시 구간의 기존 원장 431건이 보존됐다. 실제 후보 SQL의 부분 적용·재실행 차이를 재현했고 합성 D1을 계속 사용한 세 Worker 실행에서 뉴스·관리자 백업 200 및 DDL·전체 행 동일을 확인했다. 운영 배포와 신규 사이트 생성은 미실행이다. [감사 PR](https://github.com/darkkyoung/Holocron/pull/14) · [감사 Checks](https://github.com/darkkyoung/Holocron/pull/14/checks) · [상세 보고서·승인 요청안](operations/PHASE_4D1_ALTERNATIVE_VERIFICATION.md) · [배포 이력 97건](operations/PHASE_4D1_SITES_HISTORY.csv) · [후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
