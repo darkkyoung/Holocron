@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-02 · Phase 4-D / 12월 3~4일 결정 자료
+
+승인 검토 대상은 [#12 최종 `98dd02a792f36c05902363660af5992bdbc438ad`](https://github.com/darkkyoung/Holocron/pull/12)와 [보관 빌드 15561267905](https://github.com/darkkyoung/Holocron/actions/runs/46790934411/artifacts/15561267905)다. ZIP과 내부 체크섬을 직접 대조하고 같은 바이트에서 Chromium 13건·합성 계정·퀴즈·Credit·관리자 v10 백업을 확인했다. 운영 Wallet 165개·Ledger 521건은 12/02 백업과 일치했고 조회 시점 미결 상태는 0건이다. 실제 설치 Journal·전체 DDL·후보별 pending 0은 BLOCKED다. 운영은 v97 유지, 후보 배포는 보류한다. [최종 증거·지원 요청안·결정표](operations/PHASE_4D_FINAL_ACCEPTANCE.md) · [후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
+
 ## 2026-12-02 · Phase 4-C 본체 출시 후보
 
 운영 v97 원본을 GitHub tree 전체로 대조해 본체 후보를 분리했다. 12/02 백업 3,208행이 메모리 DB에서 재현됐다. 역사적 원장 489건은 모두 보존됐고 운영 원장 521건도 백업과 일치했다. 실제 설치 DDL과 무변경 배포 승인은 미결이다. [PR #12](https://github.com/darkkyoung/Holocron/pull/12) · [Checks](https://github.com/darkkyoung/Holocron/pull/12/checks) [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md) · [구현 15e8497](https://github.com/darkkyoung/Holocron/commit/15e8497b8ab5988a8722a474b462bddd60b8c586) · [최초 CI · 개발선 버전을 기대한 테스트 수정 전](https://github.com/darkkyoung/Holocron/actions/runs/46789909522)
