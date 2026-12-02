@@ -1,3 +1,4 @@
+import {recordRuntimeError} from '../observability/runtime-signals';
 import {CreditError,type CreditCommand,type CreditOwner,type CreditResult,type Wallet} from './types';
 import {refundSequencePredicate} from './refund-headroom';
 import {rewardWalletsSql} from './rewards/provenance';
@@ -67,12 +68,17 @@ export async function mutateCredit(database:D1Database,command:CreditCommand,now
   const statements=[prepareCreditMutation(database,command,entryId,now),database.prepare(entrySql).bind(command.owner.principalId,command.idempotencyKey),database.prepare(walletSql).bind(command.owner.principalId)];
   let results:D1Result[];
   try{results=await database.batch(statements);if(results.length!==3||results.some(result=>!result.success))throw new Error();}
-  catch{throw new CreditError('UNAVAILABLE');}
+  catch{
+    recordRuntimeError('CREDIT_TRANSACTION_FAILED');
+    throw new CreditError('UNAVAILABLE');
+  }
   const entry=results[1].results[0] as Entry|undefined,wallet=results[2].results[0] as Wallet|undefined;
   if(!wallet)throw new CreditError('OWNER_UNAVAILABLE');
   if(!entry){
     if(command.operation==='debit'&&wallet.balance<command.amount)throw new CreditError('INSUFFICIENT_BALANCE');
     if(command.operation==='refund'&&wallet.version<MAX_CREDIT_INTEGER)throw new CreditError('INVALID_REFUND');
+    // A capacity invariant blocks an otherwise eligible mutation. Insufficient funds above are expected.
+    recordRuntimeError('CREDIT_TRANSACTION_FAILED');
     // Remaining capacity rejection concerns reserved ledger slots, never reserved balance.
     if(wallet.version<MAX_CREDIT_INTEGER&&(command.operation==='debit'||command.operation==='claim'||command.amount<=MAX_CREDIT_INTEGER-wallet.balance))throw new CreditError('REFUND_CAPACITY');
     throw new CreditError('OVERFLOW');

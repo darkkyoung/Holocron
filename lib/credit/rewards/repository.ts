@@ -1,3 +1,4 @@
+import {recordRuntimeError} from '../../observability/runtime-signals';
 import {policyValueSql,readPolicy} from '../policy-settings/repository';
 import {publicPolicy} from '../policy-settings/domain';
 import {rewardWalletsSql} from './provenance';
@@ -30,5 +31,8 @@ export async function claimVisitRewards(database:D1Database,owner:CreditOwner,no
       return row?[{reason:claim.reason,requested:row.requested,applied:row.applied,...(index===2?{streak:attendance.streak}:{})}]:[];
     });
     return {balance:wallet.balance,ownerType:wallet.type,cap:wallet.type==='guest'?10:null,attendance,rewards,policy:publicPolicy(await readPolicy(database))};
-  }catch{throw new CreditError('UNAVAILABLE');}
+  }catch{
+    recordRuntimeError('CREDIT_TRANSACTION_FAILED');
+    throw new CreditError('UNAVAILABLE');
+  }
 }

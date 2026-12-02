@@ -1,3 +1,4 @@
+import {recordRuntimeError} from '../observability/runtime-signals';
 import {recoverAutomaticSwnnImages,AUTO_SWNN_IMAGE_BUDGET_MS} from './image-recovery';
 import {collect,type CollectionResult} from '@/lib/collect';
 import {acquireCollectionLock,releaseCollectionLock,saveCollectionRun} from './run-repository';
@@ -47,7 +48,9 @@ export async function runCollectionWith(trigger:CollectionTrigger,deps:Collectio
   const startedAt=deps.now().toISOString();
   const owner=deps.createOwner();
   const expiresAt=new Date(Date.parse(startedAt)+COLLECTION_LOCK_LEASE_MS).toISOString();
-  const acquired=await deps.acquire(owner,trigger,startedAt,expiresAt);
+  let acquired:boolean;
+  try { acquired = await deps.acquire(owner,trigger,startedAt,expiresAt); }
+  catch (error) { recordRuntimeError('COLLECTION_FAILED'); throw error; }
   if(!acquired){
     const finishedAt=deps.now().toISOString();
     const skipped={...emptyMetadata(trigger,startedAt,'skipped'),finishedAt,report:['현재 다른 수집 작업이 진행 중입니다.']};
@@ -73,19 +76,21 @@ export async function runCollectionWith(trigger:CollectionTrigger,deps:Collectio
       duplicateCount:result.sources.reduce((sum,source)=>sum+source.duplicate,0),activeSources:result.activeSources,
       sources:result.sources,localization:result.localization,report:result.report,error:'',
     };
-    try{await deps.updateHealth(result,finishedAt);}catch(error){console.error('[collection] failed to update source health',error);}
+    try{await deps.updateHealth(result,finishedAt);}catch{recordRuntimeError('COLLECTION_STATE_FAILED');}
     await deps.save(metadata);
+    if (metadata.status === 'partial') recordRuntimeError('COLLECTION_PARTIAL');
+    if (metadata.status === 'failed') recordRuntimeError('COLLECTION_FAILED');
     console.info(`[collection] ${trigger} run finished with ${metadata.status}`);
     return {...metadata,ok:metadata.status!=='failed'};
   }catch(error){
     const finishedAt=deps.now().toISOString();
     const message=errorMessage(error);
     const failed={...emptyMetadata(trigger,startedAt,'failed'),at:finishedAt,finishedAt,report:['수집 실행에 실패했습니다.'],error:message};
-    try{await deps.save(failed);}catch(saveError){console.error('[collection] failed to save run metadata',saveError);}
-    console.error(`[collection] ${trigger} run failed`,message);
+    try{await deps.save(failed);}catch{recordRuntimeError('COLLECTION_STATE_FAILED');}
+    recordRuntimeError('COLLECTION_FAILED');
     throw error;
   }finally{
-    try{await deps.release(owner);}catch(error){console.error('[collection] failed to release lease',error);}
+    try{await deps.release(owner);}catch{recordRuntimeError('COLLECTION_STATE_FAILED');}
   }
 }
 

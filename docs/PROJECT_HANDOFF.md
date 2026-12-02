@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-02 · Phase 5-B 진단 운영 v99 및 오류 기록 개발
+
+운영은 **Sites v99 / 환경 revision 66**이다. [PR #17](https://github.com/darkkyoung/Holocron/pull/17) `327d98994bf02f364f20e93920ec2832df403cb7`을 14:32 KST에 1회 게시했다. 운영 진단은 정상 9·뉴스 주의 1·호스팅 UNKNOWN 1, 익명 접근 차단과 JSON 다운로드를 확인했다. 기존 지갑 176개·원장 556건이 그대로 보존됐다. Star Wars News Net·Forbes 경고 및 운영 클립보드 권한 제한이 남아 있다. 사이트 전체 영속 로그는 제공되지 않으며, 자동 오류 관측·관리자 조회와 수동 복사 대안은 별도 개발 후보이다. 운영 Journal·DDL·pending은 기존 위험 수용 범위다. [운영 증거와 오류 기록 검증](operations/PHASE_5B_RUNTIME_LOGGING.md)
+
 ## 2026-12-02 · Phase 5-A 관리자 진단 개발
 
 운영 v98 게시와 기준선 검증을 마친 뒤 별도 브랜치에서 관리자 수동 페이지·API를 구현했다. 기존 수집 상태와 인증 모듈을 재사용하고 v10 스키마 및 Credit 정합성을 읽기 전용으로 검사한다. 보고서에는 고정 코드와 관측 가능한 근거만 들어간다. 복사·JSON 내보내기 및 합성 장애 검증을 완료했다. Production 추가 배포는 별도 승인 대상이다. [진단 설계·검증](operations/PHASE_5A_SYSTEM_DIAGNOSTICS.md) · [본체 운영 기록](operations/PHASE_5A_CONTROLLED_RELEASE.md)

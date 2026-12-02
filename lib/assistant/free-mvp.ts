@@ -1,3 +1,4 @@
+import {markExpectedUnavailable} from '../observability/runtime-signals';
 import {readArchiveSnapshot} from '../news/archive-snapshot';
 import {retrieveStories} from './retrieval';
 import {storyEvidence,citationUrl,fingerprintStory} from './evidence';
@@ -114,7 +115,10 @@ async function runFreeMvp(db:D1Database,actor:FreeActor,input:FreeInput,deps:Fre
 export async function handleFreeMvp(request:Request,deps:FreeMvpDependencies):Promise<Response>{
   try{
     if(request.method!=='POST')throw new PublicMutationError(405,'');
-    if(!deps.enabled||!deps.fetcher)throw new AssistantError('ASSISTANT_UNAVAILABLE',503);
+    if (!deps.enabled || !deps.fetcher) {
+      markExpectedUnavailable();
+      throw new AssistantError('ASSISTANT_UNAVAILABLE',503);
+    }
     const site=request.headers.get('sec-fetch-site');
     if(site&&site!=='same-origin')throw new PublicMutationError(403,'');
     const origin=request.headers.get('origin');

@@ -18,7 +18,6 @@ export async function POST(request:Request){
   try{return Response.json(await setBetaAnalyticsStart(input.date,input.time));}
   catch(error){
     if(error instanceof AnalyticsInputError)return Response.json({error:error.message},{status:400});
-    console.error('Failed to set beta analytics start',error);
     return Response.json({error:'베타 측정 기준을 저장하지 못했습니다.'},{status:500});
   }
 }

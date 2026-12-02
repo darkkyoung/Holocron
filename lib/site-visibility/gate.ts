@@ -1,3 +1,4 @@
+import {recordRuntimeError} from '../observability/runtime-signals';
 import {verifyAdminSessionToken} from '../admin/session-crypto';
 import {readCookie} from '../identity/signed-cookie';
 import {authorizeScheduler} from '../collection/scheduler-auth';
@@ -16,7 +17,7 @@ export async function siteVisibilityGate(request:Request,env:Environment):Promis
  if(admin)return null;
  if(path==='/api/scheduled/collect'&&request.method==='POST'&&authorizeScheduler(request.headers.get('authorization'),env.HOLOCRON_SCHEDULER_SECRET)==='authorized')return null;
  let value;try{if(!env.DB)throw Error();value=await readVisibility(env.DB);if(value.mode==='PUBLIC')return null;}
- catch{value={...defaultVisibility(),mode:'MAINTENANCE' as const};}
+ catch{recordRuntimeError('DB_OPERATION_FAILED');value={...defaultVisibility(),mode:'MAINTENANCE' as const};}
  const api=path.startsWith('/api/'),rsc=request.headers.has('rsc')||path.startsWith('/_next/data/')||path.endsWith('.rsc')||new URL(request.url).searchParams.has('_rsc');
  if(api||rsc)return new Response(request.method==='HEAD'?null:JSON.stringify({error:'SITE_MAINTENANCE'}),{status:503,headers:{...headers,'Content-Type':'application/json; charset=utf-8'}});
  return new Response(request.method==='HEAD'?null:maintenanceHtml(value),{status:503,headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"}});

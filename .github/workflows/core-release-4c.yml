@@ -1,7 +1,7 @@
 name: Core RC on Sites v97 source
 on:
   pull_request:
-    branches: [baseline/sites-v97-core, qa/phase-5a-release-record]
+    branches: [baseline/sites-v97-core, qa/phase-5a-release-record, feat/admin-system-diagnostics-5a]
 permissions:
   contents: read
 jobs:
@@ -17,6 +17,7 @@ jobs:
         with: {version: 11.25.0}
       - run: pnpm install --frozen-lockfile
       - run: node scripts/test-core-release-inputs.mjs
+      - run: node --test scripts/test-runtime-errors.mjs
       - run: |
           for suite in news-work collection scheduled-collection news-explorer works quiz google-account google-runtime admin-auth admin-rate-limit guest-rewards credit-foundation credit-policy credit-policy-ui assistant-refund-safety backup ai-placeholder site-visibility; do
             pnpm "test:$suite"
