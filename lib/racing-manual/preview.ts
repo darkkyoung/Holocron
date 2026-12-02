@@ -1,4 +1,4 @@
-import {readCookie,signCookie,verifyCookie} from '../identity/signed-cookie';
+import {encode,readCookie,signCookie,verifyCookie} from '../identity/signed-cookie';
 import {gateway} from '../racing-broadcast/gateway';
 import {command,controlError,reply} from './control';
 import {manualReader,type Pack,type Race} from './reader';
@@ -21,17 +21,21 @@ function windowFor(stage:unknown,race:Race):[number,number] | null {
 
 export async function preview(req:Request, pack:Pack, nonce:string, secret:string|undefined) {
   try {
+    if (!secret) return reply({error:'CONTROL_UNAVAILABLE'},503);
+    // Use the existing admin credential format and isolate its signing domain from the session token.
+    const signingKey = encode(new Uint8Array(await crypto.subtle.digest('SHA-256',
+      new TextEncoder().encode(DOMAIN+'\0'+secret))));
     if (req.method === 'POST') {
       const {id,stage} = await command(req);
       const race = pack.races.find(r => r.id===id);
       if (!race || !windowFor(stage,race)) return reply({error:'INVALID_STAGE'},400);
-      const ticket = await signCookie({id,stage,packId:pack.packId,nonce,anchor:Date.now()},DOMAIN,secret,lifetime);
+      const ticket = await signCookie({id,stage,packId:pack.packId,nonce,anchor:Date.now()},DOMAIN,signingKey,lifetime);
       const response = reply({started:true});
       response.headers.set('Set-Cookie',NAME+'='+ticket+'; Path='+PREVIEW_PATH+'; Max-Age='+lifetime+'; HttpOnly; Secure; SameSite=Strict');
       return response;
     }
     let ticket;
-    try { ticket = await verifyCookie(readCookie(req,NAME),DOMAIN,secret,lifetime); }
+    try { ticket = await verifyCookie(readCookie(req,NAME),DOMAIN,signingKey,lifetime); }
     catch { return reply({error:'PREVIEW_EXPIRED'},410); }
     const race = pack.races.find(r => r.id===ticket.id);
     if (!race || ticket.nonce!==nonce || ticket.packId!==pack.packId) return reply({error:'PREVIEW_EXPIRED'},410);

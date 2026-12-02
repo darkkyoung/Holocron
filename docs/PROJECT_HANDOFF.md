@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
 
-현재 운영은 Sites v101 / 환경 revision 66, PR #22 `72f05c5423a3b622d976c3b1e7231b418c855696`이다. 12/03 편성은 예선 20:00, 프리쇼 20:58, 본경기 21:00 KST다. 일반 관람자는 COMING SOON이다. 새 후보는 관리자 편성·단계별 시험 재생·편성 백업을 격리 검증했다. 운영 게시에는 별도 승인이 필요하다. 다음 관측은 실제 PC·모바일의 12/03 방송이다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md)
+현재 운영은 Sites v101 / 환경 revision 66, PR #22 `72f05c5423a3b622d976c3b1e7231b418c855696`이다. 12/03 편성은 예선 20:00, 프리쇼 20:58, 본경기 21:00 KST다. 일반 관람자는 COMING SOON이다. 새 후보는 관리자 편성·단계별 시험 재생·편성 백업을 격리 검증했다. 운영 게시에는 별도 승인이 필요하다. 다음 관측은 실제 PC·모바일의 12/03 방송이다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md) · [Draft PR #23](https://github.com/darkkyoung/Holocron/pull/23) · [최종 HEAD의 검사](https://github.com/darkkyoung/Holocron/pull/23/checks)
 
 계층형 아카이브와 성능 최적화 방향은 [로드맵](ROADMAP.md)에 기록했다.
 

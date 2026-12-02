@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
 
-12/02 v101 게시 1회와 기존 백업 3,464행의 전체 필드 보존을 확인했다. Phase 6-E에서 기존 관리자 화면에 예약·연기·취소와 독립된 단계별 시험 재생을 구현했다. 실제 12/03 편성은 수정하지 않았다. settings 원자적 수정, 관리자 인증, 백업 파일 복원, 패키지 브라우저·본체 회귀를 격리 검증했다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md)
+12/02 v101 게시 1회와 기존 백업 3,464행의 전체 필드 보존을 확인했다. Phase 6-E에서 기존 관리자 화면에 예약·연기·취소와 독립된 단계별 시험 재생을 구현했다. 실제 12/03 편성은 수정하지 않았다. settings 원자적 수정, 관리자 인증, 백업 파일 복원, 패키지 브라우저·본체 회귀를 격리 검증했다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md) · [Draft PR #23](https://github.com/darkkyoung/Holocron/pull/23) · [최종 HEAD의 검사](https://github.com/darkkyoung/Holocron/pull/23/checks)
 
 계층형 아카이브와 성능 최적화 방향은 [로드맵](ROADMAP.md)에 기록했다.
 

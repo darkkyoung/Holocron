@@ -55,6 +55,17 @@ export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspect
   if(manualCheck && !inspectReplay) {
     move(start-3600001);
     await page.goto(origin+'/admin/racing');
+    const input=page.getByLabel('본경기 일시 (KST)');
+    const format=time=>new Date(time+9*3600000).toISOString().slice(0,16);
+    await input.fill(format(start+3600000));
+    await page.getByRole('button',{name:'예약 · 변경 저장'}).click();
+    await page.getByText('편성을 저장했습니다.').waitFor();
+    await page.reload();
+    await input.waitFor();
+    assert.equal(await input.inputValue(),format(start+3600000));
+    await input.fill(format(start));
+    await page.getByRole('button',{name:'예약 · 변경 저장'}).click();
+    await page.getByText('편성을 저장했습니다.').waitFor();
     await page.getByLabel('시험 재생 구간').selectOption('main');
     await page.getByRole('button',{name:'봉인 경기 시험 재생'}).click();
     await page.getByRole('heading',{name:'봉인 경기 시험 재생'}).waitFor();
