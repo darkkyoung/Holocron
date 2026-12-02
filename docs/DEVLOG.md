@@ -1,5 +1,11 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
+
+12/02 v101 게시 1회와 기존 백업 3,464행의 전체 필드 보존을 확인했다. Phase 6-E에서 기존 관리자 화면에 예약·연기·취소와 독립된 단계별 시험 재생을 구현했다. 실제 12/03 편성은 수정하지 않았다. settings 원자적 수정, 관리자 인증, 백업 파일 복원, 패키지 브라우저·본체 회귀를 격리 검증했다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md)
+
+계층형 아카이브와 성능 최적화 방향은 [로드맵](ROADMAP.md)에 기록했다.
+
 ## Phase 6-C · 간소화 Premiere 후보
 
 PR #20 엔진과 장면 projector를 재사용했다. 합성 1경기 재현 hash 일치, 7경기 입력 생성 및 실제 빌드의 관리자 3D·재접속·FINAL/Replay와 본체 회귀를 검증했다. 시험 경기는 영속 공식 시즌 기록을 작성하지 않는다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [Draft PR #22](https://github.com/darkkyoung/Holocron/pull/22) · [최종 HEAD와 CI](https://github.com/darkkyoung/Holocron/pull/22/checks)

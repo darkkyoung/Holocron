@@ -1,5 +1,11 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
+
+현재 운영은 Sites v101 / 환경 revision 66, PR #22 `72f05c5423a3b622d976c3b1e7231b418c855696`이다. 12/03 편성은 예선 20:00, 프리쇼 20:58, 본경기 21:00 KST다. 일반 관람자는 COMING SOON이다. 새 후보는 관리자 편성·단계별 시험 재생·편성 백업을 격리 검증했다. 운영 게시에는 별도 승인이 필요하다. 다음 관측은 실제 PC·모바일의 12/03 방송이다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md)
+
+계층형 아카이브와 성능 최적화 방향은 [로드맵](ROADMAP.md)에 기록했다.
+
 ## Phase 6-C · 간소화 Premiere 후보
 
 운영은 Sites v100 / 환경 revision 66이다. 12/03 관리자 합성 경기 1건을 사전 봉인했다. 로컬 생성 + Sites 서버 시각 방송으로 분리한 후보이며 변경된 방식의 운영 게시 1회는 별도 승인 대상이다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [Draft PR #22](https://github.com/darkkyoung/Holocron/pull/22) · [최종 HEAD와 CI](https://github.com/darkkyoung/Holocron/pull/22/checks)

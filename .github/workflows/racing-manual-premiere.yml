@@ -1,7 +1,7 @@
 name: Manual Racing Premiere
 on:
   pull_request:
-    branches: [qa/phase-6b-hosted-readiness]
+    branches: [qa/phase-6b-hosted-readiness, feat/manual-racing-premiere]
 permissions:
   contents: read
 jobs:
@@ -18,6 +18,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm exec tsc --noEmit && pnpm lint
+      - name: Schedule persistence, weekly defaults, core backup and Credit regression
+        run: |
+          node scripts/test-manual-schedule.mjs
+          pnpm test:backup
+          pnpm test:credit-foundation
       - name: Ordinary build and existing broadcast contract
         run: |
           pnpm build
@@ -25,7 +30,7 @@ jobs:
           node --import ./scripts/sites-env.mjs scripts/test-racing-premiere.mjs
       - name: Freeze and reproduce a disposable private CI fixture
         run: |
-          node scripts/prepare-manual-premiere.mjs 2027-01-04 1 "$RUNNER_TEMP/ci-race"
+          node scripts/prepare-manual-premiere.mjs 2090-01-02 1 "$RUNNER_TEMP/ci-race"
           node scripts/prepare-manual-premiere.mjs --rebuild "$RUNNER_TEMP/ci-race/recipe.json" "$RUNNER_TEMP/ci-copy"
           cmp "$RUNNER_TEMP/ci-race/pack.json" "$RUNNER_TEMP/ci-copy/pack.json"
           echo "HOLOCRON_MANUAL_PACK=$RUNNER_TEMP/ci-race/pack.json" >> "$GITHUB_ENV"

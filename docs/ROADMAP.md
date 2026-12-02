@@ -1,5 +1,11 @@
 # HOLOCRON Roadmap
 
+## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
+
+현재 운영은 v101의 관리자 시험 방송이다. 12/03 실제 관람과 기기 측정을 거쳐 Beta 여부를 결정한다. 별도 승인 대상인 Phase 6-E 후보에서 기존 봉인 경기 편성을 재배포 없이 조정하고 단계별로 시험할 수 있다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md)
+
+소규모인 현재는 계층 저장소를 구축하지 않는다. 뉴스 서버 페이지네이션과 검색 최적화를 우선 검토한다. Racing에서는 고유 경기 ID, 엔진·자산 버전과 원본을 보존하고 메타데이터·압축 Replay·공통 그래픽 자산을 분리해 필요한 항목만 로드하는 방향이다. 저장 용량과 응답 시간을 측정한 뒤 Hot/Warm/Cold 계층 및 Racing 전용 서버·서브도메인의 필요성을 판단한다. 7일·90일은 보존 기간 예시이며 확정값이 아니다. Galactic Stock Exchange와 Minecraft/Roblox 연동은 장기 구상이다.
+
 ## Phase 6-C · 간소화 Premiere 후보
 
 12/07 본체와 12/09~11 Racing 공개 Beta 목표를 유지한다. 다음 실운영 단계는 수동 관리자 시험 방송 후보 게시 승인과 실기기 확인이다. 자동 생성기·영속 FINAL·정규 시즌은 별도이며 기존 6-A/B 설계와 장기 경제 계획을 유지한다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [Draft PR #22](https://github.com/darkkyoung/Holocron/pull/22) · [최종 HEAD와 CI](https://github.com/darkkyoung/Holocron/pull/22/checks)

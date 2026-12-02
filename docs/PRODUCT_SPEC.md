@@ -1,5 +1,11 @@
 # HOLOCRON Product Specification
 
+## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
+
+봉인 경기의 수동 편성은 관리자 전용이다. 월~일 정규 경기는 KST 20:00 예선, 20:58 프리쇼, 21:00 본경기가 기본이고 특별 경기는 날짜·본경기 시각을 지정할 수 있다. 예선 시작 후 일정은 고정한다. 즉시 시험 방송은 독립 시계로 기존 기록을 재생한다. 시즌 순위와 Credit에는 반영하지 않는다. 일반 사용자는 COMING SOON을 본다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md)
+
+소규모인 현재는 계층 저장소를 구축하지 않는다. 뉴스 서버 페이지네이션과 검색 최적화를 우선 검토한다. Racing에서는 고유 경기 ID, 엔진·자산 버전과 원본을 보존하고 메타데이터·압축 Replay·공통 그래픽 자산을 분리해 필요한 항목만 로드하는 방향이다. 저장 용량과 응답 시간을 측정한 뒤 Hot/Warm/Cold 계층 및 Racing 전용 서버·서브도메인의 필요성을 판단한다. 7일·90일은 보존 기간 예시이며 확정값이 아니다. Galactic Stock Exchange와 Minecraft/Roblox 연동은 장기 구상이다.
+
 ## 장기 제품 방향 · 가상 팀 주식
 
 장기 구상에서 팀은 가상 주식의 신규 발행 대금을 팀 금고로 받아 차량 외관이나 방송 연출에 사용할 수 있다. 팀 발행과 2차 거래는 Credit 이전으로 구분하고, 신규 보상과 실제 소각만 통화량에 반영한다. 현재의 비현금성 Credit 정책, 경기 공정성과 감사 가능한 원장을 유지한다. 시장 결제·게임 연동은 향후 별도 승인 사항이며 실제 주식, 현금화 및 외부 플랫폼 유료 자산 전환은 승인 범위 밖이다. [장기 경제 구상](racing/GALACTIC_STOCK_EXCHANGE_VISION.md) · [소유자 구상 PR #18](https://github.com/darkkyoung/Holocron/pull/18)

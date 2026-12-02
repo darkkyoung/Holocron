@@ -2,8 +2,8 @@ import {policy, type SnapshotReader} from '../racing-broadcast/gateway';
 import type {Entry, Shot} from '../racing-broadcast/projection';
 
 type Block = {at:number; data:string};
-type Race = {id:string; start:number; end:number; blocks:Block[]};
-type Pack = {mode:'manual-premiere-v1'; entries:Entry[]; races:Race[]};
+export type Race = {id:string; start:number; end:number; podiumAt:number; blocks:Block[]};
+export type Pack = {packId:string; mode:'manual-premiere-v1'; entries:Entry[]; races:Race[]};
 declare const __MANUAL_PREMIERE__: Pack | null;
 export const manualPack = __MANUAL_PREMIERE__;
 

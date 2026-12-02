@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {join,relative} from 'node:path';
 import {gunzipSync} from 'node:zlib';
+import {checkControl} from './racing/control-acceptance.mjs';
 import {checkAlphaBrowser} from './racing/premiere-browser.mjs';
 
 const source=JSON.parse(await readFile(process.env.HOLOCRON_MANUAL_PACK,'utf8'));
@@ -27,7 +28,8 @@ const terminal=frameRows.at(-1);
 assert.equal(terminal[0],race.end);
 assert.equal(terminal[1].phase,'FINAL');
 
-await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.argv.includes('--inspect-replay'),manualCheck:async({dispatch,move,token,origin})=>{
+await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.argv.includes('--inspect-replay'),manualCheck:async(fixture)=>{
+  const {dispatch,move,token,origin}=fixture;
   const cookie={cookie:'holocron_admin_session='+token};
   const get=(suffix='',headers=cookie)=>dispatch(origin+'/api/racing/watch'+suffix,headers);
   async function json(suffix='',status=200,headers=cookie){
@@ -38,9 +40,7 @@ await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.arg
     return JSON.parse(bytes);
   }
   move(start-3600001);
-  const agenda=await dispatch(origin+'/api/admin/racing',cookie);
-  assert.deepEqual(await agenda.json(),{mode:'manual-premiere-v1',races:source.races.map(({id,start})=>({id,start}))});
-  assert.equal((await dispatch(origin+'/api/admin/racing',cookie,'POST')).status,405);
+  await checkControl(fixture,race,frameRows);
   assert.equal((await dispatch(origin+'/api/admin/racing')).status,401);
   assert.deepEqual(await json(),{phase:'SCHEDULED'});
   assert.deepEqual(await json('?archive=1'),{races:[]});

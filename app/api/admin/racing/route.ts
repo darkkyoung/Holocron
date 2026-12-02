@@ -1,5 +1,6 @@
 import {env} from 'cloudflare:workers';
 import {getAdminSession} from '@/lib/admin/session';
+import {manualControl} from '@/lib/racing-manual/control';
 import {manualPack} from '@/lib/racing-manual/reader';
 import {adminConsole,sameOriginMutation} from '@/lib/racing-admin/commands';
 
@@ -8,8 +9,8 @@ const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cach
 async function handle(req:Request,mutate:boolean){
  if(manualPack){
   if(!await getAdminSession())return reply({error:'LOGIN_REQUIRED'},401);
-  if(mutate)return reply({error:'MANUAL_READ_ONLY'},405);
-  return reply({mode:'manual-premiere-v1',races:manualPack.races.map(({id,start})=>({id,start}))});
+  if(!env.DB)return reply({error:'CONTROL_UNAVAILABLE'},503);
+  return manualControl(req,env.DB,manualPack);
  }
  const e=env as unknown as {RACING_ISOLATED_DB?:D1Database;RACING_ADMIN_ORIGIN?:string;RACING_SEAL_KEY?:string;RACING_KEYRING?:string};
  if(!e.RACING_ISOLATED_DB||!e.RACING_ADMIN_ORIGIN)return reply({error:'DISABLED'},503);
