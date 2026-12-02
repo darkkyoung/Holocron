@@ -18,7 +18,7 @@ const findings = {
   AI_OFF: ['ai', 'info', 'AI 공급자 호출이 비활성 상태입니다.', 'AI 공개 대기', '정책에 따른 정상 상태입니다.'],
   AI_ON: ['ai', 'info', '승인과 공급자 호출 설정이 활성 상태입니다.', 'AI 이용 구성', '실제 공급자 가용성은 별도로 확인하세요.'],
   AI_POLICY_DRIFT: ['ai', 'warning', '환경의 AI 활성화 요청이 승인 상태와 다릅니다.', 'AI 운영 구성', '환경과 공개 승인 상태를 확인하세요.'],
-  RACING_OFF: ['racing', 'info', '본체에서 Racing은 COMING SOON입니다.', 'Racing 공개 대기', '정책에 따른 정상 상태입니다.'],
+  RACING_OFF: ['racing', 'info', '일반 방문자에게 Racing은 COMING SOON입니다.', 'Racing 공개 대기', '정책에 따른 정상 상태입니다.'],
   BUILD_KNOWN: ['build', 'info', '빌드 소스 SHA를 확인했습니다.', '현재 Worker 빌드', '해당 SHA를 Sites 버전 이력과 대조하세요.'],
   BUILD_UNKNOWN: ['build', 'unknown', '빌드 소스 SHA가 제공되지 않았습니다.', '현재 Worker 빌드', 'Sites 버전 이력에서 확인하세요.'],
   HOST_UNKNOWN: ['hosting', 'unknown', 'Worker에서 플랫폼 배포 상태를 조회할 수 없습니다.', '배포 이벤트와 Worker 시작 전 실패', 'Sites 외부 배포 로그를 확인하세요.'],

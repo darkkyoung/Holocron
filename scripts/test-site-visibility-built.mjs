@@ -35,15 +35,18 @@ try{
   assert.equal(response.status,503,path);assert.equal((await response.json()).error.code,'ASSISTANT_UNAVAILABLE');
  }
  for(const suffix of ['', '?archive=1','?race=regular:2026-12-07:R1&offset=0']){
-  for(const headers of [{},{Cookie:cookie}]){
-   const response=await mf.dispatchFetch('https://local.test/api/racing/watch'+suffix,{headers});
-   assert.equal(response.status,404);
-  }
+  const anonymous = await mf.dispatchFetch('https://local.test/api/racing/watch' + suffix);
+  assert.equal(anonymous.status,403);
+  assert.deepEqual(await anonymous.json(),{phase:'COMING_SOON'});
+  const admin = await mf.dispatchFetch('https://local.test/api/racing/watch' + suffix,{headers:{Cookie:cookie}});
+  assert.equal(admin.status,503);
+  assert.deepEqual(await admin.json(),{phase:'UNAVAILABLE'});
  }
- for(const headers of [{},{Cookie:cookie}]){
-  const response=await mf.dispatchFetch('https://local.test/racing',{headers});
-  assert.equal(response.status,200);assert.match(await response.text(),/COMING SOON/);
- }
+ const publicRacing=await mf.dispatchFetch('https://local.test/racing');
+ assert.equal(publicRacing.status,200);
+ const publicShell=await publicRacing.text();assert.match(publicShell,/COMING SOON/);assert.doesNotMatch(publicShell,/비공개 Alpha · 프리미어 방송/);
+ const privateRacing=await mf.dispatchFetch('https://local.test/racing',{headers:{Cookie:cookie}});
+ assert.equal(privateRacing.status,200);assert.match(await privateRacing.text(),/비공개 Alpha · 프리미어 방송/);
  for(const [path,method] of [['/api/admin/backup','POST'],['/api/admin/ai-access','GET'],['/api/admin/ai-access','POST']]){
   const response=await mf.dispatchFetch('https://local.test'+path,{method});
   assert.equal(response.status,401,path);

@@ -1,5 +1,15 @@
 # HOLOCRON Roadmap
 
+## 2026-12-02 · 본체와 Racing 출시 일정
+
+12월 7일 본체 출시 목표의 현재 운영 기준은 관리자 런타임 오류 조회를 포함한 Sites v100이다. 12월 3일 통합 QA와 12월 4일 소유자 판단에서 남은 장애를 검토한다. 기존 뉴스 소스 두 곳 경고는 별도 개선 과제다.
+
+Racing은 [관리자 Private Alpha 후보](https://github.com/darkkyoung/Holocron/pull/20)의 격리 검증을 마치고 hosted 환경·비용·권한 승인을 기다린다. 12월 9~11일은 공개 Beta 목표 창이다. 실제 Alpha에서 서버 시각, 생성 복구, 하드웨어 GPU·모바일 성능을 검증한 뒤 공개 여부를 결정한다. 첫 Alpha·Beta의 예측·후원·주식·정산은 범위 밖이다. [승인안](operations/PHASE_6A_RACING_OPERATIONS.md) · [실행·QA](operations/PHASE_6A_RACING_QA.md)
+
+## 장기 후보 · Galactic Stock Exchange
+
+Racing 방송과 정규 시즌이 안정화된 뒤 팀 금고와 시각적 성장, 가상 팀 주식 발행·보유·거래에 대한 경제 모형을 검토한다. Credit 공급·회수와 Minecraft·Roblox 서버 연동은 일정이 정해지지 않은 먼 미래의 후보로 둔다. [장기 경제 구상](racing/GALACTIC_STOCK_EXCHANGE_VISION.md) · [소유자 구상 PR #18](https://github.com/darkkyoung/Holocron/pull/18)
+
 ## 2026-12-02 · Phase 4-C 본체 출시 후보
 
 12/03 본체 통합 QA → 12/04 담당자 GO/NO-GO → 승인된 후보의 독립 배포. 12/07은 목표일이다. 워커 배포 전 설치 Journal·DDL·pending 0과 최신 복원을 확인한다. AI 활성화와 Racing Alpha/Beta/정규 시즌은 별도 일정이다. [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md)
