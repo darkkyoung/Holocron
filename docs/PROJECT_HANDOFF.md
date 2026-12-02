@@ -1,5 +1,11 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-02 · Phase 5-A 운영 배포 전 인계
+
+소유자는 운영 설치 Journal·전체 DDL·후보별 pending migration의 미확인 위험을 수용했다. 세 항목은 **UNKNOWN**이다. 직전 백업과 데이터 검증을 통과하면 기존 운영 Sites에 [동결된 PR #12](https://github.com/darkkyoung/Holocron/pull/12) `98dd02a792f36c05902363660af5992bdbc438ad`의 정상 게시 1회를 승인했다. 4-D.3과 추가 Sites 리허설은 종료하고 Cloudflare 이전은 보류한다. 아래 4-D 계열의 보류 권고는 당시의 판단이다.
+
+13:32 KST 확인 시점에 운영은 v97, 환경 revision 66, Phase 5-A 게시 시도 0회다. 저장된 v97 원복 대상을 확인했다. 새 일관 백업 확보와 검증이 다음 단계다. 게시 후 사후 백업과 기능 점검으로 안정성을 확인한 뒤 별도 브랜치에서 관리자 시스템 진단을 개발한다. [이번 사전 점검과 중단 조건](operations/PHASE_5A_CONTROLLED_RELEASE.md) · [동결 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
+
 ## 2026-12-02 · Phase 4-D.2 독립 Sites 리허설
 
 새 소유자 전용 비공개 프로젝트 1개에 v97을 버전 1로 저장했다. 공식 D1 조회는 저장 전·후 모두 바인딩 0개, 생략 0개였다. 운영과의 비공유를 입증할 수 없어 첫 게시 전 중단했다(0/3회). 원본 #12의 324개 파일과 manifest의 다른 필드가 신규 대상용 패키지에서 일치했다. 기존 테스트 사이트를 재사용하며 운영 v97 유지 권고다. [4-D.2 결과와 재개 조건](operations/PHASE_4D2_HOSTED_REHEARSAL.md) · [감사 PR](https://github.com/darkkyoung/Holocron/pull/15) · [감사 Checks](https://github.com/darkkyoung/Holocron/pull/15/checks) · [동결 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
