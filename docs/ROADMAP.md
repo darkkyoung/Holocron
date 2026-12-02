@@ -1,5 +1,9 @@
 # HOLOCRON Roadmap
 
+## Phase 6-C · 간소화 Premiere 후보
+
+12/07 본체와 12/09~11 Racing 공개 Beta 목표를 유지한다. 다음 실운영 단계는 수동 관리자 시험 방송 후보 게시 승인과 실기기 확인이다. 자동 생성기·영속 FINAL·정규 시즌은 별도이며 기존 6-A/B 설계와 장기 경제 계획을 유지한다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [후보와 CI](https://github.com/darkkyoung/Holocron/pulls?q=is%3Apr+head%3Afeat%2Fmanual-racing-premiere)
+
 ## Phase 6-B · Hosted Private Alpha 게시 보류
 
 12/07 본체 출시는 v100 기준을 유지한다. Racing 12/09~11 공개 Beta 목표에는 hosted Private Alpha 검증이 선행한다. 전용 자원과 게시 승인은 접수했고, 현재 남은 일은 무과금 실행 위치와 사설 연결 확보, 실경기 방송 및 실제 GPU·모바일 확인이다. [실행 환경 비교와 재개 조건](operations/PHASE_6B_HOSTED_ALPHA.md)

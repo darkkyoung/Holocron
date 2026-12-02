@@ -1,0 +1,41 @@
+name: Manual Racing Premiere
+on:
+  pull_request:
+    branches: [qa/phase-6b-hosted-readiness]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.event.pull_request.head.sha }}'}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: pnpm/action-setup@v4
+        with: {version: 11.25.0}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec tsc --noEmit && pnpm lint
+      - name: Ordinary build and existing broadcast contract
+        run: |
+          pnpm build
+          pnpm test:site-visibility-built
+          node --import ./scripts/sites-env.mjs scripts/test-racing-premiere.mjs
+      - name: Freeze and reproduce a disposable private CI fixture
+        run: |
+          node scripts/prepare-manual-premiere.mjs 2027-01-04 1 "$RUNNER_TEMP/ci-race"
+          node scripts/prepare-manual-premiere.mjs --rebuild "$RUNNER_TEMP/ci-race/recipe.json" "$RUNNER_TEMP/ci-copy"
+          cmp "$RUNNER_TEMP/ci-race/pack.json" "$RUNNER_TEMP/ci-copy/pack.json"
+          echo "HOLOCRON_MANUAL_PACK=$RUNNER_TEMP/ci-race/pack.json" >> "$GITHUB_ENV"
+          echo "HOLOCRON_MANUAL_SHA256=$(cat "$RUNNER_TEMP/ci-race/pack.sha256")" >> "$GITHUB_ENV"
+      - name: Build and watch the packaged Premiere without racing bindings
+        run: |
+          pnpm build
+          diff -r drizzle dist/.openai/drizzle
+          cmp .openai/hosting.json dist/.openai/hosting.json
+          node scripts/test-racing-phase3c-assets.mjs
+          node --import ./scripts/sites-env.mjs scripts/test-core-4d-packaged.mjs
+          node --import ./scripts/sites-env.mjs scripts/test-manual-premiere.mjs
+          node scripts/test-racing-phase3c-http.mjs --browser

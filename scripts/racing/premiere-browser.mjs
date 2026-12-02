@@ -8,21 +8,32 @@ import assert from 'node:assert/strict';
 import {chromium} from '@playwright/test';
 import {loadTestModules} from '../test-module-loader.mjs';
 const require=createRequire(import.meta.url),{Miniflare}=createRequire(require.resolve('wrangler'))('miniflare');
-export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspectReplay=false}={}){
+export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspectReplay=false, manualCheck}={}){
  const origin='https://alpha.test';
  const root=resolve('dist/server'),config=JSON.parse(await readFile(join(root,'wrangler.json')));
  const files=(await readdir(root,{recursive:true})).filter(f=>f.endsWith('.js')&&f!==config.main);
  const secret=crypto.randomUUID(),auth=await loadTestModules(['lib/admin/session-crypto.ts']);
- const token=await auth.modules['lib/admin/session-crypto.ts'].createAdminSessionToken(secret);
+ const token=await auth.modules['lib/admin/session-crypto.ts'].createAdminSessionToken(secret,manualCheck ? start-7200000 : Date.now());
  let reads=0;
- const mf=new Miniflare({modules:[config.main,...files].map(f=>({type:'ESModule',path:join(root,f)})),modulesRoot:root,
+ const modules=[config.main,...files].map(f=>({type:'ESModule',path:join(root,f)}));
+ let testTime=start-3600000;
+ // This wrapper exists only in the test harness. The production entrypoint receives no clock headers.
+ if(manualCheck) modules.unshift({type:'ESModule',path:join(root,'test-clock.js'),contents:
+   `import worker from './${config.main.replace(/^\.\//,'')}'; let now; const real=Date.now;
+    Date.now=()=>now??real(); export default {fetch(req,env,ctx){
+      now=Number(req.headers.get('x-local-test-time')); return worker.fetch(req,env,ctx);
+    }}`});
+ const move=t=>{testTime=t;setTime(t);};
+ const mf=new Miniflare({modules,modulesRoot:root,
    compatibilityDate:config.compatibility_date,compatibilityFlags:config.compatibility_flags,d1Databases:['DB'],
-   bindings:{HOLOCRON_ADMIN_SESSION_SECRET:secret},serviceBindings:{RACING_BROADCAST_READER:r=>{
+   bindings:{HOLOCRON_ADMIN_SESSION_SECRET:secret},serviceBindings:manualCheck?{}:{RACING_BROADCAST_READER:r=>{
      assert.equal(r.headers.get('cookie'),null);reads++;return read(r);
    }},outboundService:()=>{throw Error('OUTBOUND_FORBIDDEN');}});
+ const dispatch=(url,headers={},method='GET')=>mf.dispatchFetch(url,{method,headers:manualCheck?{...headers,'x-local-test-time':String(testTime)}:headers});
  let browser;
  try{
   const db=await mf.getD1Database('DB');await db.prepare('CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT NOT NULL)').run();
+  if(manualCheck) await manualCheck({dispatch,move,token,start,end,origin});
   browser=await chromium.launch({headless:!inspectReplay,...(process.env.RACING_CHROME?{executablePath:process.env.RACING_CHROME}:{}),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const ctx=await browser.newContext(inspectReplay ? {viewport:{width:1280,height:800}} :
    {viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,hasTouch:true});
@@ -34,29 +45,29 @@ export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspect
     assert(path.startsWith(resolve('dist/client/_next/static')+sep));
     return route.fulfill({path});
    }
-   const r=await mf.dispatchFetch(url.href,{headers:await req.allHeaders()});
+   const r=await dispatch(url.href,await req.allHeaders());
    return route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:Buffer.from(await r.arrayBuffer())});
   });
   const page=await ctx.newPage();await page.goto(origin+'/racing');
   await page.getByText('COMING SOON',{exact:true}).waitFor();assert.equal(reads,0);
   await ctx.addCookies([{name:'holocron_admin_session',value:token,url:origin,httpOnly:true,secure:true}]);
-  const denied=await mf.dispatchFetch(origin+'/api/racing/watch');assert.equal(denied.status,403);assert.deepEqual(await denied.json(),{phase:'COMING_SOON'});
-  setTime(start-3600000);await page.reload();await page.getByText('퀄리파잉 프리쇼',{exact:true}).waitFor();
-  setTime(start-120000);await page.getByText('본경기 프리쇼',{exact:true}).waitFor();
-  setTime(start);await page.getByText('본경기',{exact:true}).waitFor();
+  const denied=await dispatch(origin+'/api/racing/watch');assert.equal(denied.status,403);assert.deepEqual(await denied.json(),{phase:'COMING_SOON'});
+  move(start-3600000);await page.reload();await page.getByText('퀄리파잉 프리쇼',{exact:true}).waitFor();
+  move(start-120000);await page.getByText('본경기 프리쇼',{exact:true}).waitFor();
+  move(start);await page.getByText('본경기',{exact:true}).waitFor();
   await page.waitForFunction(()=>Number(document.querySelector('.live-gl')?.dataset.frames)>0);
-  assert.equal(await page.locator('ol li').count(),8);assert(reads>=2);
+  assert.equal(await page.locator('ol li').count(),8);if(!manualCheck)assert(reads>=2);
   await mkdir('out',{recursive:true});
   await page.screenshot({path:inspectReplay?'out/alpha-v14-desktop.png':'out/alpha-v14-mobile.png'});
-  setTime(start+14000);
+  move(start+14000);
   await page.reload();
   await page.waitForFunction(()=>document.querySelector('time')?.textContent==='0:14');
   await page.getByLabel('중계 대상').selectOption('r8');
   await page.getByLabel('시점').selectOption('front');
   await page.waitForFunction(()=>document.querySelector('.live-gl')?.dataset.subject==='r8');
-  setTime(end+50);
+  move(end+50);
   await finalize();
-  await page.getByText('공식 최종 순위',{exact:true}).waitFor();
+  await page.getByText(manualCheck?'시험 경기 최종 순위':'공식 최종 순위',{exact:true}).waitFor();
   await page.getByText('본경기 다시보기',{exact:true}).click();
   await page.getByText('본경기',{exact:true}).waitFor();
   await page.getByRole('button',{name:'일시정지',exact:true}).click();

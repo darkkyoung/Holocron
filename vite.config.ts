@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import {manualPremiereDefine} from "./build/manual-premiere";
 import vinext from "vinext";
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
@@ -59,6 +60,8 @@ export default defineConfig(async () => {
   } catch { /* Source archives can be built without Git metadata. */ }
   return {
     define: { __HOLOCRON_BUILD_SHA__: JSON.stringify(buildSha) },
+    environments: {rsc: {define: {__MANUAL_PREMIERE__: manualPremiereDefine()}},
+      ssr: {define: {__MANUAL_PREMIERE__: "null"}}, client: {define: {__MANUAL_PREMIERE__: "null"}}},
     server: {
       ...(managedLinux ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] } : {}),
       ...(isCodexSeatbeltSandbox ? { watch: { useFsEvents: false, usePolling: true } } : {}),
