@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-02 · Phase 4-D.1 · 운영 배포 재검토
+
+12/04 판단 대상은 [#12](https://github.com/darkkyoung/Holocron/pull/12) `98dd02a792f36c05902363660af5992bdbc438ad`다. 운영 v90~v97에서 동일 0020 입력으로 8회 재게시 성공, 그 구간의 기존 Ledger 431건 전체 보존을 확인했다. v77·v78에는 0016 도입 중 SQLite 실패가 있었다. 누락·부분 적용 모형 7개와 합성 D1에서 v97 → #12 → v97 Worker 교체를 실행했다. 현재 운영의 설치 journal·전체 DDL·후보 pending 0은 여전히 미확인이다. v97 유지 권고. 다음 승인 대상은 새 소유자 전용 사이트와 전용 D1의 리허설이다. [감사 PR](https://github.com/darkkyoung/Holocron/pull/14) · [감사 Checks](https://github.com/darkkyoung/Holocron/pull/14/checks) · [상세 보고서·승인 요청안](operations/PHASE_4D1_ALTERNATIVE_VERIFICATION.md) · [배포 이력 97건](operations/PHASE_4D1_SITES_HISTORY.csv) · [후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
+
 ## 2026-12-02 · Phase 4-D / 12월 3~4일 결정 자료
 
 승인 검토 대상은 [#12 최종 `98dd02a792f36c05902363660af5992bdbc438ad`](https://github.com/darkkyoung/Holocron/pull/12)와 [보관 빌드 15561267905](https://github.com/darkkyoung/Holocron/actions/runs/46790934411/artifacts/15561267905)다. ZIP과 내부 체크섬을 직접 대조하고 같은 바이트에서 Chromium 13건·합성 계정·퀴즈·Credit·관리자 v10 백업을 확인했다. 운영 Wallet 165개·Ledger 521건은 12/02 백업과 일치했고 조회 시점 미결 상태는 0건이다. 실제 설치 Journal·전체 DDL·후보별 pending 0은 BLOCKED다. 운영은 v97 유지, 후보 배포는 보류한다. [최종 증거·지원 요청안·결정표](operations/PHASE_4D_FINAL_ACCEPTANCE.md) · [후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790934411)
