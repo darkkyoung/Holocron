@@ -1,5 +1,11 @@
 # HOLOCRON 프로젝트 인계
 
+## Phase 6-B · Hosted Private Alpha 게시 보류
+
+운영 v100 / 환경 revision 66을 재확인했다. [PR #20](https://github.com/darkkyoung/Holocron/pull/20)의 격리 CI 46821891983은 성공했다. 소유자가 승인한 Alpha 게시 1회는 미사용이다. 실제 계정에서 전용 DB·사설 역할·1분 실행 경로를 입증하지 못했고, Cloudflare 계정은 미연결이다. 다음 결정은 무과금 기존 백엔드 지정 또는 외부 계정 연결이다. [직접 관측·측정·재개 절차](operations/PHASE_6B_HOSTED_ALPHA.md)
+
+[Draft PR #21](https://github.com/darkkyoung/Holocron/pull/21) · [감사 커밋 115457e의 CI 46825885138](https://github.com/darkkyoung/Holocron/actions/runs/46825885138) · [최종 HEAD와 검사](https://github.com/darkkyoung/Holocron/pull/21/checks)
+
 ## 2026-12-02 · Phase 6-A 운영 및 Racing Alpha 인계
 
 운영은 **Sites v100 / 환경 revision 66**이다. [PR #19](https://github.com/darkkyoung/Holocron/pull/19) `079b362ea93fd3f47cbad7d2d6dacfc8f4602201`을 14:57 KST에 게시했다. [정확한 CI](https://github.com/darkkyoung/Holocron/actions/runs/46818792954)와 [게시 전후 백업·서비스 검증](operations/PHASE_6A_RUNTIME_RELEASE.md)을 확인한다. 현재 인스턴스 한정 24시간 관리자 오류 로그를 제공하며 운영 설치 Journal·DDL·pending migration은 기존 위험 수용 범위다.

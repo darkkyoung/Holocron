@@ -1,5 +1,11 @@
 # HOLOCRON Development Chronicle
 
+## Phase 6-B · Hosted Private Alpha 게시 보류
+
+운영 v100과 PR #20 HEAD를 대조했다. Linux 로컬에서 8명·10랩 본경기 생성 CPU가 12개 표본 모두 10ms를 넘었다. Workers Free의 실제 scheduled CPU와 별개로 기록했다. 운영 게시·리소스 생성·hosted 경기 0건. 계정 연결과 비용 조건이 확보되면 커스텀 미니 시즌 1경기로 실제 준비부터 Replay까지 검증한다. [측정 재현과 운영 판단](operations/PHASE_6B_HOSTED_ALPHA.md)
+
+[Draft PR #21](https://github.com/darkkyoung/Holocron/pull/21) · [감사 커밋 115457e의 CI 46825885138](https://github.com/darkkyoung/Holocron/actions/runs/46825885138) · [최종 HEAD와 검사](https://github.com/darkkyoung/Holocron/pull/21/checks)
+
 ## 2026-12-02 · Phase 6-A 런타임 로그 운영 및 Racing 통합
 
 오류 조회 PR #19를 v100으로 1회 게시하고 두 관리자 보고서의 JSON과 익명 API 차단, 뉴스·작품·퀴즈, 백업 보존을 확인했다. 기존 원장 589건을 보존했고, 추가 보상 33건 전부가 지갑 증가액에 대응했다. 일반 방문자에게 공개된 본체의 Racing은 COMING SOON이다. [운영 배포 증거](operations/PHASE_6A_RUNTIME_RELEASE.md)

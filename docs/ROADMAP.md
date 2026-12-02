@@ -1,5 +1,11 @@
 # HOLOCRON Roadmap
 
+## Phase 6-B · Hosted Private Alpha 게시 보류
+
+12/07 본체 출시는 v100 기준을 유지한다. Racing 12/09~11 공개 Beta 목표에는 hosted Private Alpha 검증이 선행한다. 전용 자원과 게시 승인은 접수했고, 현재 남은 일은 무과금 실행 위치와 사설 연결 확보, 실경기 방송 및 실제 GPU·모바일 확인이다. [실행 환경 비교와 재개 조건](operations/PHASE_6B_HOSTED_ALPHA.md)
+
+[Draft PR #21](https://github.com/darkkyoung/Holocron/pull/21) · [감사 커밋 115457e의 CI 46825885138](https://github.com/darkkyoung/Holocron/actions/runs/46825885138) · [최종 HEAD와 검사](https://github.com/darkkyoung/Holocron/pull/21/checks)
+
 ## 2026-12-02 · 본체와 Racing 출시 일정
 
 12월 7일 본체 출시 목표의 현재 운영 기준은 관리자 런타임 오류 조회를 포함한 Sites v100이다. 12월 3일 통합 QA와 12월 4일 소유자 판단에서 남은 장애를 검토한다. 기존 뉴스 소스 두 곳 경고는 별도 개선 과제다.
