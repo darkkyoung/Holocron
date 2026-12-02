@@ -17,7 +17,7 @@ PR 비교 기준은 같은 커밋에 고정한 baseline/sites-v97-core이고 후
 
 ## 패키징된 모바일 경로
 
-최초 격리 브라우저에서 뉴스 HTML은 200, 번들 CSS/JS는 404였으며 Credit 표시가 초기 상태에 머물렀다. v97의 worker-first 설정에는 정적 파일을 가져올 ASSETS 바인딩이 없었다. 후보는 같은 worker-first 순서를 보존하고 기존 공개 파일 목록의 GET/HEAD만 ASSETS에 위임한다. 문서, API, RSC는 기존 공개/점검 및 인증 검사를 거친다. D1 및 migration 입력은 그대로다. 휴대폰 폭 브라우저 테스트는 실제 빌드와 로컬 Wrangler, 합성 D1을 사용한다. 실제 Sites의 v97 장애로 판정하지 않는다. 승인 시 배포 대상의 정적 바인딩과 첫 뉴스 상호작용도 확인한다.
+최초 격리 브라우저에서 뉴스 HTML은 200, 번들 CSS/JS는 404였으며 Credit 표시가 초기 상태에 머물렀다. v97의 worker-first 설정에는 정적 파일을 가져올 ASSETS 바인딩이 없었다. 후보는 같은 worker-first 순서를 보존하고 기존 공개 파일 목록의 GET/HEAD만 ASSETS에 위임한다. 문서, API, RSC는 기존 공개/점검 및 인증 검사를 거친다. D1 및 migration 입력은 그대로다. 실제 빌드·로컬 Wrangler·합성 D1을 사용한 Chromium 화면 13건(360~1440px)이 로컬에서 통과했다. CI는 PR HEAD를 직접 체크아웃하고 검증한 dist를 core-rc-<HEAD> 아티팩트에 보존한다. COMMIT과 SHA256SUMS를 대조해 12/03 QA에 같은 바이트를 사용한다. 실제 Sites의 v97 장애로 판정하지 않는다. 승인 시 배포 대상의 정적 바인딩과 첫 뉴스 상호작용도 확인한다.
 
 ## 12월 2일 운영 읽기와 복원 결과
 

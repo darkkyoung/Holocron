@@ -4,7 +4,7 @@
 
 운영 v97 소스와 tree가 동일한 canonical `8c9caa20f6da2fa031612aea65fa0d4c6bd89793`에서 본체 후보를 분리했다. AI OFF, 앱 PUBLIC, Racing COMING SOON이다. 12/02 제공 백업 16개 데이터셋 3,208행 격리 복원 및 운영 Wallet 165개·Ledger 521건의 전체 행 비교가 통과했다. 설치 Journal·DDL·pending 0과 담당자의 승인 전까지 운영 배포는 BLOCKED다. [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md) · [Draft PR과 HEAD](https://github.com/darkkyoung/Holocron/pull/12) · [최종 CI](https://github.com/darkkyoung/Holocron/pull/12/checks) · [구현 15e8497](https://github.com/darkkyoung/Holocron/commit/15e8497b8ab5988a8722a474b462bddd60b8c586) · [최초 CI · 개발선 버전을 기대한 테스트 수정 전](https://github.com/darkkyoung/Holocron/actions/runs/46789909522)
 
-격리 Worker에서 정적 JS·CSS 404를 재현해 기존 허용 경로의 GET/HEAD에 ASSETS를 연결했다. 뉴스 화면의 Credit 초기화와 검색 상호작용을 실제 빌드에서 확인했다.
+격리 Worker에서 정적 JS·CSS 404를 재현해 기존 허용 경로의 GET/HEAD에 ASSETS를 연결했다. 뉴스 화면의 Credit 초기화와 검색 상호작용을 포함해 13개 Chromium 시나리오가 통과했다. [앱 구현 982a3be](https://github.com/darkkyoung/Holocron/commit/982a3be0a647d96ceb0b5f5629b09c4e7ccbb5a1) · [해당 구현 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790805058) · [후보 빌드 및 최종 CI](https://github.com/darkkyoung/Holocron/pull/12/checks)
 
 ## 2026-12-01 · Phase 4-B 개발선의 인계 기록
 

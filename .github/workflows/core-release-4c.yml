@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
+        with: {fetch-depth: 0, ref: '${{ github.event.pull_request.head.sha }}'}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - uses: pnpm/action-setup@v4
@@ -31,11 +31,24 @@ jobs:
           cmp .openai/hosting.json dist/.openai/hosting.json
       - run: pnpm test:site-visibility-built
       - run: node --import ./scripts/sites-env.mjs scripts/test-assistant-network-observation.mjs --built-worker
+      - name: Record the reviewed Worker, static assets and migration inputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/core-rc"
+          git rev-parse HEAD > "$RUNNER_TEMP/core-rc/COMMIT"
+          tar -C dist -czf "$RUNNER_TEMP/core-rc/core-dist.tar.gz" .
+          cd "$RUNNER_TEMP/core-rc"
+          sha256sum core-dist.tar.gz > SHA256SUMS
+          cat COMMIT SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-rc-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/core-rc/
   mobile:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: {ref: '${{ github.event.pull_request.head.sha }}'}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - uses: pnpm/action-setup@v4
