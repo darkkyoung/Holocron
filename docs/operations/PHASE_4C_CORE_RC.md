@@ -15,6 +15,10 @@ PR 비교 기준은 같은 커밋에 고정한 baseline/sites-v97-core이고 후
 | Credit | 기존 잔액, 원장, 미결 정산/환불 코드, 보상과 비용 이력을 보존한다. 무료 AI admission은 별도 settings 키를 쓴다. 모의 테스트에서 운영과 동일한 0020 형식의 미결 유료 거래가 남은 상태에서 신규 무료 요청 전후 회계 테이블을 비교한다. |
 | Racing | /racing은 관리자와 일반 사용자 모두 COMING SOON이다. watch/Seek/API·reader·WebGL·전용 D1/R2·예측 및 소비 코드는 포함하지 않는다. Private Alpha 구현과 검증은 #11에 보존했다. |
 
+## 패키징된 모바일 경로
+
+최초 격리 브라우저에서 뉴스 HTML은 200, 번들 CSS/JS는 404였으며 Credit 표시가 초기 상태에 머물렀다. v97의 worker-first 설정에는 정적 파일을 가져올 ASSETS 바인딩이 없었다. 후보는 같은 worker-first 순서를 보존하고 기존 공개 파일 목록의 GET/HEAD만 ASSETS에 위임한다. 문서, API, RSC는 기존 공개/점검 및 인증 검사를 거친다. D1 및 migration 입력은 그대로다. 휴대폰 폭 브라우저 테스트는 실제 빌드와 로컬 Wrangler, 합성 D1을 사용한다. 실제 Sites의 v97 장애로 판정하지 않는다. 승인 시 배포 대상의 정적 바인딩과 첫 뉴스 상호작용도 확인한다.
+
 ## 12월 2일 운영 읽기와 복원 결과
 
 | 증거 | 결과와 범위 |
@@ -38,7 +42,7 @@ node --import ./scripts/sites-env.mjs scripts/test-free-ai-phase4a.mjs
 
 ## 무변경 배포 조건과 분리된 게이트
 
-Core의 drizzle 파일 21개(0000~0020)와 journal, db/schema, v10 exporter/validator, 호스팅 매니페스트·DB 바인딩·빌드 설정·lockfile·예약 수집 workflow가 v97과 동일하다. 빌드 플러그인은 전체 drizzle 디렉터리를 dist/.openai/drizzle에 복사한다. 로컬 배포용 빌드에서 원본과 산출물의 디렉터리 전체 및 hosting.json이 바이트 단위로 일치했다. CI에서도 먼저 기준 commit과 소스를 비교하고 빌드 후 diff -r 및 cmp로 대조한다. #11/main에는 0021과 0022가 있으며 assistant_admissions를 재작성하고 제약/트리거를 교체한다. Sites 배포 시 대기 migration이 Worker 게시보다 먼저 실행될 수 있다. 후보에는 이 두 입력이 없다. 운영의 기존 migration 파일을 삭제하거나 journal을 편집한 이력이 없다.
+Core의 drizzle 파일 21개(0000~0020)와 journal, db/schema, v10 exporter/validator, 호스팅 매니페스트·DB 바인딩·migration 복사 플러그인·lockfile·예약 수집 workflow가 v97과 동일하다. 빌드 플러그인은 전체 drizzle 디렉터리를 dist/.openai/drizzle에 복사한다. 로컬 배포용 빌드에서 원본과 산출물의 디렉터리 전체 및 hosting.json이 바이트 단위로 일치했다. CI에서도 먼저 기준 commit과 소스를 비교하고 빌드 후 diff -r 및 cmp로 대조한다. #11/main에는 0021과 0022가 있으며 assistant_admissions를 재작성하고 제약/트리거를 교체한다. Sites 배포 시 대기 migration이 Worker 게시보다 먼저 실행될 수 있다. 후보에는 이 두 입력이 없다. 운영의 기존 migration 파일을 삭제하거나 journal을 편집한 이력이 없다.
 
 | 조건 | 판정 |
 | --- | --- |

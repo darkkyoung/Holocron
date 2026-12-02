@@ -4,6 +4,8 @@
 
 운영 v97 소스와 tree가 동일한 canonical `8c9caa20f6da2fa031612aea65fa0d4c6bd89793`에서 본체 후보를 분리했다. AI OFF, 앱 PUBLIC, Racing COMING SOON이다. 12/02 제공 백업 16개 데이터셋 3,208행 격리 복원 및 운영 Wallet 165개·Ledger 521건의 전체 행 비교가 통과했다. 설치 Journal·DDL·pending 0과 담당자의 승인 전까지 운영 배포는 BLOCKED다. [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md) · [Draft PR과 HEAD](https://github.com/darkkyoung/Holocron/pull/12) · [최종 CI](https://github.com/darkkyoung/Holocron/pull/12/checks) · [구현 15e8497](https://github.com/darkkyoung/Holocron/commit/15e8497b8ab5988a8722a474b462bddd60b8c586) · [최초 CI · 개발선 버전을 기대한 테스트 수정 전](https://github.com/darkkyoung/Holocron/actions/runs/46789909522)
 
+격리 Worker에서 정적 JS·CSS 404를 재현해 기존 허용 경로의 GET/HEAD에 ASSETS를 연결했다. 뉴스 화면의 Credit 초기화와 검색 상호작용을 실제 빌드에서 확인했다.
+
 ## 2026-12-01 · Phase 4-B 개발선의 인계 기록
 
  새 채팅에서는 이 문서 → [개발일지](DEVLOG.md) → 아래 최신 PR의 HEAD와 Checks 순으로 확인한다. 날짜가 오래된 문서의 ‘현재’와 ‘출시 완료’는 그 문서가 작성된 시점의 상태를 뜻한다.
@@ -32,7 +34,7 @@
 | 3-E | `51697fddd632e161ddd494ec7fa2588c2231a002` | [운영 QA·105경기 수치 비교·실환경 차단 항목](https://github.com/darkkyoung/Holocron/blob/40c527deb5b3fd6e3eba0631bff7c51ecc2c2c15/docs/racing/9R_PHASE3E_OPERATIONAL_QA.md) | [#8](https://github.com/darkkyoung/Holocron/pull/8) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/45015452906) |
 | 3-F | `673305d12b88d457c171e177117f2abe87e43955` | [FINAL 시계와 다시보기 커서 분리·버전별 키 복원](https://github.com/darkkyoung/Holocron/blob/40c527deb5b3fd6e3eba0631bff7c51ecc2c2c15/docs/racing/9R_PHASE3F_HARDENING.md) | [#9](https://github.com/darkkyoung/Holocron/pull/9) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/45017083522) |
 | 4-A | `36a58763bbae925c0c9b2b135fe3d03ea4962d90` | [무료 AI·정지·운영 기준선 분석](operations/PHASE_4A_FREE_AI.md) | [#10](https://github.com/darkkyoung/Holocron/pull/10) · [성공](https://github.com/darkkyoung/Holocron/actions/runs/46579533986) |
-| **4-B** | [`159f8709ea00f9f2d0578e5942074dea6d13d8d2`](https://github.com/darkkyoung/Holocron/commit/159f8709ea00f9f2d0578e5942074dea6d13d8d2) | [사전 생성형 Private Alpha·QA·출시 후보 분리](https://github.com/darkkyoung/Holocron/blob/40c527deb5b3fd6e3eba0631bff7c51ecc2c2c15/docs/racing/PHASE_4B_PREMIERE.md) | [Draft PR #11](https://github.com/darkkyoung/Holocron/pull/11) · [최초 CI · 개발선 버전을 기대한 테스트 수정 전](https://github.com/darkkyoung/Holocron/actions/runs/46582554245) · [최종 SHA별 CI](https://github.com/darkkyoung/Holocron/pull/11/checks) |
+| **4-B** | [`159f8709ea00f9f2d0578e5942074dea6d13d8d2`](https://github.com/darkkyoung/Holocron/commit/159f8709ea00f9f2d0578e5942074dea6d13d8d2) | [사전 생성형 Private Alpha·QA·출시 후보 분리](https://github.com/darkkyoung/Holocron/blob/40c527deb5b3fd6e3eba0631bff7c51ecc2c2c15/docs/racing/PHASE_4B_PREMIERE.md) | [Draft PR #11](https://github.com/darkkyoung/Holocron/pull/11) · [구현 CI](https://github.com/darkkyoung/Holocron/actions/runs/46582554245) · [최종 SHA별 CI](https://github.com/darkkyoung/Holocron/pull/11/checks) |
 
 4-B의 변경 기준은 #10이다. #11의 최종 SHA와 실행 번호는 PR 본문에도 기록한다. 행을 추가할 때 이전 단계의 해시와 실행 링크를 보존한다.
 

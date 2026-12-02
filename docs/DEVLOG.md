@@ -4,6 +4,8 @@
 
 운영 v97 원본을 GitHub tree 전체로 대조해 본체 후보를 분리했다. 12/02 백업 3,208행이 메모리 DB에서 재현됐다. 역사적 원장 489건은 모두 보존됐고 운영 원장 521건도 백업과 일치했다. 실제 설치 DDL과 무변경 배포 승인은 미결이다. [PR #12](https://github.com/darkkyoung/Holocron/pull/12) · [Checks](https://github.com/darkkyoung/Holocron/pull/12/checks) [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md) · [구현 15e8497](https://github.com/darkkyoung/Holocron/commit/15e8497b8ab5988a8722a474b462bddd60b8c586) · [최초 CI · 개발선 버전을 기대한 테스트 수정 전](https://github.com/darkkyoung/Holocron/actions/runs/46789909522)
 
+격리 Worker에서 정적 JS·CSS 404를 재현해 기존 허용 경로의 GET/HEAD에 ASSETS를 연결했다. 뉴스 화면의 Credit 초기화와 검색 상호작용을 실제 빌드에서 확인했다.
+
 ## 2026-12-01 · Phase 4-B / Phase 4-A 인계
 
 4-B에서 본체와 Racing 출시를 분리했다. 새 시즌은 사전 생성형 Premiere, 웹 관람은 관리자 Private Alpha, 일반 방문자는 COMING SOON이다. 회원 AI 공유 일일 40회 제한을 해제했으며 Provider는 OFF다. 실제 운영 배포와 DB 감사는 미결이다. [4-B 구현·재현 절차](https://github.com/darkkyoung/Holocron/blob/40c527deb5b3fd6e3eba0631bff7c51ecc2c2c15/docs/racing/PHASE_4B_PREMIERE.md) · [PR #11와 최종 검증](https://github.com/darkkyoung/Holocron/pull/11/checks)
