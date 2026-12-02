@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-02 · Phase 5-B 진단 운영 v99 및 오류 기록 개발
+
+CI 검증된 PR #17의 331개 경로와 migration 입력을 대조해 v99로 게시했다. 14:31·14:34 KST 백업에서 기존 Credit 원장 모든 필드와 신규 보상 +33을 대조했다. 운영 관리자 진단·공개 화면·익명 접근을 확인했다. 후속 개발에서는 API·D1·거래·수집·인증·AI/Racing 오류를 고정 코드로 기록하고, 관리자에게 최근 그룹 조회와 내보내기를 제공한다. 클립보드 권한 거부 시 수동 복사 대안까지 격리 Chromium에서 검증했다. [운영 증거와 오류 기록 검증](operations/PHASE_5B_RUNTIME_LOGGING.md)
+
 ## 2026-12-02 · Phase 5-A 관리자 진단 개발
 
 운영 v98 게시와 기준선 검증을 마친 뒤 별도 브랜치에서 관리자 수동 페이지·API를 구현했다. 기존 수집 상태와 인증 모듈을 재사용하고 v10 스키마 및 Credit 정합성을 읽기 전용으로 검사한다. 보고서에는 고정 코드와 관측 가능한 근거만 들어간다. 복사·JSON 내보내기 및 합성 장애 검증을 완료했다. Production 추가 배포는 별도 승인 대상이다. [진단 설계·검증](operations/PHASE_5A_SYSTEM_DIAGNOSTICS.md) · [본체 운영 기록](operations/PHASE_5A_CONTROLLED_RELEASE.md)

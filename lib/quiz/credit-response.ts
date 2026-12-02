@@ -1,3 +1,4 @@
+import {recordRuntimeError} from '../observability/runtime-signals';
 import {policyValueSql} from '../credit/policy-settings/repository';
 import {rewardWalletsSql} from '../credit/rewards/provenance';
 import {prepareRewardMutation} from '../credit/repository';
@@ -37,5 +38,8 @@ export async function insertRewardedQuizResponse(database:D1Database,quizId:stri
     const entry=results[4].results[0] as {id:string;requested:number;applied:number;balance:number}|undefined;
     const credit:QuizCreditReward|null=entry?{requested:entry.requested,applied:entry.applied,balance:entry.balance,capped:entry.requested>entry.applied,newlyApplied:entry.id===entryId}:null;
     return {...stored,credit};
-  }catch{throw new CreditError('UNAVAILABLE');}
+  }catch{
+    recordRuntimeError('CREDIT_TRANSACTION_FAILED');
+    throw new CreditError('UNAVAILABLE');
+  }
 }

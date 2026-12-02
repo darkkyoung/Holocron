@@ -1,3 +1,4 @@
+import {recordRuntimeError} from '../observability/runtime-signals';
 import {policyValueSql} from './policy-settings/repository';
 import {prepareRewardMutation,prepareMigrationMutation} from './repository';
 import {CreditError,type CreditOwner} from './types';
@@ -50,5 +51,8 @@ export async function applyAccountLogin(database:D1Database,owner:CreditOwner,gu
     const migrated=!!guest&&row.guestId===guest.principalId&&!!remaining?.retired;
     const notice:LoginNotice={status:migrated?'migrated':row.id===migrationId?'no_guest':'already_migrated',migrated:migrated?row.amount:0,guestBalance:remaining?.balance??0,firstLogin:row.rewardId===rewardId?row.rewardApplied??0:0};
     return {balance:row.balance,notice,clearGuest:migrated};
-  }catch{throw new CreditError('UNAVAILABLE');}
+  }catch{
+    recordRuntimeError('CREDIT_TRANSACTION_FAILED');
+    throw new CreditError('UNAVAILABLE');
+  }
 }

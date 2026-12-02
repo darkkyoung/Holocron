@@ -72,7 +72,10 @@ const stubCollect='data:text/javascript;base64,'+Buffer.from('export async funct
 const stubRepository='data:text/javascript;base64,'+Buffer.from('export async function acquireCollectionLock(){return false};export async function releaseCollectionLock(){};export async function saveCollectionRun(){};').toString('base64');
 const stubHealthRepository='data:text/javascript;base64,'+Buffer.from('export async function updateCollectionHealth(){};').toString('base64');
 const stubImages='data:text/javascript;base64,'+Buffer.from('export const AUTO_SWNN_IMAGE_BUDGET_MS=30000;export async function recoverAutomaticSwnnImages(){throw new Error("replace recovery")}').toString('base64');
-const runUrl=await transpile('../lib/collection/run.ts',{'@/lib/collect':stubCollect,'./run-repository':stubRepository,'./health-repository':stubHealthRepository,'./image-recovery':stubImages});
+const signalsUrl=await transpile('../lib/observability/runtime-signals.ts');
+const observedCodes=[];
+(await import(signalsUrl)).installRuntimeSignals({record:code=>observedCodes.push(code),disabled(){}});
+const runUrl=await transpile('../lib/collection/run.ts',{'../observability/runtime-signals':signalsUrl,'@/lib/collect':stubCollect,'./run-repository':stubRepository,'./health-repository':stubHealthRepository,'./image-recovery':stubImages});
 const runner=await import(runUrl);
 equal(runner.COLLECTION_LOCK_LEASE_MS,20*60*1000,'lease duration is twenty minutes');
 
@@ -136,6 +139,14 @@ await assert.rejects(()=>runner.runCollectionWith('scheduled',failed.deps),/fixt
 equal(failed.lock,null,'failed run releases its owned lock');
 equal(failed.saved.at(-1).status,'failed','failed metadata is stored');
 equal(failed.healthUpdates.length,0,'collector crash preserves the previous source health snapshot');
+
+equal(observedCodes.join(','),'COLLECTION_FAILED','successful and skipped runs stay quiet, collector crash emits one reviewed code');
+const partial=harness(async()=>result({localization:{...result().localization,failed:1}}));
+equal((await runner.runCollectionWith('scheduled',partial.deps)).status,'partial','partial collection result preserves the original status');
+equal(observedCodes.at(-1),'COLLECTION_PARTIAL','partial collection emits an operational warning');
+const stateFailure=harness();
+await runner.runCollectionWith('scheduled',{...stateFailure.deps,updateHealth:async()=>{throw Error('private fixture');}});
+equal(observedCodes.at(-1),'COLLECTION_STATE_FAILED','lost health update emits a distinct event');
 
 const ownership=harness();
 await ownership.repo.acquire('old-owner','manual','2026-09-26T08:00:00.000Z','2026-09-26T09:00:00.000Z');

@@ -1,3 +1,4 @@
+import {markExpectedUnavailable} from '@/lib/observability/runtime-signals';
 import {assistantErrorResponse} from '@/lib/assistant/http';
 import {AssistantError} from '@/lib/assistant/types';
 import {networkObservationActive,observeNetwork} from '@/lib/observability/assistant-network';
@@ -9,6 +10,7 @@ function handle(request:Request){
     // No admission/session/DB call; normal OFF response is still returned below.
     observeNetwork('D_CHECK',request,trustedEdgeNetwork(request)!==null);
   }
+  markExpectedUnavailable();
   return assistantErrorResponse(new AssistantError('ASSISTANT_UNAVAILABLE',503));
 }
 export const POST=handle;

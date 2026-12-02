@@ -30,6 +30,6 @@ export async function POST(request:Request){
     return withAnonymousSession(Response.json({error:(error as Error).message},{status:502}),session.setCookie);
   }
   try{await recordFeedbackDelivery(session.sessionHash,input.nickname,new Date());}
-  catch(error){console.error('Failed to record delivered feedback metadata',error);}
+  catch{ /* Delivery succeeded. The D1 observer records a storage failure. */ }
   return withAnonymousSession(Response.json({ok:true,tag:user.tag}),session.setCookie);
 }
