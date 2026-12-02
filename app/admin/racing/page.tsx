@@ -13,7 +13,7 @@ export default async function RacingAdmin({searchParams}:{searchParams:Promise<{
     return <main className="mx-auto max-w-5xl space-y-5 px-4 py-8">
       <nav><a href="/admin">관리자 홈</a>{preview && <> · <a href="/admin/racing">편성으로 돌아가기</a></>}</nav>
       <h1>{preview?'봉인 경기 시험 재생':'수동 Premiere 시험 편성'}</h1>
-      {preview ? <Viewer manual preview/> : <><p>정규 편성 · 예선 20:00 · 프리쇼 20:58 · 본경기 21:00 KST</p><ManualConsole/></>}
+      {preview ? <Viewer diagnostics manual preview/> : <><p>정규 편성 · 예선 20:00 · 프리쇼 20:58 · 본경기 21:00 KST</p><ManualConsole/></>}
     </main>;
   }
   return <main className="mx-auto max-w-5xl space-y-5 px-4 py-8">

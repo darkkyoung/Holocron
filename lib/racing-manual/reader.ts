@@ -49,7 +49,7 @@ export function manualReader(pack:Pack, clock=Date.now):SnapshotReader {
       const row=latest(await current.rows,r=>r[0],cursor);
       if (!row) throw Error('MISSING_SHOT');
       return reply({race:race.id,start:race.start,serverMs:now,offset:seek===null?elapsed:cursor,entries:pack.entries,
-        ...row[1],...(final?{replayEnd:race.end,replayCursor:cursor}:{})});
+        ...row[1],...((row[1].phase==='RACE'||row[1].phase.startsWith('QUALIFYING R'))?{sampleAt:row[0]}:{}),...(final?{replayEnd:race.end,replayCursor:cursor}:{})});
     } catch {
       if (cached===current) cached=undefined;
       return reply({phase:'WAITING'},503);

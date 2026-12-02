@@ -50,6 +50,7 @@ export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspect
   });
   const page=await ctx.newPage();await page.goto(origin+'/racing');
   await page.getByText('COMING SOON',{exact:true}).waitFor();assert.equal(reads,0);
+  assert.equal(await page.getByText('관리자 성능 진단',{exact:true}).count(),0);
   await ctx.addCookies([{name:'holocron_admin_session',value:token,url:origin,httpOnly:true,secure:true}]);
   const denied=await dispatch(origin+'/api/racing/watch');assert.equal(denied.status,403);assert.deepEqual(await denied.json(),{phase:'COMING_SOON'});
   if(manualCheck && !inspectReplay) {
@@ -96,6 +97,25 @@ export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspect
   move(start-120000);await page.getByText('본경기 프리쇼',{exact:true}).waitFor();
   move(start);await page.getByText('본경기',{exact:true}).waitFor();
   await page.waitForFunction(()=>Number(document.querySelector('.live-gl')?.dataset.frames)>0);
+  if(manualCheck && !inspectReplay) {
+    const panel=page.getByText('관리자 성능 진단',{exact:true});
+    await panel.click();
+    const quality=page.getByLabel('그래픽 품질');
+    const canvas=page.locator('.live-gl canvas');
+    const original=await canvas.evaluate(el=>el.width);
+    await quality.selectOption('low');
+    await page.waitForFunction(width=>document.querySelector('.live-gl canvas')?.width<width,original);
+    await quality.selectOption('high');
+    await page.waitForFunction(width=>document.querySelector('.live-gl canvas')?.width===width,original);
+    await ctx.grantPermissions(['clipboard-read','clipboard-write'],{origin});
+    await page.getByRole('button',{name:'성능 진단 복사'}).click();
+    const report=JSON.parse(await page.evaluate(()=>navigator.clipboard.readText()));
+    assert.equal(report.format,'holocron-racing-performance-v1');
+    assert.equal(report.mode,'3D');
+    assert(report.scheduleReadMs.n>0 && report.requests>0 && report.triangles>0);
+    assert(!JSON.stringify(report).includes(token));
+    await panel.click();
+  }
   assert.equal(await page.locator('ol li').count(),8);if(!manualCheck)assert(reads>=2);
   await mkdir('out',{recursive:true});
   await page.screenshot({path:inspectReplay?'out/alpha-v14-desktop.png':'out/alpha-v14-mobile.png'});

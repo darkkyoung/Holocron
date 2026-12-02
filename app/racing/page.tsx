@@ -20,7 +20,7 @@ export default async function Racing() {
   return <main className="shell">
     <h1>갤럭틱 레이싱</h1>
     <p>{manualPack ? "관리자 시험 방송 · 수동 Premiere" : "비공개 Alpha · 프리미어 방송"}</p>
-    <Viewer manual={Boolean(manualPack)} />
+    <Viewer diagnostics manual={Boolean(manualPack)} />
     <Link href="/admin/racing">시즌 편성과 운영 상태</Link>
   </main>;
 }

@@ -9,8 +9,12 @@ export async function GET(req:Request){
  if(manualPack){
   try {
    if(!env.DB)throw Error('SCHEDULE_UNAVAILABLE');
+   const readStarted=performance.now();
    const {schedule}=await readSchedule(env.DB,manualPack);
-   return gateway(req,manualReader(scheduledPack(manualPack,schedule)));
+   const readMs=performance.now()-readStarted;
+   const response=await gateway(req,manualReader(scheduledPack(manualPack,schedule)));
+   response.headers.set('Server-Timing','schedule;dur='+readMs.toFixed(1));
+   return response;
   } catch {return Response.json({phase:'WAITING'},{status:503,headers:policy});}
  }
  return gateway(req,(env as unknown as {RACING_BROADCAST_READER?:SnapshotReader}).RACING_BROADCAST_READER);}
