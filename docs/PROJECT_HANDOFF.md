@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## Phase 6-C · 간소화 Premiere 후보
+
+운영은 Sites v100 / 환경 revision 66이다. 12/03 관리자 합성 경기 1건을 사전 봉인했다. 로컬 생성 + Sites 서버 시각 방송으로 분리한 후보이며 변경된 방식의 운영 게시 1회는 별도 승인 대상이다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [Draft PR #22](https://github.com/darkkyoung/Holocron/pull/22) · [최종 HEAD와 CI](https://github.com/darkkyoung/Holocron/pull/22/checks)
+
 ## Phase 6-B · Hosted Private Alpha 게시 보류
 
 운영 v100 / 환경 revision 66을 재확인했다. [PR #20](https://github.com/darkkyoung/Holocron/pull/20)의 격리 CI 46821891983은 성공했다. 소유자가 승인한 Alpha 게시 1회는 미사용이다. 실제 계정에서 전용 DB·사설 역할·1분 실행 경로를 입증하지 못했고, Cloudflare 계정은 미연결이다. 다음 결정은 무과금 기존 백엔드 지정 또는 외부 계정 연결이다. [직접 관측·측정·재개 절차](operations/PHASE_6B_HOSTED_ALPHA.md)

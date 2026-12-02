@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## Phase 6-C · 간소화 Premiere 후보
+
+PR #20 엔진과 장면 projector를 재사용했다. 합성 1경기 재현 hash 일치, 7경기 입력 생성 및 실제 빌드의 관리자 3D·재접속·FINAL/Replay와 본체 회귀를 검증했다. 시험 경기는 영속 공식 시즌 기록을 작성하지 않는다. [봉인·실행·검증 및 승인 범위](operations/PHASE_6C_MANUAL_PREMIERE.md) · [Draft PR #22](https://github.com/darkkyoung/Holocron/pull/22) · [최종 HEAD와 CI](https://github.com/darkkyoung/Holocron/pull/22/checks)
+
 ## Phase 6-B · Hosted Private Alpha 게시 보류
 
 운영 v100과 PR #20 HEAD를 대조했다. Linux 로컬에서 8명·10랩 본경기 생성 CPU가 12개 표본 모두 10ms를 넘었다. Workers Free의 실제 scheduled CPU와 별개로 기록했다. 운영 게시·리소스 생성·hosted 경기 0건. 계정 연결과 비용 조건이 확보되면 커스텀 미니 시즌 1경기로 실제 준비부터 Replay까지 검증한다. [측정 재현과 운영 판단](operations/PHASE_6B_HOSTED_ALPHA.md)

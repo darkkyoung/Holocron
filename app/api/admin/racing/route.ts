@@ -1,10 +1,16 @@
 import {env} from 'cloudflare:workers';
 import {getAdminSession} from '@/lib/admin/session';
+import {manualPack} from '@/lib/racing-manual/reader';
 import {adminConsole,sameOriginMutation} from '@/lib/racing-admin/commands';
 
 export const dynamic='force-dynamic';
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store'}});
 async function handle(req:Request,mutate:boolean){
+ if(manualPack){
+  if(!await getAdminSession())return reply({error:'LOGIN_REQUIRED'},401);
+  if(mutate)return reply({error:'MANUAL_READ_ONLY'},405);
+  return reply({mode:'manual-premiere-v1',races:manualPack.races.map(({id,start})=>({id,start}))});
+ }
  const e=env as unknown as {RACING_ISOLATED_DB?:D1Database;RACING_ADMIN_ORIGIN?:string;RACING_SEAL_KEY?:string;RACING_KEYRING?:string};
  if(!e.RACING_ISOLATED_DB||!e.RACING_ADMIN_ORIGIN)return reply({error:'DISABLED'},503);
  if(mutate&&!sameOriginMutation(req,e.RACING_ADMIN_ORIGIN))return reply({error:'FORBIDDEN'},403);
