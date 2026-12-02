@@ -1,5 +1,9 @@
 # HOLOCRON deployment
 
+## 2026-12-02 · Phase 4-C 본체 출시 후보
+
+Sites v97(환경 66) 원본과 같은 0020 입력으로 구성한 본체 후보에서 운영 DDL·Journal·pending 0 확인이 필요하다. 이후 기록은 각 단계 당시의 배포 이력이다. [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md)
+
 ## 2026-10-18 F.1 release preflight — NO-GO pending browser and operational evidence
 
 See [F.1 execution checklist and STOP conditions](devlog/2026-10-18-credit-policy-release-preflight.md). New Admin Chromium QA is prepared, not executed. Production has not been inspected in this task. Separate authorization, fresh original v6 validate/plan, trustworthy historical Assistant cost coverage, confirmed migration-before-runtime ordering and post-v7 row audit are mandatory. No deployment/migration/restore is performed.

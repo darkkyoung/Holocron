@@ -1,5 +1,19 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-02 · Phase 4-C 본체 출시 후보
+
+운영 v97 원본을 GitHub tree 전체로 대조해 본체 후보를 분리했다. 12/02 백업 3,208행이 메모리 DB에서 재현됐다. 역사적 원장 489건은 모두 보존됐고 운영 원장 521건도 백업과 일치했다. 실제 설치 DDL과 무변경 배포 승인은 미결이다. [PR #12](https://github.com/darkkyoung/Holocron/pull/12) · [Checks](https://github.com/darkkyoung/Holocron/pull/12/checks) [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md) · [구현 15e8497](https://github.com/darkkyoung/Holocron/commit/15e8497b8ab5988a8722a474b462bddd60b8c586) · [최초 CI · 개발선 버전을 기대한 테스트 수정 전](https://github.com/darkkyoung/Holocron/actions/runs/46789909522)
+
+격리 Worker에서 정적 JS·CSS 404를 재현해 기존 허용 경로의 GET/HEAD에 ASSETS를 연결했다. 뉴스 화면의 Credit 초기화와 검색 상호작용을 포함해 13개 Chromium 시나리오가 통과했다. [앱 구현 982a3be](https://github.com/darkkyoung/Holocron/commit/982a3be0a647d96ceb0b5f5629b09c4e7ccbb5a1) · [해당 구현 CI](https://github.com/darkkyoung/Holocron/actions/runs/46790805058) · [후보 빌드 및 최종 CI](https://github.com/darkkyoung/Holocron/pull/12/checks)
+
+## 2026-12-01 · Phase 4-B / Phase 4-A 인계
+
+4-B에서 본체와 Racing 출시를 분리했다. 새 시즌은 사전 생성형 Premiere, 웹 관람은 관리자 Private Alpha, 일반 방문자는 COMING SOON이다. 회원 AI 공유 일일 40회 제한을 해제했으며 Provider는 OFF다. 실제 운영 배포와 DB 감사는 미결이다. [4-B 구현·재현 절차](https://github.com/darkkyoung/Holocron/blob/40c527deb5b3fd6e3eba0631bff7c51ecc2c2c15/docs/racing/PHASE_4B_PREMIERE.md) · [PR #11와 최종 검증](https://github.com/darkkyoung/Holocron/pull/11/checks)
+
+4-B 구현은 [`159f8709ea00f9f2d0578e5942074dea6d13d8d2`](https://github.com/darkkyoung/Holocron/commit/159f8709ea00f9f2d0578e5942074dea6d13d8d2)에서 확인할 수 있다. 격리 Chromium에서 예선 공개 전 객체 조회 0회, 정각 WebGL 본경기, 관리자 로그아웃 후 관람 종료를 확인했다. [구현 커밋 CI](https://github.com/darkkyoung/Holocron/actions/runs/46582554245)
+
+직전 4-A는 PR #10 `36a58763bbae925c0c9b2b135fe3d03ea4962d90`에서 무료 AI, 비회원 KST 3회, 관리자 제재, 기존 Credit 보존을 검증했다. [4-A 기록](operations/PHASE_4A_FREE_AI.md) · [3-A~4-B 단계별 PR·SHA·CI와 미결 사항](PROJECT_HANDOFF.md)
+
 - [2026-10-18 Phase 9D-F.1 — Dynamic Credit Policy release preflight; browser pending / Production NO-GO](devlog/2026-10-18-credit-policy-release-preflight.md)
 
 ## 2026-10-18 — Dynamic Credit Policy & AI Budget Control

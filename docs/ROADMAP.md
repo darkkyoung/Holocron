@@ -1,5 +1,9 @@
 # HOLOCRON Roadmap
 
+## 2026-12-02 · Phase 4-C 본체 출시 후보
+
+12/03 본체 통합 QA → 12/04 담당자 GO/NO-GO → 승인된 후보의 독립 배포. 12/07은 목표일이다. 워커 배포 전 설치 Journal·DDL·pending 0과 최신 복원을 확인한다. AI 활성화와 Racing Alpha/Beta/정규 시즌은 별도 일정이다. [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md)
+
 > This roadmap describes implementation order, not product priority forever. Keep each phase independently understandable and avoid combining unrelated work into one large patch.
 
 ---

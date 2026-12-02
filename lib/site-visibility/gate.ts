@@ -4,7 +4,7 @@ import {authorizeScheduler} from '../collection/scheduler-auth';
 import {defaultVisibility} from './domain';
 import {readVisibility} from './repository';
 import {maintenanceHtml} from './maintenance';
-type Environment={DB?:D1Database;HOLOCRON_ADMIN_SESSION_SECRET?:string;HOLOCRON_SCHEDULER_SECRET?:string};
+type Environment={ASSETS?:Fetcher;DB?:D1Database;HOLOCRON_ADMIN_SESSION_SECRET?:string;HOLOCRON_SCHEDULER_SECRET?:string};
 const recover=new Set(['/admin/login','/api/admin/login','/api/admin/logout']);
 const headers={'Cache-Control':'private, no-store, max-age=0','CDN-Cache-Control':'no-store','Cloudflare-CDN-Cache-Control':'no-store','Vary':'Cookie','X-Robots-Tag':'noindex, nofollow','Retry-After':'300','X-Content-Type-Options':'nosniff'};
 function staticAsset(path:string){return (path.startsWith('/assets/')||path.startsWith('/_next/static/'))&&/\.(?:js|css|woff2?)$/.test(path);}
@@ -25,7 +25,11 @@ export async function siteVisibilityGate(request:Request,env:Environment):Promis
  * documents or authenticated previews across visibility transitions. */
 export async function withSiteVisibility(request:Request,env:Environment,next:()=>Promise<Response>){
  const blocked=await siteVisibilityGate(request,env);if(blocked)return blocked;
- const response=await next();if(staticAsset(new URL(request.url).pathname))return response;
+ const asset = staticAsset(new URL(request.url).pathname);
+ if (asset && (request.method === 'GET' || request.method === 'HEAD') && env.ASSETS) {
+   return env.ASSETS.fetch(request);
+ }
+ const response=await next();if(asset)return response;
  const result=new Response(response.body,response);
  result.headers.append('Vary','Cookie');
  for(const name of ['Cache-Control','CDN-Cache-Control','Cloudflare-CDN-Cache-Control'])result.headers.set(name,headers[name as keyof typeof headers]);
