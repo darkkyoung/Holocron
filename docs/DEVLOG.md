@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-02 · Galactic Racing 장기 경제 방향 (문서 전용)
+
+소유자 아이디어: 단순 팀 후원 대신 가상 팀 주식 발행·거래를 통해 팀 자금을 마련하고 팀의 화려함을 강화한다. 시장의 자금 이전과 Credit 신규 공급·회수를 구분하고 미래 게임 서버 연계 가능성을 남겼다. 구체적 시장 규칙, 팀 자금 사용, 보안 및 플랫폼 정책은 향후 설계한다. 현재 출시 및 코드는 변경하지 않는다. [장기 경제 구상](racing/GALACTIC_STOCK_EXCHANGE_VISION.md)
+
 ## 2026-12-02 · Phase 5-A 관리자 진단 개발
 
 운영 v98 게시와 기준선 검증을 마친 뒤 별도 브랜치에서 관리자 수동 페이지·API를 구현했다. 기존 수집 상태와 인증 모듈을 재사용하고 v10 스키마 및 Credit 정합성을 읽기 전용으로 검사한다. 보고서에는 고정 코드와 관측 가능한 근거만 들어간다. 복사·JSON 내보내기 및 합성 장애 검증을 완료했다. Production 추가 배포는 별도 승인 대상이다. [진단 설계·검증](operations/PHASE_5A_SYSTEM_DIAGNOSTICS.md) · [본체 운영 기록](operations/PHASE_5A_CONTROLLED_RELEASE.md)
