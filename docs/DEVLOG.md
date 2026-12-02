@@ -1,8 +1,18 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-02 · Phase 6-A 런타임 로그 운영 및 Racing 통합
+
+오류 조회 PR #19를 v100으로 1회 게시하고 두 관리자 보고서의 JSON과 익명 API 차단, 뉴스·작품·퀴즈, 백업 보존을 확인했다. 기존 원장 589건을 보존했고, 추가 보상 33건 전부가 지갑 증가액에 대응했다. 일반 방문자에게 공개된 본체의 Racing은 COMING SOON이다. [운영 배포 증거](operations/PHASE_6A_RUNTIME_RELEASE.md)
+
+별도 [Draft PR #20](https://github.com/darkkyoung/Holocron/pull/20)에서 구버전 기록과 v0.14 8명·10랩 엔진, 역할별 편성, Premiere 생성기·reader 및 WebGL 관람 경로를 재사용했다. 기존 core exporter와 0000~0020을 유지했다. 관리자 메뉴의 중복 오류 링크를 정리했다. 격리 Worker에서 권한 확인부터 3D 중계·시상·다시보기와 저장소 복구까지 재현했다. PR #18의 장기 경제 구상은 설계 문서로만 반영했다. [Racing QA](operations/PHASE_6A_RACING_QA.md) · [리소스 조사](operations/PHASE_6A_RACING_OPERATIONS.md) · [후보 CI](https://github.com/darkkyoung/Holocron/pull/20/checks)
+
 ## 2026-12-02 · Phase 5-B 진단 운영 v99 및 오류 기록 개발
 
 CI 검증된 PR #17의 331개 경로와 migration 입력을 대조해 v99로 게시했다. 14:31·14:34 KST 백업에서 기존 Credit 원장 모든 필드와 신규 보상 +33을 대조했다. 운영 관리자 진단·공개 화면·익명 접근을 확인했다. 후속 개발에서는 API·D1·거래·수집·인증·AI/Racing 오류를 고정 코드로 기록하고, 관리자에게 최근 그룹 조회와 내보내기를 제공한다. 클립보드 권한 거부 시 수동 복사 대안까지 격리 Chromium에서 검증했다. [운영 증거와 오류 기록 검증](operations/PHASE_5B_RUNTIME_LOGGING.md)
+
+## 2026-12-02 · Galactic Racing 장기 경제 구상
+
+소유자는 가상 팀 주식을 발행·거래해 팀 자금을 마련하고 차량 외관과 방송 연출을 발전시키는 구상을 제안했다. Credit 발행·소각과 거래에 따른 자금 이전을 구분해 기록했다. 거래 규칙과 게임 서버 연동의 보안·플랫폼 정책 검토는 방송 안정화 이후의 과제다. [장기 경제 구상](racing/GALACTIC_STOCK_EXCHANGE_VISION.md) · [소유자 구상 PR #18](https://github.com/darkkyoung/Holocron/pull/18)
 
 ## 2026-12-02 · Phase 5-A 관리자 진단 개발
 

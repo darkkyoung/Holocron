@@ -1,7 +1,7 @@
 name: Core RC on Sites v97 source
 on:
   pull_request:
-    branches: [baseline/sites-v97-core, qa/phase-5a-release-record, feat/admin-system-diagnostics-5a]
+    branches: [baseline/sites-v97-core, qa/phase-5a-release-record, feat/admin-system-diagnostics-5a, feat/phase-5b-runtime-errors]
 permissions:
   contents: read
 jobs:
@@ -68,3 +68,33 @@ jobs:
       - run: node scripts/test-admin-system-diagnostics.mjs
       - run: pnpm exec playwright test --config browser-qa/core-release.config.mjs
       - run: node scripts/test-free-ai-browser.mjs
+
+  racing-alpha:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.event.pull_request.head.sha }}'}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: pnpm/action-setup@v4
+        with: {version: 11.25.0}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Engine, isolated storage, generation failure and key recovery
+        run: |
+          node scripts/test-racing-v14.mjs
+          for suite in phase3a phase3b phase3f-restore; do
+            node --import ./scripts/sites-env.mjs "scripts/test-racing-${suite}.mjs"
+          done
+      - run: pnpm build
+      - run: node scripts/test-racing-phase3c-assets.mjs
+      - run: node --import ./scripts/sites-env.mjs scripts/test-racing-phase6a-operations.mjs
+      - name: Packaged administrator Premiere and public viewer boundaries
+        run: node --import ./scripts/sites-env.mjs scripts/test-racing-premiere.mjs --browser
+      - name: Special DSQ, ten laps, camera, reconnect, clock and replay on software WebGL
+        run: node scripts/test-racing-phase3c-http.mjs --browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: racing-alpha-isolated-${{ github.event.pull_request.head.sha }}
+          path: out/

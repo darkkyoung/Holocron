@@ -1,8 +1,18 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-02 · Phase 6-A 운영 및 Racing Alpha 인계
+
+운영은 **Sites v100 / 환경 revision 66**이다. [PR #19](https://github.com/darkkyoung/Holocron/pull/19) `079b362ea93fd3f47cbad7d2d6dacfc8f4602201`을 14:57 KST에 게시했다. [정확한 CI](https://github.com/darkkyoung/Holocron/actions/runs/46818792954)와 [게시 전후 백업·서비스 검증](operations/PHASE_6A_RUNTIME_RELEASE.md)을 확인한다. 현재 인스턴스 한정 24시간 관리자 오류 로그를 제공하며 운영 설치 Journal·DDL·pending migration은 기존 위험 수용 범위다.
+
+[Draft PR #20](https://github.com/darkkyoung/Holocron/pull/20)은 #19 본체 위에 PR #11의 Racing 구현을 선별 통합한 격리 후보다. 권한이 있는 관리자는 7경기 편성과 10랩 Premiere를 확인할 수 있다. 실제 운영 Racing은 COMING SOON이다. 다음 승인 대상은 전용 D1·비공개 R2, reader·생성기·서명 공급원 및 키 복구, 스케줄과 비용 상한이다. 실제 GPU·모바일 및 hosted 방송 검증과 공개 Beta 결정은 남아 있다. [실행·화면 및 QA](operations/PHASE_6A_RACING_QA.md) · [최소 운영 승인안](operations/PHASE_6A_RACING_OPERATIONS.md) · [후보 HEAD와 CI](https://github.com/darkkyoung/Holocron/pull/20/checks)
+
 ## 2026-12-02 · Phase 5-B 진단 운영 v99 및 오류 기록 개발
 
 운영은 **Sites v99 / 환경 revision 66**이다. [PR #17](https://github.com/darkkyoung/Holocron/pull/17) `327d98994bf02f364f20e93920ec2832df403cb7`을 14:32 KST에 1회 게시했다. 운영 진단은 정상 9·뉴스 주의 1·호스팅 UNKNOWN 1, 익명 접근 차단과 JSON 다운로드를 확인했다. 기존 지갑 176개·원장 556건이 그대로 보존됐다. Star Wars News Net·Forbes 경고 및 운영 클립보드 권한 제한이 남아 있다. 사이트 전체 영속 로그는 제공되지 않으며, 자동 오류 관측·관리자 조회와 수동 복사 대안은 별도 개발 후보이다. 운영 Journal·DDL·pending은 기존 위험 수용 범위다. [운영 증거와 오류 기록 검증](operations/PHASE_5B_RUNTIME_LOGGING.md)
+
+## 2026-12-02 · 장기 제품 아이디어 인계
+
+Galactic Stock Exchange는 Credit으로 팀의 가상 주식을 발행·보유·거래하고 시각적 성장을 지원하는 장기 구상이다. Minecraft와 Roblox 계정·경제 연동도 탐색 단계다. 본체와 Racing 첫 Alpha·Beta에서는 기존 Credit 원장과 보상 정책을 유지한다. 시장 구현과 외부 게임 연동은 추후 별도 승인 대상이다. [장기 경제 구상](racing/GALACTIC_STOCK_EXCHANGE_VISION.md) · [소유자 구상 PR #18](https://github.com/darkkyoung/Holocron/pull/18)
 
 ## 2026-12-02 · Phase 5-A 관리자 진단 개발
 

@@ -1,5 +1,9 @@
 # HOLOCRON Product Specification
 
+## 장기 제품 방향 · 가상 팀 주식
+
+장기 구상에서 팀은 가상 주식의 신규 발행 대금을 팀 금고로 받아 차량 외관이나 방송 연출에 사용할 수 있다. 팀 발행과 2차 거래는 Credit 이전으로 구분하고, 신규 보상과 실제 소각만 통화량에 반영한다. 현재의 비현금성 Credit 정책, 경기 공정성과 감사 가능한 원장을 유지한다. 시장 결제·게임 연동은 향후 별도 승인 사항이며 실제 주식, 현금화 및 외부 플랫폼 유료 자산 전환은 승인 범위 밖이다. [장기 경제 구상](racing/GALACTIC_STOCK_EXCHANGE_VISION.md) · [소유자 구상 PR #18](https://github.com/darkkyoung/Holocron/pull/18)
+
 ## 2026-12-02 · Phase 4-C 본체 출시 후보
 
 본체는 뉴스 아카이브·작품·퀴즈·계정·Credit을 제공한다. AI 도우미는 무료 정책과 이용 제재를 유지하고 Provider와 공개는 OFF다. 본체의 Racing 경로는 모두에게 COMING SOON이다. Private Alpha는 별도 개발선이다. [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md)

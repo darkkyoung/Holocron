@@ -30,6 +30,7 @@ The current production code remains the archive/service described above. The fol
 - [Grounded AI Assistant design](docs/AI_ASSISTANT_DESIGN.md)
 - [Account & HOLOCRON Credit design](docs/ACCOUNT_CREDIT_DESIGN.md)
 - [Galactic Racing design](docs/RACING_DESIGN.md)
+- [Phase 6-A 관리자 Alpha · 격리 관람 및 검증](docs/operations/PHASE_6A_RACING_QA.md). 의존성과 Chromium을 설치하고 `pnpm build`한 뒤 `node --import ./scripts/sites-env.mjs scripts/test-racing-premiere.mjs --inspect-replay`를 실행하면 로컬 브라우저에서 3D 다시보기를 직접 조작할 수 있습니다.
 - [Development Chronicle](docs/DEVLOG.md)
 
 Phase 9C.2-A implements internal Account/Credit foundation and backup v4 as of 2026-10-14; private migration/deployment acceptance completed on 2026-10-15 within the supported desktop scope. Wallets start at zero. Phase 9C.2-B adds an explicit visit POST, one-time first/opening rewards, KST weekly attendance, atomic first-response Quiz rewards and public Guest balance/attendance UI. These changes passed private Site acceptance on 2026-10-15. Phase 9C.2-C adds Google OIDC (`openid` only), Account sessions, first-login +3, atomic once-per-account Guest migration and Account reward continuity. Web Push, AI and Racing remain unimplemented. The existing `/credits` route remains TMDB attribution. Run `pnpm test:credit-foundation`, `pnpm test:guest-rewards` `pnpm test:guest-credit-ui` and `pnpm test:google-account` for local D1 concurrency and UI contract tests. See `docs/DEPLOYMENT.md` before applying the additive migration.
