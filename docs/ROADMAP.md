@@ -1,5 +1,9 @@
 # HOLOCRON Roadmap
 
+## 2026-12-02 · Phase 6-G 운영 v103 및 성능 후보
+
+12/03 시험 방송은 v103 및 기존 편성으로 진행한다. 후보의 실제 PC·저사양 모바일 FPS, 움직임 간격, GPU 모델과 12/03 관람 피드백을 확인한 후 운영 반영을 판단한다. 본체 12/07 및 Racing Beta 12/09~11 목표는 별도로 관리한다. [배포·측정·실기기 확인법](operations/PHASE_6G_PERFORMANCE.md) · [원인 분석](operations/PHASE_6G_RENDER_PATHS.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)
+
 ## 2026-12-02 · Phase 6-F 운영 v102
 
 12/03 운영 관리자 방송 관람이 다음 단계다. 20:00 예선, 20:58 프리쇼, 21:00 본경기의 실제 전환·복귀, 모바일 터치·가독성과 물리 GPU를 관측한다. 12/07 본체와 12/09~11 Racing 공개 Beta 목표를 별도로 관리한다. 공개 경제 기능 전에는 실제 봉인 결과에 접근하는 관리자 시험과 독립 fixture를 분리한다. [운영 게시·측정 및 관리자 관람 절차](operations/PHASE_6F_RACING_BROADCAST_QA.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46850785322) · [수정 후보 Draft PR #24](https://github.com/darkkyoung/Holocron/pull/24) · [후보 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/24/checks)

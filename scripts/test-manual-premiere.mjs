@@ -36,6 +36,8 @@ await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.arg
     const response=await get(suffix,headers);
     assert.equal(response.status,status);
     assert.match(response.headers.get('cache-control'),/no-store/);
+    if(status===200) assert.match(response.headers.get('server-timing'),/^schedule;dur=\d+\.\d+$/);
+    if(status===403) assert.equal(response.headers.get('server-timing'),null);
     const bytes=await response.text();checkPrivate(bytes);
     return JSON.parse(bytes);
   }
@@ -67,6 +69,10 @@ await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.arg
     const actual=await json();
     const expected=frameRows.findLast(([at])=>at<=t)[1];
     for (const [key,val] of Object.entries(expected)) assert.deepEqual(actual[key],val);
+    if(actual.phase==='RACE'||actual.phase.startsWith('QUALIFYING R')) {
+      assert.equal(actual.sampleAt,frameRows.findLast(([at])=>at<=t)[0]);
+      assert(actual.sampleAt<=t);
+    }
     assert.equal(actual.offset,t);assert.equal(actual.serverMs,start+t);
     if(t<race.end){
       assert.equal(actual.replayEnd,undefined);assert.deepEqual(await json('?archive=1'),{races:[]});
