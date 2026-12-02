@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · Phase 6-F 운영 v102
 
-12/03 운영 관리자 방송 관람이 다음 단계다. 20:00 예선, 20:58 프리쇼, 21:00 본경기의 실제 전환·복귀, 모바일 터치·가독성과 물리 GPU를 관측한다. 12/07 본체와 12/09~11 Racing 공개 Beta 목표를 별도로 관리한다. 공개 경제 기능 전에는 실제 봉인 결과에 접근하는 관리자 시험과 독립 fixture를 분리한다. [운영 게시·측정 및 관리자 관람 절차](operations/PHASE_6F_RACING_BROADCAST_QA.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46850785322) · [후속 검토와 CI](https://github.com/darkkyoung/Holocron/compare/feat/racing-control-center...qa/phase-6f-broadcast)
+12/03 운영 관리자 방송 관람이 다음 단계다. 20:00 예선, 20:58 프리쇼, 21:00 본경기의 실제 전환·복귀, 모바일 터치·가독성과 물리 GPU를 관측한다. 12/07 본체와 12/09~11 Racing 공개 Beta 목표를 별도로 관리한다. 공개 경제 기능 전에는 실제 봉인 결과에 접근하는 관리자 시험과 독립 fixture를 분리한다. [운영 게시·측정 및 관리자 관람 절차](operations/PHASE_6F_RACING_BROADCAST_QA.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46850785322) · [수정 후보 Draft PR #24](https://github.com/darkkyoung/Holocron/pull/24) · [후보 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/24/checks)
 
 ## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
 

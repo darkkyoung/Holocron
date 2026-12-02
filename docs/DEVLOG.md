@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · Phase 6-F 운영 v102
 
-18:37:06 KST v102 게시. 관리자 시험 재생에서 8인 WebGL, 카메라와 포디엄, 본경기 재접속(2:35 → 2:38)을 관측했다. 사전 3,558행 전부 보존, 사후 3,645행과 별도 편성 JSON revision 0을 확인했다. 시상식 종료 후 작동 의미가 없는 실시간 복귀 버튼을 재현해 별도 후보에 수정·회귀 검사를 추가했다. [운영 게시·측정 및 관리자 관람 절차](operations/PHASE_6F_RACING_BROADCAST_QA.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46850785322) · [후속 검토와 CI](https://github.com/darkkyoung/Holocron/compare/feat/racing-control-center...qa/phase-6f-broadcast)
+18:37:06 KST v102 게시. 관리자 시험 재생에서 8인 WebGL, 카메라와 포디엄, 본경기 재접속(2:35 → 2:38)을 관측했다. 사전 3,558행 전부 보존, 사후 3,645행과 별도 편성 JSON revision 0을 확인했다. 시상식 종료 후 작동 의미가 없는 실시간 복귀 버튼을 재현해 별도 후보에 수정·회귀 검사를 추가했다. [운영 게시·측정 및 관리자 관람 절차](operations/PHASE_6F_RACING_BROADCAST_QA.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46850785322) · [수정 후보 Draft PR #24](https://github.com/darkkyoung/Holocron/pull/24) · [후보 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/24/checks)
 
 ## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
 

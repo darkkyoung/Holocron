@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · Phase 6-F 운영 v102
 
-운영은 Sites v102 / 환경 revision 66이다. PR #23의 관리자 편성 및 즉시 시험 재생을 1회 게시했다. 12/03 봉인 경기와 20:00·20:58·21:00 KST 편성(revision 0)을 보존했다. 운영에서 다섯 구간, 비로그인 차단 및 백업 대조를 완료했다. 시험 종료 뒤 남는 일시정지 버튼의 수정 후보는 별도 승인 대상이다. [운영 게시·측정 및 관리자 관람 절차](operations/PHASE_6F_RACING_BROADCAST_QA.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46850785322) · [후속 검토와 CI](https://github.com/darkkyoung/Holocron/compare/feat/racing-control-center...qa/phase-6f-broadcast)
+운영은 Sites v102 / 환경 revision 66이다. PR #23의 관리자 편성 및 즉시 시험 재생을 1회 게시했다. 12/03 봉인 경기와 20:00·20:58·21:00 KST 편성(revision 0)을 보존했다. 운영에서 다섯 구간, 비로그인 차단 및 백업 대조를 완료했다. 시험 종료 뒤 남는 일시정지 버튼의 수정 후보는 별도 승인 대상이다. [운영 게시·측정 및 관리자 관람 절차](operations/PHASE_6F_RACING_BROADCAST_QA.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46850785322) · [수정 후보 Draft PR #24](https://github.com/darkkyoung/Holocron/pull/24) · [후보 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/24/checks)
 
 ## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
 
