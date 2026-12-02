@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-02 · 장기 제품 아이디어 인계 (구현 미승인)
+
+Galactic Racing의 미래 팀 후원을 Credit 기반 가상 팀 주식 발행·보유·거래 및 팀의 시각적 성장으로 발전시킨다. 장기 Credit 공급·회수와 미래 Minecraft/Roblox 연동은 개념 검토만 진행한다. 현재 Phase 5-B, 본체 출시 및 Racing 첫 출시의 범위·일정·운영 정책은 변경하지 않는다. 신규 구현/DDL/배포/현금화는 승인되지 않았다. [장기 경제 구상](racing/GALACTIC_STOCK_EXCHANGE_VISION.md)
+
 ## 2026-12-02 · Phase 5-A 관리자 진단 개발
 
 운영 v98 게시와 기준선 검증을 마친 뒤 별도 브랜치에서 관리자 수동 페이지·API를 구현했다. 기존 수집 상태와 인증 모듈을 재사용하고 v10 스키마 및 Credit 정합성을 읽기 전용으로 검사한다. 보고서에는 고정 코드와 관측 가능한 근거만 들어간다. 복사·JSON 내보내기 및 합성 장애 검증을 완료했다. Production 추가 배포는 별도 승인 대상이다. [진단 설계·검증](operations/PHASE_5A_SYSTEM_DIAGNOSTICS.md) · [본체 운영 기록](operations/PHASE_5A_CONTROLLED_RELEASE.md)
