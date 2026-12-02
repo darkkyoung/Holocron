@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · Phase 4-C 본체 출시 후보
 
-운영 v97 원본을 GitHub tree 전체로 대조해 본체 후보를 분리했다. 12/02 백업 3,208행이 메모리 DB에서 재현됐다. 역사적 원장 489건은 모두 보존됐고 운영 원장 521건도 백업과 일치했다. 실제 설치 DDL과 무변경 배포 승인은 미결이다. [PR #12](https://github.com/darkkyoung/Holocron/pull/12) · [Checks](https://github.com/darkkyoung/Holocron/pull/12/checks) [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md)
+운영 v97 원본을 GitHub tree 전체로 대조해 본체 후보를 분리했다. 12/02 백업 3,208행이 메모리 DB에서 재현됐다. 역사적 원장 489건은 모두 보존됐고 운영 원장 521건도 백업과 일치했다. 실제 설치 DDL과 무변경 배포 승인은 미결이다. [PR #12](https://github.com/darkkyoung/Holocron/pull/12) · [Checks](https://github.com/darkkyoung/Holocron/pull/12/checks) [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md) · [구현 15e8497](https://github.com/darkkyoung/Holocron/commit/15e8497b8ab5988a8722a474b462bddd60b8c586) · [최초 CI · 개발선 버전을 기대한 테스트 수정 전](https://github.com/darkkyoung/Holocron/actions/runs/46789909522)
 
 ## 2026-12-01 · Phase 4-B / Phase 4-A 인계
 

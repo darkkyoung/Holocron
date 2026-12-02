@@ -25,6 +25,10 @@ jobs:
       - run: pnpm exec tsc --noEmit
       - run: pnpm lint
       - run: pnpm build
+      - name: Verify the migration inputs actually packaged for Sites
+        run: |
+          diff -r drizzle dist/.openai/drizzle
+          cmp .openai/hosting.json dist/.openai/hosting.json
       - run: pnpm test:site-visibility-built
       - run: node --import ./scripts/sites-env.mjs scripts/test-assistant-network-observation.mjs --built-worker
   mobile:

@@ -38,7 +38,7 @@ node --import ./scripts/sites-env.mjs scripts/test-free-ai-phase4a.mjs
 
 ## 무변경 배포 조건과 분리된 게이트
 
-Core의 drizzle 파일 21개(0000~0020)와 journal, db/schema, v10 exporter/validator, 호스팅 매니페스트·DB 바인딩·빌드 설정·lockfile·예약 수집 workflow가 v97과 동일하다. CI에서 기준 commit과 바이트 단위로 비교한다. #11/main에는 0021과 0022가 있으며 assistant_admissions를 재작성하고 제약/트리거를 교체한다. Sites 배포 시 대기 migration이 Worker 게시보다 먼저 실행될 수 있다. 후보에는 이 두 입력이 없다. 운영의 기존 migration 파일을 삭제하거나 journal을 편집한 이력이 없다.
+Core의 drizzle 파일 21개(0000~0020)와 journal, db/schema, v10 exporter/validator, 호스팅 매니페스트·DB 바인딩·빌드 설정·lockfile·예약 수집 workflow가 v97과 동일하다. 빌드 플러그인은 전체 drizzle 디렉터리를 dist/.openai/drizzle에 복사한다. 로컬 배포용 빌드에서 원본과 산출물의 디렉터리 전체 및 hosting.json이 바이트 단위로 일치했다. CI에서도 먼저 기준 commit과 소스를 비교하고 빌드 후 diff -r 및 cmp로 대조한다. #11/main에는 0021과 0022가 있으며 assistant_admissions를 재작성하고 제약/트리거를 교체한다. Sites 배포 시 대기 migration이 Worker 게시보다 먼저 실행될 수 있다. 후보에는 이 두 입력이 없다. 운영의 기존 migration 파일을 삭제하거나 journal을 편집한 이력이 없다.
 
 | 조건 | 판정 |
 | --- | --- |
