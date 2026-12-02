@@ -1,5 +1,9 @@
 # HOLOCRON Roadmap
 
+## 2026-12-02 · 장기 Galactic Stock Exchange 구상 (출시 범위 제외)
+
+소유자는 미래 단순 팀 후원을 Credit 기반 팀 주식 발행·보유·거래 방식으로 발전시키고 팀 발행 대금으로 팀의 화려함을 강화하는 방향을 제안했다. 장기적으로 Credit 공급·회수와 Minecraft/Roblox 등 게임 서버 연동도 검토한다. Racing 방송 안정화 이후 별도 설계·승인할 장기 구상이며 이번 출시 일정 및 개발 범위는 변경하지 않는다. [장기 경제 구상](racing/GALACTIC_STOCK_EXCHANGE_VISION.md)
+
 ## 2026-12-02 · Phase 4-C 본체 출시 후보
 
 12/03 본체 통합 QA → 12/04 담당자 GO/NO-GO → 승인된 후보의 독립 배포. 12/07은 목표일이다. 워커 배포 전 설치 Journal·DDL·pending 0과 최신 복원을 확인한다. AI 활성화와 Racing Alpha/Beta/정규 시즌은 별도 일정이다. [4-C 후보·검증 및 배포 순서](operations/PHASE_4C_CORE_RC.md)
