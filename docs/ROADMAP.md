@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · Phase 6-G 운영 v103 및 성능 후보
 
-12/03 시험 방송은 v103 및 기존 편성으로 진행한다. 후보의 실제 PC·저사양 모바일 FPS, 움직임 간격, GPU 모델과 12/03 관람 피드백을 확인한 후 운영 반영을 판단한다. 본체 12/07 및 Racing Beta 12/09~11 목표는 별도로 관리한다. [배포·측정·실기기 확인법](operations/PHASE_6G_PERFORMANCE.md) · [원인 분석](operations/PHASE_6G_RENDER_PATHS.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)
+12/03 시험 방송은 v103 및 기존 편성으로 진행한다. 후보의 실제 PC·저사양 모바일 FPS, 움직임 간격, GPU 모델과 12/03 관람 피드백을 확인한 후 운영 반영을 판단한다. 본체 12/07 및 Racing Beta 12/09~11 목표는 별도로 관리한다. [배포·측정·실기기 확인법](operations/PHASE_6G_PERFORMANCE.md) · [원인 분석](operations/PHASE_6G_RENDER_PATHS.md) · [성능 Draft PR #25](https://github.com/darkkyoung/Holocron/pull/25) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/25/checks) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)
 
 ## 2026-12-02 · Phase 6-F 운영 v102
 

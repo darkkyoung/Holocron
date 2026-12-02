@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · Phase 6-G 운영 v103 및 성능 후보
 
-23:13:27 KST v103 게시 1회. 기존 3,659행 전체 보존 및 신규 보상을 대조했다. 별도 후보는 800ms를 넘는 요청 간격에서 위치 보간이 끊기는 결함과 예선 자동 추적 대상을 수정했다. [배포·측정·실기기 확인법](operations/PHASE_6G_PERFORMANCE.md) · [원인 분석](operations/PHASE_6G_RENDER_PATHS.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)
+23:13:27 KST v103 게시 1회. 기존 3,659행 전체 보존 및 신규 보상을 대조했다. 별도 후보는 800ms를 넘는 요청 간격에서 위치 보간이 끊기는 결함과 예선 자동 추적 대상을 수정했다. [배포·측정·실기기 확인법](operations/PHASE_6G_PERFORMANCE.md) · [원인 분석](operations/PHASE_6G_RENDER_PATHS.md) · [성능 Draft PR #25](https://github.com/darkkyoung/Holocron/pull/25) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/25/checks) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)
 
 ## 2026-12-02 · Phase 6-F 운영 v102
 

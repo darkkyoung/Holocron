@@ -5,7 +5,7 @@
 2026-12-02 23:13:27 KST에 PR #24를 Sites v103으로 한 번 게시했다. 환경 revision 66, 배포 이벤트 `appgdep_6b10277898148191b1ae1249316e96eb`. GitHub HEAD `c5b8ee1e47f7fedf33a9acd6fdd7628c18a332b0`과 Sites 소스 `b8cb89e567e97fda0a1321fd2ff1ecf3acc2e4fd`의 tree는 `05db663f462219927edf9921f1e3c23b8709551f`로 일치했다. 운영 빌드에 해당 GitHub HEAD가 포함됐다. [게시 후보 PR #24](https://github.com/darkkyoung/Holocron/pull/24) · [승인 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)
 
 - 12/03 원본 pack SHA-256 `53794fbd4f78dec91fec795b5a040f3f0eb6217f3c9a445ca3256942431377d0`. 서버에서 81개 압축 블록을 모두 대조했고 공개 파일 83개에서 일치 블록은 0개였다. 공식 패키지 SHA-256 `02f5dc1f8a883a4047c71a1e159cf03de8309547433181ef75db31ddf0d3813a`. 빌드와 패키지의 358개 경로를 대조했고 hosting manifest 끝 LF만 달랐다. 기존 0000~0020 migration 입력·journal·v10 exporter는 동일했다.
-- 관리자 시상식 시험을 일시정지한 채 종료를 기다린 뒤 **구간 마지막 장면으로**를 눌렀다. FINAL 8행, 종료 안내, 남은 일시정지 버튼 0개를 확인했다. 정규 편성은 revision 0, 12/03 예선 20:00·프리쇼 20:58·본경기 21:00 KST다. 일반 화면과 직접 관람 API는 COMING SOON을 반환했다. [운영 관리자](https://holocron.kr/admin/racing)
+- 관리자 시상식 시험을 일시정지한 채 종료를 기다린 뒤 **구간 마지막 장면으로**를 눌렀다. FINAL 8행, 종료 안내, 남은 일시정지 버튼 0개를 확인했다. 정규 편성은 revision 0, 12/03 예선 20:00·프리쇼 20:58·본경기 21:00 KST다. 일반 화면과 직접 관람 API는 COMING SOON을 반환했다. Sites 요청 로그에서도 직접 API의 HTTP 403을 확인했다. [운영 관리자](https://holocron.kr/admin/racing)
 - v10 일관 백업 두 건을 validate하고 쓰기 없는 복원 계획을 생성했다. 23:12:00 KST 3,659행(Wallet 230, Ledger 718), SHA-256 `03b5db99a658e969672e448c103f89d985eb2ca13791a76987e2695761f00a07`. 23:14:33 KST 3,706행(Wallet 237, Ledger 739), SHA-256 `f2cdad2a60a9814dec4bc50d705fcaea430edff65e0213034e9c2801e187698f`. 전체 16개 데이터셋에서 기존 행 손실·변경 0건. 분석 세션 12, principal 7, wallet 7, 첫 방문·시작·출석 보상 각 7건이 늘었다. 모든 지갑 잔액이 원장 합과 일치했다. 편성 JSON·동일 pack 별도 보관 절차는 [6-F 운영 기록](PHASE_6F_RACING_BROADCAST_QA.md)을 따른다.
 
 ## 성능 비교
@@ -36,10 +36,18 @@
 
 1. 운영 v103의 [관리자 시험 재생](https://holocron.kr/admin/racing)에서 **예선**을 선택한다. 실제 주행 중 같은 선수와 후방 카메라를 고정하고 기기·해상도·브라우저 배율을 기록한다.
 2. 성능 후보의 승인된 실행 환경에서는 같은 조건으로 **관리자 성능 진단**을 펼치고 High로 고정한다. 5초 이상 주행 후 **성능 진단 복사**를 눌러 JSON을 보관한다. FPS·프레임 시간 p95와 위치 변화 빈도·표본 간격을 함께 비교한다. GPU 타이머 미지원은 미측정으로 남긴다. Auto와 저사양 모바일은 별도 실행해 비교한다.
-3. 운영에 추가 게시하기 전부터 개인 PC에서 동일 공급 경로를 비교하려면 후보 checkout에서 `pnpm install --frozen-lockfile`, `pnpm exec playwright install chromium`, `git worktree add --detach ../holocron-pr24 c5b8ee1e47f7fedf33a9acd6fdd7628c18a332b0` 후 아래를 실행한다. Windows PowerShell은 `$env:RACING_BENCH_GPU="native"`를 먼저 지정한다. 보고서에서 실제 GPU 모델 또는 SwiftShader를 확인한다. 이 명령은 합성 기록과 루프백을 사용한다.
+3. 운영에 추가 게시하기 전부터 개인 PC에서 동일 공급 경로를 비교하려면 후보 checkout에서 `pnpm install --frozen-lockfile`, `pnpm exec playwright install chromium`, `git worktree add --detach ../holocron-pr24 c5b8ee1e47f7fedf33a9acd6fdd7628c18a332b0` 후 아래를 실행한다. 저장소를 처음 열 때는 `gh pr checkout 25`로 후보를 선택한다. 창이 열리면 같은 후방 카메라의 예선을 네 번(기존·후보·후보·기존) 관람할 수 있다. 보고서에서 실제 GPU 모델 또는 SwiftShader를 확인한다. 이 명령은 합성 기록과 루프백을 사용한다.
 
 ```sh
-RACING_BENCH_GPU=native node scripts/racing/benchmark-viewer.mjs ../holocron-pr24 local-pc.json
+RACING_BENCH_GPU=native RACING_BENCH_HEADED=1 node scripts/racing/benchmark-viewer.mjs ../holocron-pr24 local-pc.json
+```
+
+Windows PowerShell에서는 아래 세 줄을 실행한다. 일반 화면을 관람할 때와 같은 GPU 설정과 브라우저 배율을 사용한다.
+
+```powershell
+$env:RACING_BENCH_GPU="native"
+$env:RACING_BENCH_HEADED="1"
+node scripts/racing/benchmark-viewer.mjs ../holocron-pr24 local-pc.json
 ```
 
 일반 PC 30FPS와 저사양 실기기 20FPS 목표는 소유자 기기 관측으로 판정한다. 운영에는 PR #24까지 게시했다. 성능 후보의 운영 반영, 12/03 실방송 결과 및 12/09~11 공개 Beta 결정은 별도다.

@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · Phase 6-G 운영 v103 및 성능 후보
 
-운영 v103에서 PR #24의 시험 종료 컨트롤을 검증했다. 12/03 봉인 pack·편성 revision 0을 보존했다. 다음 검토 대상은 별도 성능 후보의 실기기 예선 A/B와 공개 권한이다. [배포·측정·실기기 확인법](operations/PHASE_6G_PERFORMANCE.md) · [원인 분석](operations/PHASE_6G_RENDER_PATHS.md) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)
+운영 v103에서 PR #24의 시험 종료 컨트롤을 검증했다. 12/03 봉인 pack·편성 revision 0을 보존했다. 다음 검토 대상은 별도 성능 후보의 실기기 예선 A/B와 공개 권한이다. [배포·측정·실기기 확인법](operations/PHASE_6G_PERFORMANCE.md) · [원인 분석](operations/PHASE_6G_RENDER_PATHS.md) · [성능 Draft PR #25](https://github.com/darkkyoung/Holocron/pull/25) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/25/checks) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)
 
 ## 2026-12-02 · Phase 6-F 운영 v102
 

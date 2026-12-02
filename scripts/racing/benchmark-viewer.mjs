@@ -178,7 +178,8 @@ const requestedGpu=process.env.RACING_BENCH_GPU??'software';
 assert(['native','software'].includes(requestedGpu),'RACING_BENCH_GPU must be native or software');
 const gpuArgs=requestedGpu==='software'?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:[];
 const [before,after]=await Promise.all([sources(baseline),sources(candidate)]);
-const browser=await chromium.launch({...(process.env.RACING_CHROME?{executablePath:process.env.RACING_CHROME}:{}),
+const headed=process.env.RACING_BENCH_HEADED==='1';
+const browser=await chromium.launch({headless:!headed,...(process.env.RACING_CHROME?{executablePath:process.env.RACING_CHROME}:{}),
   args:[...gpuArgs,'--enable-precise-memory-info']});
 try{
   const results=[];
@@ -188,7 +189,7 @@ try{
   }
   const report={fixtureDigest:pack.packId,instrumentedBundleSha256:{before:before.bundleSha256,after:after.bundleSha256},
     platform:process.platform+' '+process.arch,cpuModel:cpus()[0]?.model??null,logicalCPUs:availableParallelism(),stage,camera:'chase',width,height,dpr:1,simulatedResponseDelayMs:simulatedRTT,
-    browser:browser.version(),node:process.version,rendererRequested:requestedGpu,durationMs:duration,results};
+    browser:browser.version(),headed,node:process.version,rendererRequested:requestedGpu,durationMs:duration,results};
   const json=JSON.stringify(report,null,2)+'\n';
   if(output)await writeFile(output,json);else process.stdout.write(json);
 }finally{await browser.close();}
