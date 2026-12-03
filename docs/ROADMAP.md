@@ -2,7 +2,7 @@
 
 ## 2026-12-03 · Phase 6-H.2 단계별 방송 연출
 
-단계별 방송 연출과 v2 pack은 격리 후보로 검토한다. 소유자의 실기기 관람 및 운영 반영 결정은 후속 단계다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [후보 검토](https://github.com/darkkyoung/Holocron/pulls?q=head%3Afeat%2Foriginal-broadcast-presentation)
+단계별 방송 연출과 v2 pack은 격리 후보로 검토한다. 소유자의 실기기 관람 및 운영 반영 결정은 후속 단계다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [Draft PR #29](https://github.com/darkkyoung/Holocron/pull/29)
 
 ## 2026-12-03 · Phase 6-H.1 방송 HUD 복원 후보
 

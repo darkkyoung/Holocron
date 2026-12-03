@@ -2,7 +2,7 @@
 
 ## 2026-12-03 · Phase 6-H.2 단계별 방송 연출
 
-관리자 Premiere는 예선 결과, 서킷 투어, 카운트다운, 궁극기와 포디엄을 공통 표시 시계로 재생한다. 라운드 완료 기록과 상세 카메라는 해당 데이터가 담긴 pack에서만 제공한다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [후보 검토](https://github.com/darkkyoung/Holocron/pulls?q=head%3Afeat%2Foriginal-broadcast-presentation)
+관리자 Premiere는 예선 결과, 서킷 투어, 카운트다운, 궁극기와 포디엄을 공통 표시 시계로 재생한다. 라운드 완료 기록과 상세 카메라는 해당 데이터가 담긴 pack에서만 제공한다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [Draft PR #29](https://github.com/darkkyoung/Holocron/pull/29)
 
 ## 2026-12-03 · Phase 6-H.1 방송 HUD 복원 후보
 

@@ -2,7 +2,7 @@
 
 ## 2026-12-03 · Phase 6-H.2 단계별 방송 연출
 
-현재 운영 v104 / 환경 revision 66. 이 후보의 기존 pack은 공개 필드만으로 재생하며 신규 v2 pack은 완료된 시도와 공개 감독 cue를 포함한다. 다음 관람 검토 대상은 실기기 성능과 연출 가독성이다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [후보 검토](https://github.com/darkkyoung/Holocron/pulls?q=head%3Afeat%2Foriginal-broadcast-presentation)
+현재 운영 v104 / 환경 revision 66. 이 후보의 기존 pack은 공개 필드만으로 재생하며 신규 v2 pack은 완료된 시도와 공개 감독 cue를 포함한다. 다음 관람 검토 대상은 실기기 성능과 연출 가독성이다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [Draft PR #29](https://github.com/darkkyoung/Holocron/pull/29) · [구현 405c73f](https://github.com/darkkyoung/Holocron/commit/405c73fd2eb65d319829acfad6179c366e0fd09f) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/29/checks)
 
 ## 2026-12-03 · Phase 6-H.1 방송 HUD 복원 후보
 
