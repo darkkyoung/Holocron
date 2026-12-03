@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-03 · Phase 6-H.1 방송 HUD 복원 후보
+
+운영은 Sites v104 / 환경 revision 66, 방송 코드는 PR #26이다. 이 후보는 관리자 관람 화면에만 적용한다. QA 재현에는 합성 pack을 사용하며 운영 일정과 봉인 기록을 유지한다. [기능별 대조와 검증](operations/PHASE_6H1_HUD.md) · [기존 아키텍처 결정](architecture/adr/0001-client-side-racing-premiere.md)
+
 ## 2026-12-03 · Phase 6-G.2 관리자 Premiere v104
 
 운영 v104 / 환경 revision 66으로 PR #26을 방송 시작 전에 게시했다. 12/03 봉인 pack과 편성 revision 0을 확인했다. 운영 관리자의 예선 시험에서 구간 재생·WebGL·재접속·성능 진단 복사를 확인했다. 실물 GPU·모바일과 정규 방송 전체 동선은 다음 확인 대상이다. [v104 운영 기록](operations/PHASE_6G2_PREMIERE_RELEASE.md) · [ADR 0001](architecture/adr/0001-client-side-racing-premiere.md) · [포트폴리오 사례 연구](case-studies/racing-premiere.md)

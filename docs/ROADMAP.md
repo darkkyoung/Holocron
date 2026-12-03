@@ -1,5 +1,9 @@
 # HOLOCRON Roadmap
 
+## 2026-12-03 · Phase 6-H.1 방송 HUD 복원 후보
+
+이번 후보는 순위표·예선 기록·선수 추적·전체화면·HUD 크기 복원에 집중한다. 단계별 프리쇼와 시상식 시네마틱, 실기기 평가 및 후보의 운영 반영은 후속 단계다. [기능별 대조와 검증](operations/PHASE_6H1_HUD.md) · [기존 아키텍처 결정](architecture/adr/0001-client-side-racing-premiere.md)
+
 ## 2026-12-03 · Phase 6-G.2 관리자 Premiere v104
 
 v104는 관리자 수동 Premiere의 구간 재생을 제공한다. 정규 실방송과 소유자 PC·모바일 관람을 먼저 관측하고 공개 Beta 범위를 판단한다. 전송 중복, 캐시 계약, 경기 메타데이터·Replay·공통 자산의 분리는 실제 규모에 맞춰 검토한다. [v104 운영 기록](operations/PHASE_6G2_PREMIERE_RELEASE.md) · [ADR 0001](architecture/adr/0001-client-side-racing-premiere.md) · [포트폴리오 사례 연구](case-studies/racing-premiere.md)

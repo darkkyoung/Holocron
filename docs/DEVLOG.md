@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-03 · Phase 6-H.1 방송 HUD 복원 후보
+
+로컬 v0.14의 영상 위 순위표와 플레이어를 PR #26의 공개 구간 재생기에 복원했다. 예선은 공개된 누적 최고 기록을 기준으로 표시한다. 모든 비교에는 합성 경기를 사용한다. [기능별 대조와 검증](operations/PHASE_6H1_HUD.md) · [기존 아키텍처 결정](architecture/adr/0001-client-side-racing-premiere.md)
+
 ## 2026-12-03 · Phase 6-G.2 관리자 Premiere v104
 
 13:09 KST Sites v104에 PR #26을 한 번 게시했다. 원본 pack과 migration 0000~0020을 유지했다. 예선 끊김의 관측·세 버전의 설계 비교·정량 결과를 사례 연구로 정리했다. 이후 주요 설계 결정은 ADR과 사례 연구에 남긴다. [v104 운영 기록](operations/PHASE_6G2_PREMIERE_RELEASE.md) · [ADR 0001](architecture/adr/0001-client-side-racing-premiere.md) · [포트폴리오 사례 연구](case-studies/racing-premiere.md)

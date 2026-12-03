@@ -13,16 +13,17 @@ async function checkReplayFrame(page,{shot,entries}) {
  const ordered=[...shot.riders].sort((a,b)=>a.rank-b.rank);
  const roster=new Map(entries.map(entry=>[entry.slot,entry.name]));
  const rows=page.locator('.race-watch ol li');
- assert.deepEqual(await rows.locator('b').allTextContents(),ordered.map(r=>r.rank+'　'+roster.get(r.slot)));
+ assert.deepEqual(await rows.locator('b').allTextContents(),ordered.map(r=>(r.warpHidden?'—':r.rank)+'　'+roster.get(r.slot)));
  const timing=await rows.locator('small').allTextContents();
  for(const [i,rider] of ordered.entries()) {
+  if(rider.warpHidden){assert(timing[i].includes('WARP'));continue;}
   assert(timing[i].includes('LAP '+rider.lap));
   for(const text of [rider.gap,rider.status].filter(Boolean)) assert(timing[i].includes(text));
  }
  const mapped=await page.getByRole('img',{name:'베스퍼 서킷 실시간 위치',includeHidden:true}).locator('circle')
   .evaluateAll(circles=>circles.map(c=>[Number(c.getAttribute('cx')),Number(c.getAttribute('cy'))]));
- assert.deepEqual(mapped,ordered.filter(r=>r.x!==undefined).map(r=>[r.x,r.z]));
- const cue=page.locator('.race-watch > p > b');
+ assert.deepEqual(mapped,ordered.filter(r=>r.x!==undefined&&!r.warpHidden).map(r=>[r.x,r.z]));
+ const cue=page.locator('[data-testid=released-cue]');
  assert.deepEqual(await cue.allTextContents(),shot.cue?[shot.cue.kind]:[]);
 }
 async function inspectUntilClosed(page,message) {
@@ -34,7 +35,7 @@ async function inspectUntilClosed(page,message) {
  catch(error) {if(!abort.signal.aborted)throw error;}
  finally {input.close();}
 }
-export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspectReplay=false,inspectLiveAt,manualCheck,replayFrame}={}){
+export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspectReplay=false,inspectLiveAt,manualCheck,replayFrame,captureHud}={}){
  const origin='https://alpha.test';
  const root=resolve('dist/server'),config=JSON.parse(await readFile(join(root,'wrangler.json')));
  const files=(await readdir(root,{recursive:true})).filter(f=>f.endsWith('.js')&&f!==config.main);
@@ -100,6 +101,10 @@ export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspect
   assert.equal(await page.getByText('관리자 성능 진단',{exact:true}).count(),0);
   await ctx.addCookies([{name:'holocron_admin_session',value:token,url:origin,httpOnly:true,secure:true}]);
   const denied=await dispatch(origin+'/api/racing/watch');assert.equal(denied.status,403);assert.deepEqual(await denied.json(),{phase:'COMING_SOON'});
+  if(captureHud) {
+    await captureHud({page,move,origin});
+    return;
+  }
   if(inspectLiveAt!==undefined) {
     move(start+inspectLiveAt);
     runningSince=performance.now();
@@ -177,6 +182,22 @@ export async function checkAlphaBrowser(read,setTime,start,end,finalize,{inspect
     await panel.click();
   }
   assert.equal(await page.locator('ol li').count(),8);if(!manualCheck)assert(reads>=2);
+  const tower=page.getByRole('complementary',{name:'중계 순위표'});
+  const leader=tower.locator('li').first();
+  const follow=leader.getByRole('button').first();
+  await follow.click();
+  assert.equal(await follow.getAttribute('aria-pressed'),'true');
+  assert(await page.getByLabel('중계 대상').inputValue());
+  await leader.getByRole('button',{name:/선수 정보/}).click();
+  const profile=page.getByRole('complementary',{name:'선수 프로필'});
+  await profile.getByRole('button',{name:'닫기'}).click();
+  await page.getByLabel('중계 대상').selectOption('');
+  await page.getByLabel('HUD 크기').selectOption('large');
+  assert.equal(await page.locator('.race-watch').getAttribute('data-hud-size'),'large');
+  await page.getByLabel('HUD 크기').selectOption('normal');
+  await page.getByRole('button',{name:'전체화면',exact:true}).click();
+  await page.getByRole('button',{name:'전체화면 종료'}).click();
+
   await mkdir('out',{recursive:true});
   await page.screenshot({path:inspectReplay?'out/alpha-v14-desktop.png':'out/alpha-v14-mobile.png'});
   move(start+14000);
