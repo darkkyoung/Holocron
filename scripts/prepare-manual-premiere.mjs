@@ -20,18 +20,18 @@ if (dateOrReplay === '--rebuild') {
 } else {
   const count = Number(countOrRecipe);
   if (!Number.isInteger(count) || count < 1 || count > 7) throw Error('Expected 1 to 7 consecutive days');
-  recipe = {version:1, firstDay:dateOrReplay, seeds:Array.from({length:count}, () =>
+  recipe = {version:2, firstDay:dateOrReplay, seeds:Array.from({length:count}, () =>
     [randomBytes(32).toString('hex'),randomBytes(32).toString('hex')])};
 }
 const midnight = Date.parse(recipe.firstDay + 'T00:00:00Z');
-if (recipe.version !== 1 || !Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0,10) !== recipe.firstDay ||
+if (![1,2].includes(recipe.version) || !Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0,10) !== recipe.firstDay ||
     !Array.isArray(recipe.seeds) || recipe.seeds.length < 1 || recipe.seeds.length > 7 ||
     !recipe.seeds.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(s => /^[a-f0-9]{64}$/.test(s)))) throw Error('Invalid manual recipe');
 
-const paths = ['lib/racing/phase3a/engine.ts','lib/racing-broadcast/projection.ts','lib/racing/phase3a/domain.ts'];
+const paths = ['lib/racing/phase3a/engine.ts','lib/racing-broadcast/projection.ts','lib/racing/phase3a/domain.ts','lib/racing-manual/presentation.ts'];
 const loaded = await loadTestModules(paths);
 try {
-  const [engine, projector, domain] = paths.map(path => loaded.modules[path]);
+  const [engine, projector, domain, presentation] = paths.map(path => loaded.modules[path]);
   const entries = domain.roster().map(({id,name,color}) => ({slot:id,id,name,color}));
   const races = [];
   for (const [i,[qSeed,mSeed]] of recipe.seeds.entries()) {
@@ -55,16 +55,20 @@ try {
       previous = encoded;
       if (rows.length === 32) flush();
     }
+    const qualifyAt=t=>recipe.version===2?presentation.qualifyingShot(q,t):projector.qualifying(q,t,false);
+    const mainAt=(t,official)=>recipe.version===2?presentation.raceShot(m,t,official):projector.mainShot(m,t,official);
     for (let t = 0; t < Math.min(q.durationMs,hour-120000); t += step)
-      append(t-hour,projector.qualifying(q,t,false));
+      append(t-hour,qualifyAt(t));
     append(Math.min(q.durationMs,hour-120000)-hour,projector.qualifying(q,Math.min(q.durationMs,hour-120000),false));
-    append(-120000,projector.qualifying(q,hour-120000,true));
-    for (let t = 0; t < end; t += step) append(t,projector.mainShot(m,t,false));
-    append(end,projector.mainShot(m,end,true));
+    if(recipe.version===2){
+      for(let t=-120000;t<0;t+=step)append(t,presentation.preshowShot(m,t));
+    }else append(-120000,projector.qualifying(q,hour-120000,true));
+    for (let t = 0; t < end; t += step) append(t,mainAt(t,false));
+    append(end,mainAt(end,true));
     if (rows.length) flush();
     races.push({id,start,end,recordHash:hash(JSON.stringify([q,m])),blocks});
   }
-  const bytes = JSON.stringify({mode:'manual-premiere-v1',engine:engine.ENGINE_VERSION,entries,races});
+  const bytes = JSON.stringify({mode:'manual-premiere-v'+recipe.version,engine:engine.ENGINE_VERSION,entries,races});
   if (Buffer.byteLength(bytes) > 6 * 1024 * 1024) throw Error('Pack exceeds the manual build budget');
   await mkdir(dir,{mode:0o700}); // Never overwrite a sealed race or its recipe.
   const save = (name,value) => writeFile(resolve(dir,name),value,{mode:0o600,flag:'wx'});

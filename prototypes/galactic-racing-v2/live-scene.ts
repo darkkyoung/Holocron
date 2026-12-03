@@ -7,6 +7,9 @@ import type {RacingPerformance,RacingQuality} from '../../app/racing/performance
 import {passingLanes,gridBlend} from './visual-lanes';
 import {podiumStage} from './podium-stage';
 import type {Entry} from '../../lib/racing-broadcast/projection';
+import {routePoint} from '../../lib/racing/v5/track';
+const tourTarget=(fraction:number,branch:boolean)=>routePoint(fraction,1,branch,{x:0,z:0},{x:0,z:0});
+const corner=tourTarget(.42,false),shortcut=tourTarget(.30,true);
 import {TV_STATIONS} from '../../lib/racing/v8/camera';
 export type Snapshot=MotionSnapshot & {entries?:Entry[]};
 export type Angle='auto'|'chase'|'front'|'wide'|'trackside';
@@ -84,10 +87,13 @@ export function liveScene(host:HTMLElement,onLoss:()=>void,metrics?:RacingPerfor
   const ceremony=frame.phase==='FINAL'||frame.phase.startsWith('PODIUM');world.visible=!ceremony;podium.root.visible=ceremony;
   const rows=frame.riders??[],subject=slot||frame.cameraSlot||frame.cue?.slot||sample?.qualifyingSlot||rows.find(r=>r.rank===1&&r.x!==undefined)?.slot||rows.find(r=>r.x!==undefined)?.slot;
 
+  const stage=frame.phase.slice(7), cycle=cursor-(frame.direction?.podiumStart??0);
+  if(ceremony)podium.update(stage,cycle,rows.some(r=>r.rank===1&&r.status==='FINISHED'),quality==='low');
   for(const [s,car] of cars){
    const r=rows.find(x=>x.slot===s);
    car.group.visible=false;if(!r)continue;
-   if(ceremony){if(!r.rank||r.rank>3||r.status!=='FINISHED')continue;const [x,y,z]=podium.positions[r.rank-1];car.group.position.set(x,y,z);car.group.rotation.y=0;}
+   if(ceremony){if(!r.rank||r.rank>3||r.status!=='FINISHED')continue;const [x,y,z]=podium.positions[r.rank-1];const entry=frame.direction?.podiumStart===undefined?1:Math.max(0,Math.min(1,(cycle-[14000,9000,4000][r.rank-1])/1800));
+    car.group.position.set(x,y,z+7*(1-entry*entry*(3-2*entry)));car.group.rotation.y=0;}
    else{
     const position=blendPose(previous?.find(x=>x.slot===s),positions.find(x=>x.slot===s),sample?.mix??1,sample?.sampleGapMs,pose);
     if(!position)continue;
@@ -100,12 +106,25 @@ export function liveScene(host:HTMLElement,onLoss:()=>void,metrics?:RacingPerfor
    car.ring.scale.setScalar(r.warpHidden?1.7:1);car.ring.visible=!!r.warpHidden||frame.cue?.slot===s||r.status==='DNF'||r.status==='DSQ';car.ring.material.color.setHex(r.status==='DNF'||r.status==='DSQ'?0xff5947:frame.cue?.kind==='GOLD'?0xffce35:0x66e6ff);
   }
   const car=subject?cars.get(subject):undefined;
-  let cut=angle as string;
-  if(ceremony){camera.position.set(0,25,Math.max(76,84/camera.aspect));aim.set(0,9,0);}
-  else if(!car?.group.visible||angle==='wide'){camera.position.set(0,Math.max(400,540/camera.aspect),310);aim.set(0,0,0);}
-  else{const p=car.group.position,h=car.group.rotation.y;const front=angle==='front'||(angle==='auto'&&(!!frame.cue||Math.floor(cursor/7000)%3===1));const d=front?29:-32;cut=front?'front':'chase';
-   camera.position.set(p.x+Math.sin(h)*d+Math.cos(h)*8,14,p.z+Math.cos(h)*d-Math.sin(h)*8);aim.copy(p).y=3;}
-  if(!ceremony&&car?.group.visible&&(angle==='trackside'||(angle==='auto'&&Math.floor(cursor/7000)%3===2))){
+  const directed=angle==='auto'&&!slot?frame.direction?.angle??angle:angle;
+  const tour=angle==='auto'&&!slot?frame.direction?.tour:undefined;
+  let cut=directed as string;
+  if(ceremony){
+   const rank=stage==='third'?3:stage==='second'?2:stage==='first'||stage==='winner'?1:0;
+   if(rank&&rows.some(r=>r.rank===rank&&r.status==='FINISHED')){
+    const [x,h]=podium.positions[rank-1];aim.set(x,h+4,0);camera.position.set(x+Math.sin(cycle/8500)*8,h+10,29/Math.min(1,camera.aspect));
+   }else{camera.position.set(Math.sin(cycle/22000)*12,25,Math.max(78,90/camera.aspect));aim.set(0,9,0);}
+  }
+  else if(tour==='CIRCUIT TOUR'){const local=cursor+120000;camera.position.set(Math.cos(local/25000)*460,340,Math.sin(local/25000)*460);aim.set(0,0,0);}
+  else if(tour==='SHORTCUT TOUR'||tour==='CORNER TOUR'){
+   const target=tour==='SHORTCUT TOUR'?shortcut:corner,local=cursor+120000;
+   camera.position.set(target.x+Math.cos(local/9000)*90,85,target.z+Math.sin(local/9000)*90);aim.set(target.x,2,target.z);
+  }
+  else if(!car?.group.visible||directed==='wide'){camera.position.set(0,Math.max(400,540/camera.aspect),310);aim.set(0,0,0);}
+  else{const p=car.group.position,h=car.group.rotation.y;const front=directed==='front'||(directed==='auto'&&(!!frame.cue||Math.floor(cursor/7000)%3===1));const d=front?29:-32;cut=front?'front':'chase';
+   camera.position.set(p.x+Math.sin(h)*d+Math.cos(h)*8,14,p.z+Math.cos(h)*d-Math.sin(h)*8);aim.copy(p).y=3;
+   if(directed==='side'){cut='side';camera.position.set(p.x+Math.cos(h)*35,12,p.z-Math.sin(h)*35);}}
+  if(!ceremony&&car?.group.visible&&(directed==='trackside'||(directed==='auto'&&Math.floor(cursor/7000)%3===2))){
    const p=car.group.position,dist=(s:typeof TV_STATIONS[number])=>(s.position[0]-p.x)**2+(s.position[2]-p.z)**2;
    const station=TV_STATIONS.reduce((a,b)=>dist(a)<dist(b)?a:b);
    if(dist(station)<180**2){cut='station-'+TV_STATIONS.indexOf(station);camera.position.set(...station.position);aim.copy(p).y=3;}

@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-03 · Phase 6-H.2 단계별 방송 연출
+
+PR #28 HUD에 단계별 방송 표현을 추가했다. 합성 구형 레시피 재빌드가 PR #28과 바이트 단위로 일치했고, 예선·HYPER·DSQ의 공개 경계를 검증했다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [Draft PR #29](https://github.com/darkkyoung/Holocron/pull/29) · [구현 405c73f](https://github.com/darkkyoung/Holocron/commit/405c73fd2eb65d319829acfad6179c366e0fd09f) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/29/checks)
+
 ## 2026-12-03 · Phase 6-H.1 방송 HUD 복원 후보
 
 로컬 v0.14의 영상 위 순위표와 플레이어를 PR #26의 공개 구간 재생기에 복원했다. 예선은 공개된 누적 최고 기록을 기준으로 표시한다. 모든 비교에는 합성 경기를 사용한다. [기능별 대조와 검증](operations/PHASE_6H1_HUD.md) · [기존 아키텍처 결정](architecture/adr/0001-client-side-racing-premiere.md)

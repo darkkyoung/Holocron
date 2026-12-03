@@ -51,28 +51,37 @@ const paths=['lib/racing/phase3a/engine.ts','lib/racing-broadcast/projection.ts'
 if(segmentPair)process.chdir(baseline);
 const domain=await loadTestModules(paths);
 process.chdir(candidate);
-let pack,slot,offset;
+const presentationPair=process.env.RACING_BENCH_PRESENTATION==='1';
+assert(!presentationPair||segmentPair);
+const additions=presentationPair?await loadTestModules(['lib/racing-manual/presentation.ts']):null;
+const enriched=additions?.modules['lib/racing-manual/presentation.ts'];
+let pack,updatedPack,slot,offset;
 try{
   const [engine,projection,roster]=paths.map(p=>domain.modules[p]);
   const q=engine.qualify('phase-6g-qualifying-benchmark',10);
   const entries=roster.roster().map(({id,name,color})=>({slot:id,id,name,color}));
-  const rows=[];
+  const rows=[],extra=[];
   if(stage==='qualifying'){
     const first=q.runs[0];slot=first.id;offset=first.startMs+(useGateway?8000:3000)-hour;
     assert(first.finishMs>offset+hour+duration,'Pick an uninterrupted active qualifier');
-    for(let ms=first.startMs;ms<=first.startMs+30000;ms+=250) rows.push([ms-hour,projection.qualifying(q,ms,false)]);
+    for(let ms=first.startMs;ms<=first.startMs+30000;ms+=250) {rows.push([ms-hour,projection.qualifying(q,ms,false)]);if(enriched)extra.push([ms-hour,enriched.qualifyingShot(q,ms)]); }
   }else{
     const meeting=engine.main('phase-6g-effects-0',10,q);
     const event=meeting.ultimates.find(u=>u.type==='gold');
     assert(event,'Golden effect fixture drifted');
     slot=event.id;offset=event.startTick*meeting.race.config.tickMs-1000;
-    for(let ms=offset-(segmentPair?8000:3000);ms<=offset+30000;ms+=250) rows.push([ms,projection.mainShot(meeting,ms,false)]);
+    for(let ms=offset-(segmentPair?8000:3000);ms<=offset+30000;ms+=250) {rows.push([ms,projection.mainShot(meeting,ms,false)]);if(enriched)extra.push([ms,enriched.raceShot(meeting,ms,false)]); }
   }
   const blocks=[];
   for(let i=0;i<rows.length;i+=32) blocks.push({at:rows[i][0],data:gzipSync(JSON.stringify(rows.slice(i,i+32))).toString('base64')});
   pack={mode:'manual-premiere-v1',packId:sha(JSON.stringify(rows)),entries,
     races:[{id:raceId,start:stamp,end:600000,podiumAt:500000,blocks}]};
-}finally{await domain.dispose();}
+  if(enriched){
+    const updated=[];
+    for(let i=0;i<extra.length;i+=32)updated.push({at:extra[i][0],data:gzipSync(JSON.stringify(extra.slice(i,i+32))).toString('base64')});
+    updatedPack={...pack,mode:'manual-premiere-v2',packId:sha(JSON.stringify(extra)),races:[{...pack.races[0],blocks:updated}]};
+  }
+}finally{await domain.dispose();await additions?.dispose();}
 
 async function sources(root){
   const entry=`import React,{Profiler} from 'react';
@@ -99,7 +108,7 @@ const html=`<!doctype html><html lang="ko"><meta charset=utf-8><link rel="styles
 const qtile=(v,p)=>v.length?Number([...v].sort((a,b)=>a-b)[Math.max(0,Math.ceil(v.length*p)-1)].toFixed(2)):null;
 const stat=v=>({n:v.length,p50:qtile(v,.5),p95:qtile(v,.95),max:qtile(v,1)});
 const gaps=v=>v.slice(1).map((n,i)=>n-v[i]);
-async function run(browser,code,label) {
+async function run(browser,code,label,input) {
   let begin=null;
   let sampleEnded=false;
   const delivered=[],responses=[],serverErrors=[];
@@ -112,7 +121,7 @@ async function run(browser,code,label) {
     return db.prepare(sql).get(key)?.[column]??null;
   }}}}}};
   const now=()=>stamp+offset+Math.round(begin===null?0:performance.now()-begin);
-  const reader=code.manualReader(pack,now);
+  const reader=code.manualReader(input,now);
   const server=createServer(async(req,res)=>{
     try{
       const url=new URL(req.url,'http://localhost');
@@ -121,8 +130,8 @@ async function run(browser,code,label) {
         const request=new Request(url.href), readStart=selects, cpuStart=process.cpuUsage(), wallStart=performance.now();
         let activeReader=reader;
         if(useGateway){
-          const {schedule}=await code.readSchedule(adapter,pack);
-          activeReader=code.manualReader(code.scheduledPack(pack,schedule),now);
+          const {schedule}=await code.readSchedule(adapter,input);
+          activeReader=code.manualReader(code.scheduledPack(input,schedule),now);
         }
         const answer=useGateway?await code.gateway(request,activeReader):await reader.fetch(request);
         const body=await answer.text(), wallMs=performance.now()-wallStart, cpu=process.cpuUsage(cpuStart);
@@ -176,7 +185,7 @@ async function run(browser,code,label) {
     await page.goto(origin);await page.getByLabel('중계 대상').selectOption(slot);
     await page.getByLabel('시점').selectOption('chase');
     await page.waitForFunction(()=>Number(document.querySelector('.live-gl')?.dataset.frames)>3);
-    if(segmentPair&&label==='hud'){
+    if(segmentPair&&(label==='hud'||presentationPair)){
       await page.getByRole('complementary',{name:'중계 순위표'}).waitFor({state:'visible'});
       await page.locator(stage==='qualifying'?'.qualifying-chip':'.lap-hud').waitFor({state:'visible'});
     }
@@ -235,14 +244,14 @@ const requestedGpu=process.env.RACING_BENCH_GPU??'software';
 assert(['native','software'].includes(requestedGpu),'RACING_BENCH_GPU must be native or software');
 const gpuArgs=requestedGpu==='software'?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:[];
 const compiled=await Promise.all(roots.map(sources));
-const labels=intermediate?['v103','pr25','segments']:segmentPair?['pr26','hud']:['before','after'];
+const labels=intermediate?['v103','pr25','segments']:presentationPair?['pr28','presentation']:segmentPair?['pr26','hud']:['before','after'];
 async function compareReleasedWindows() {
   const checks=[];
   for(let elapsed=0;elapsed<=duration;elapsed+=2000){
     const now=()=>stamp+offset+elapsed;
     const query=new Request('http://localhost/api/racing/watch?segment=live&race='+raceId);
-    const bodies=await Promise.all(compiled.map(async code=>{
-      const response=await code.gateway(query,code.manualReader(pack,now));
+    const bodies=await Promise.all(compiled.map(async (code,i)=>{
+      const response=await code.gateway(query,code.manualReader((i&&updatedPack)||pack,now));
       assert.equal(response.status,200);
       const raw=await response.text(),window=JSON.parse(raw);
       assert.equal(window.kind,'live');
@@ -275,7 +284,7 @@ function steadyStateModel(results) {
 try{
   const results=[];
   for(const [label,code] of [...arms,...arms.toReversed()]){
-    const result=await run(browser,code,label); results.push(result);
+    const result=await run(browser,code,label,label==='presentation'?updatedPack:pack); results.push(result);
     console.error(label,result.fps,'drawn fps,',result.positionChangesPerSecond,'position changes/s');
   }
   const report={fixedWindowChecks,fixtureDigest:pack.packId,instrumentedBundleSha256:Object.fromEntries(arms.map(([label,code])=>[label,code.bundleSha256])),

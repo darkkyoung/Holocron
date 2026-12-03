@@ -11,5 +11,14 @@ export function podiumStage(scene:T.Scene){
   const canvas=document.createElement('canvas');canvas.width=256;canvas.height=128;const ctx=canvas.getContext('2d')!;ctx.fillStyle=rank===0?'#fff2a8':'#d6f7ff';ctx.font='bold 86px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('P'+(rank+1),128,64);
   const label=new T.Mesh(new T.PlaneGeometry(8,4),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),transparent:true,depthWrite:false}));label.position.set(x,h/2,9.1);root.add(label);
  }
- return {root,positions};
+ const trophy=new T.Mesh(new T.OctahedronGeometry(2.2),new T.MeshBasicMaterial({color:0xffde64}));trophy.position.set(0,21,-8);root.add(trophy);
+ const geom=new T.PlaneGeometry(.45,1.6),material=new T.MeshBasicMaterial({color:0xffdd69,side:T.DoubleSide,transparent:true,opacity:.75});
+ const confetti=new T.InstancedMesh(geom,material,32);confetti.frustumCulled=false;root.add(confetti);
+ const dummy=new T.Object3D();
+
+ return {root,positions,update(stage:string,cycle:number,winnerVisible:boolean,reduced:boolean){
+  trophy.visible=winnerVisible;trophy.rotation.y=cycle/2200;
+  confetti.visible=stage==='celebration'&&!reduced;
+  if(confetti.visible){const age=(cycle-24000)/1000;for(let i=0;i<32;i++){dummy.position.set(Math.sin(i*13.31)*35,26-((age*4+i*1.37)%25),Math.cos(i*8.31)*12);dummy.rotation.set(age*.5+i,age+i*.2,i);dummy.updateMatrix();confetti.setMatrixAt(i,dummy.matrix);}confetti.instanceMatrix.needsUpdate=true;}
+ }};
 }

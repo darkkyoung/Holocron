@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-03 · Phase 6-H.2 단계별 방송 연출
+
+현재 운영 v104 / 환경 revision 66. 이 후보의 기존 pack은 공개 필드만으로 재생하며 신규 v2 pack은 완료된 시도와 공개 감독 cue를 포함한다. 다음 관람 검토 대상은 실기기 성능과 연출 가독성이다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [Draft PR #29](https://github.com/darkkyoung/Holocron/pull/29) · [구현 405c73f](https://github.com/darkkyoung/Holocron/commit/405c73fd2eb65d319829acfad6179c366e0fd09f) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/29/checks)
+
 ## 2026-12-03 · Phase 6-H.1 방송 HUD 복원 후보
 
 운영은 Sites v104 / 환경 revision 66, 방송 코드는 PR #26이다. 이 후보는 관리자 관람 화면에만 적용한다. QA 재현에는 합성 pack을 사용하며 운영 일정과 봉인 기록을 유지한다. [기능별 대조와 검증](operations/PHASE_6H1_HUD.md) · [기존 아키텍처 결정](architecture/adr/0001-client-side-racing-premiere.md)

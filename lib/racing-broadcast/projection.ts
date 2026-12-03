@@ -8,7 +8,7 @@ const grid=configV14();
 const indices=new WeakMap<Meeting,TimingIndex>();
 export type Entry={slot:string;id:string;name:string;color:string};
 export type Rider={slot:string;rank?:number;x?:number;z?:number;status?:string;best?:number;points?:number;lap?:number;yaw?:number;gap?:string;warpHidden?:true};
-export type Shot={phase:string;riders:Rider[];cue?:{slot:string;kind:string};cameraSlot?:string;notice?:string};
+export type Shot={direction?:import('../racing-manual/presentation').Direction;phase:string;riders:Rider[];cue?:{slot:string;kind:string};cameraSlot?:string;notice?:string};
 function point(progress:number,length:number,branch=false){const dir={x:0,z:0};const pos=routePoint(progress,length,branch,{x:0,z:0},dir);return {...pos,yaw:Math.atan2(dir.x,dir.z)};}
 function gridPoint(rank:number,length:number){
  const p=point((grid.routeOffset??0)*length-(grid.gridLeadIn??0)-(rank-1)*grid.gridGap,length);

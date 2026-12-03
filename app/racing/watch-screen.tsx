@@ -44,7 +44,7 @@ export default function WatchScreen({shown,displayMs,replaying,preview,manual,qu
  <LiveStage timer={displayMs!==undefined&&<time aria-label={!replaying?'방송 경과 시간':'다시보기 위치 시간'}>{displayMs<0?'−':''}{format(displayMs)}</time>} view={shown} metrics={metrics} quality={quality} playback={playback} sample={sample} map={<svg role="img" aria-label="베스퍼 서킷 실시간 위치" viewBox={[bounds[0]-22,bounds[1]-22,bounds[2]-bounds[0]+44,bounds[3]-bounds[1]+44].join(' ')}><polyline points={course}/><polyline points={branch}/>{ordered.filter(r=>r.x!==undefined&&!r.warpHidden).map(r=><g key={r.slot}><circle cx={r.x} cy={r.z} r={shown.cue?.slot===r.slot?9:6} fill={names.get(r.slot)?.color??'white'}/><title>{names.get(r.slot)?.name}</title></g>)}</svg>}/>
  {metrics&&<PerformancePanel metrics={metrics} quality={quality} onQuality={setQuality}/>}
  {shown.phase.startsWith('PODIUM')&&<p>{shown.cue?.kind==='DSQ'?'재분류된 순위로 재시상합니다.':'포디엄 중계'}</p>}
- {shown.notice&&<p>{shown.notice}</p>}
+ {shown.notice&&!['PODIUM evidence','PODIUM verdict'].includes(shown.phase)&&<p>{shown.notice}</p>}
  <div className="player-options"><button onClick={toggleFull} aria-pressed={full||expanded}>{full||expanded?'전체화면 종료':'전체화면'}</button><label>HUD 크기 <select value={scale} onChange={e=>setScale(e.target.value)}><option value="small">작게</option><option value="normal">기본</option><option value="large">크게</option></select></label></div>
  {children}
  {archive.length>0&&<details><summary>완료 경기 다시보기</summary><ul>{archive.map(r=><li key={r.race}><a href={'/racing?race='+encodeURIComponent(r.race)}>{r.race}</a></li>)}</ul></details>}

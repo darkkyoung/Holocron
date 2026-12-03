@@ -1,5 +1,9 @@
 # HOLOCRON Roadmap
 
+## 2026-12-03 · Phase 6-H.2 단계별 방송 연출
+
+단계별 방송 연출과 v2 pack은 격리 후보로 검토한다. 소유자의 실기기 관람 및 운영 반영 결정은 후속 단계다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [Draft PR #29](https://github.com/darkkyoung/Holocron/pull/29)
+
 ## 2026-12-03 · Phase 6-H.1 방송 HUD 복원 후보
 
 이번 후보는 순위표·예선 기록·선수 추적·전체화면·HUD 크기 복원에 집중한다. 단계별 프리쇼와 시상식 시네마틱, 실기기 평가 및 후보의 운영 반영은 후속 단계다. [기능별 대조와 검증](operations/PHASE_6H1_HUD.md) · [기존 아키텍처 결정](architecture/adr/0001-client-side-racing-premiere.md)
