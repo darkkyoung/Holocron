@@ -28,7 +28,13 @@ const terminal=frameRows.at(-1);
 assert.equal(terminal[0],race.end);
 assert.equal(terminal[1].phase,'FINAL');
 
-await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.argv.includes('--inspect-replay'),manualCheck:async(fixture)=>{
+await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {
+  inspectReplay:process.argv.includes('--inspect-replay'),
+  inspectLiveAt:process.argv.includes('--inspect-live')
+    ? frameRows.find(([,shot])=>shot.phase.startsWith('QUALIFYING R')&&shot.riders.some(r=>r.x!==undefined))[0]+5000
+    : undefined,
+  replayFrame:at=>({shot:frameRows.findLast(([t])=>t<=at)[1],entries:source.entries}),
+  manualCheck:async(fixture)=>{
   const {dispatch,move,token,origin}=fixture;
   const cookie={cookie:'holocron_admin_session='+token};
   const get=(suffix='',headers=cookie)=>dispatch(origin+'/api/racing/watch'+suffix,headers);
@@ -45,6 +51,8 @@ await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.arg
   await checkControl(fixture,race,frameRows);
   assert.equal((await dispatch(origin+'/api/admin/racing')).status,401);
   assert.deepEqual(await json(),{phase:'SCHEDULED'});
+  assert.deepEqual(await json('?segment=live'),{phase:'SCHEDULED'});
+  assert.deepEqual(await json('?segment=replay&from=0',409),{error:'LIVE_ONLY'});
   assert.deepEqual(await json('?archive=1'),{races:[]});
   assert.deepEqual(await json('?offset=0',409),{error:'LIVE_ONLY'});
   assert.equal((await json('?clock=9999999999',400)).error,'INVALID_REQUEST');
@@ -62,11 +70,39 @@ await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.arg
     assert(response.status>=400,path);
   }
   move(start-3600000);
-  for(const headers of [{},{cookie:'holocron_account_session=regular-user'},{cookie:'holocron_admin_session=invalid'}])
-    assert.deepEqual(await json('?archive=1',403,headers),{phase:'COMING_SOON'});
+  for(const headers of [{},{cookie:'holocron_account_session=regular-user'},{cookie:'holocron_admin_session=invalid'}]) {
+    for(const query of ['?archive=1','?segment=live','?segment=replay&from=0'])
+      assert.deepEqual(await json(query,403,headers),{phase:'COMING_SOON'});
+  }
+  // Compare the whole projected payload to the immutable fixture, including carry-in.
+  // This catches early release of podium, DSQ, official results and private source fields.
+  function checkSegment(chunk,kind,elapsed) {
+    const fields=['kind','race','start','serverMs','offset','from','through','entries','frames'];
+    if(elapsed>=race.end) fields.push('replayEnd');
+    assert.deepEqual(Object.keys(chunk).sort(),fields.sort(),'segment contains an unreviewed public field');
+    assert.equal(chunk.kind,kind);
+    assert.equal(chunk.race,race.id);assert.equal(chunk.start,start);
+    assert.equal(chunk.serverMs,start+elapsed);
+    assert.deepEqual(chunk.entries,source.entries);
+    const cap=kind==='live'?6000:30000;
+    assert(chunk.through>=chunk.from&&chunk.through-chunk.from<=cap);
+    assert(chunk.from>=-3600000&&chunk.through<=Math.min(elapsed,race.end));
+    const carry=frameRows.findLast(([at])=>at<=chunk.from);
+    const released=frameRows.filter(([at])=>at>chunk.from&&at<=chunk.through);
+    assert.deepEqual(chunk.frames,[[chunk.from,carry[1]],...released]);
+    if(elapsed<race.end) assert.equal(chunk.replayEnd,undefined);
+  }
+  for(const query of ['?segment=live&from=0','?segment=live&offset=0','?segment=live&segment=replay',
+    '?segment=live&clock=0','?segment=replay','?segment=unknown']) {
+    assert.equal((await json(query,400)).error,'INVALID_REQUEST');
+  }
   for(const t of [-3600000,-120000,-1,0,14000,race.end-1,race.end,race.end+100]) {
     move(start+t);
     const actual=await json();
+    const live=await json('?segment=live');
+    checkSegment(live,'live',t);
+    assert.equal(live.through,Math.min(t,race.end));
+    if(t<race.end) assert.equal((await json('?segment=replay&from=18000',409)).error,'LIVE_ONLY');
     const expected=frameRows.findLast(([at])=>at<=t)[1];
     for (const [key,val] of Object.entries(expected)) assert.deepEqual(actual[key],val);
     if(actual.phase==='RACE'||actual.phase.startsWith('QUALIFYING R')) {
@@ -81,6 +117,13 @@ await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.arg
   }
   assert.deepEqual((await json('?archive=1')).races,[{race:race.id,start}]);
   assert.equal((await json('?offset=18000')).replayCursor,18000);
+  for(const from of [-3600000,0,18000,race.end]) {
+    const chunk=await json('?segment=replay&from='+from);
+    checkSegment(chunk,'replay',race.end+100);
+    assert(chunk.from<=from&&chunk.through>=from);
+    assert.equal(chunk.replayEnd,race.end);
+  }
+  assert.equal((await json('?segment=replay&from='+(race.end+1),400)).error,'OUT_OF_RANGE');
   assert.equal((await json('?offset='+String(race.end+1),400)).error,'OUT_OF_RANGE');
   // Probe one example of every ceremony stage and lap observed in this actual race.
   const milestones=new Map();
@@ -90,4 +133,5 @@ await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {inspectReplay:process.arg
     assert.deepEqual(replay.riders,frameRows.findLast(([t])=>t<=at)[1].riders);
   }
 }});
-console.log('PASS manual packaged reader, static/HTML/RSC privacy, admin roles, clock gates, archive and mobile WebGL');
+if(!process.argv.some(arg=>arg==='--inspect-live'||arg==='--inspect-replay'))
+  console.log('PASS manual packaged reader, static/HTML/RSC privacy, admin roles, clock gates, archive and mobile WebGL');

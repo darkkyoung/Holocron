@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-03 · Phase 6-G.1 브라우저 Premiere 후보
+
+운영은 Sites v103 / 환경 revision 66이다. 12/03 편성 revision 0의 공개 시각은 예선 20:00, 프리쇼 20:58, 본경기 21:00 KST다. PR #25 게시를 보류하고, 검증 HEAD `294dd0ed8090a92279c4f9f3dbfafd78964f4f69`에서 관리자 수동 Premiere 구간 재생 후보를 분기했다. 다음 판단에는 소유자 PC·모바일의 예선 주행 비교와 전송량 검토가 필요하다. [설계·관람 방법·검증 기록](operations/PHASE_6G1_CLIENT_PREMIERE.md) · [Draft PR #26 및 후보 SHA](https://github.com/darkkyoung/Holocron/pull/26/commits) · [후보 CI](https://github.com/darkkyoung/Holocron/pull/26/checks)
+
 ## 2026-12-02 · Phase 6-G 운영 v103 및 성능 후보
 
 운영 v103에서 PR #24의 시험 종료 컨트롤을 검증했다. 12/03 봉인 pack·편성 revision 0을 보존했다. 다음 검토 대상은 별도 성능 후보의 실기기 예선 A/B와 공개 권한이다. [배포·측정·실기기 확인법](operations/PHASE_6G_PERFORMANCE.md) · [원인 분석](operations/PHASE_6G_RENDER_PATHS.md) · [성능 Draft PR #25](https://github.com/darkkyoung/Holocron/pull/25) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/25/checks) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)

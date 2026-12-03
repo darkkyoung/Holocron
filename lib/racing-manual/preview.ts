@@ -42,12 +42,14 @@ export async function preview(req:Request, pack:Pack, nonce:string, secret:strin
     const window = windowFor(ticket.stage,race);
     if (!window || typeof ticket.anchor!=='number') return reply({error:'INVALID_STAGE'},400);
     const params = new URL(req.url).searchParams;
-    if ([...params.keys()].some(k => k!=='offset') || params.getAll('offset').length>1) return reply({error:'INVALID_REQUEST'},400);
+    if ([...params.keys()].some(k => !['offset','segment','from'].includes(k) || params.getAll(k).length!==1)) return reply({error:'INVALID_REQUEST'},400);
     if (params.has('offset') && ticket.stage!=='full') return reply({error:'LIVE_ONLY'},409);
     const now = Date.now();
     const start = ticket.anchor-window[0];
     const clock = ticket.stage==='full' ? now : Math.min(now,start+window[1]);
-    const response = await gateway(req,manualReader({...pack,races:[{...race,start}]},()=>clock));
+    const response = await gateway(req,manualReader({...pack,races:[{...race,start}]},()=>clock,{
+      segmentFloor:window[0],segmentCeiling:window[1],allowReplay:ticket.stage==='full',
+    }));
     if (!response.ok) return response;
     const snapshot = await response.json() as Record<string,unknown>;
     if (ticket.stage!=='full') { delete snapshot.replayEnd; delete snapshot.replayCursor; }

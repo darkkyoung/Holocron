@@ -1,0 +1,45 @@
+{
+  "fixtureDigest": "28361065b8292d28b4465871bee3615bff03c003d2bc73be013f373d9db5d9cc",
+  "raceEndOffsetMs": 440000,
+  "live": [
+    {
+      "stage": "qualifying",
+      "offsetMs": -3585000,
+      "virtualElapsedMs": 60000,
+      "responses": 30,
+      "frames": 747,
+      "bodyBytes": 363673,
+      "estimatedGzipBytes": 102652,
+      "maxBodyBytes": 17599
+    },
+    {
+      "stage": "preshow",
+      "offsetMs": -120000,
+      "virtualElapsedMs": 60000,
+      "responses": 30,
+      "frames": 33,
+      "bodyBytes": 49415,
+      "estimatedGzipBytes": 22429,
+      "maxBodyBytes": 2455
+    },
+    {
+      "stage": "main",
+      "offsetMs": 5000,
+      "virtualElapsedMs": 60000,
+      "responses": 30,
+      "frames": 747,
+      "bodyBytes": 867690,
+      "estimatedGzipBytes": 223042,
+      "maxBodyBytes": 29413
+    }
+  ],
+  "replayFullJournal": {
+    "from": -3600000,
+    "through": 440000,
+    "responses": 135,
+    "frames": 2739,
+    "bodyBytes": 2606015,
+    "estimatedGzipBytes": 621010,
+    "maxBodyBytes": 140426
+  }
+}
