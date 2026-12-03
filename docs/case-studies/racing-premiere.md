@@ -56,3 +56,7 @@ flowchart LR
 | v103 | [PR #24 / c5b8ee1](https://github.com/darkkyoung/Holocron/pull/24) | [CI 46855260825](https://github.com/darkkyoung/Holocron/actions/runs/46855260825) |
 | 보간 개선 | [PR #25 / 294dd0e](https://github.com/darkkyoung/Holocron/pull/25) | [CI 46901757921](https://github.com/darkkyoung/Holocron/actions/runs/46901757921) |
 | 구간 재생 | [PR #26 / 09d0da9](https://github.com/darkkyoung/Holocron/pull/26) | [CI 47030963569](https://github.com/darkkyoung/Holocron/actions/runs/47030963569) · [운영 적용 기록](../operations/PHASE_6G2_PREMIERE_RELEASE.md) |
+
+## 2026-12-03 · 원형 방송 HUD의 복원
+
+소유자가 v104를 관람하면서 로컬 v0.14에서 보던 순위표와 선수 정보가 영상에서 빠진 것을 확인했다. 웹 후보는 이미 공개된 같은 표시 프레임으로 순위표·랩·이벤트·미니맵을 그린다. 로컬 원형의 전체 경기 객체를 읽는 컴포넌트를 그대로 옮기면 공개 범위가 달라진다. 누적 예선 최고 기록에서 해당 라운드의 무효·완료 시도를 복원할 수 없으므로 화면에는 실제로 집계 가능한 유효 기록 보유 인원을 표시한다. [기능별 대조](../operations/PHASE_6H1_HUD.md) · [동일 경기 화면 비교](../operations/phase6h1/SCREENSHOTS.md) · [성능 측정](../operations/phase6h1/PERFORMANCE.md)

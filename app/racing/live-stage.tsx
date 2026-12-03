@@ -2,7 +2,8 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import type {RacingPerformance,RacingQuality} from './performance';
 import type {Angle,liveScene,Snapshot,PlaybackSample} from '../../prototypes/galactic-racing-v2/live-scene';
-export default function LiveStage({view,map,metrics,quality,playback,sample}:{view:Snapshot;map:ReactNode;metrics?:RacingPerformance;quality:RacingQuality;playback:string;sample?:PlaybackSample}){
+import BroadcastHud from "./broadcast-hud";
+export default function LiveStage({view,map,timer,metrics,quality,playback,sample}:{view:Snapshot;map:ReactNode;timer:ReactNode;metrics?:RacingPerformance;quality:RacingQuality;playback:string;sample?:PlaybackSample}){
  const host=useRef<HTMLDivElement>(null),scene=useRef<ReturnType<typeof liveScene>|null>(null);
  const previousPlayback=useRef<string|null>(null);
  useEffect(()=>{metrics?.commit('stage');});
@@ -22,6 +23,6 @@ export default function LiveStage({view,map,metrics,quality,playback,sample}:{vi
  },[mode,view,playback,metrics,sample]);
  useEffect(()=>{if(mode==='3D')scene.current?.quality(quality);},[mode,quality]);
  useEffect(()=>{if(mode==='3D')scene.current?.camera(slot,angle);},[mode,slot,angle]);
- return <><div className={'live-stage mode-'+mode} data-mode={mode}><div className="live-gl" ref={host}/><div className="live-map">{map}</div><span className="live-mode">{mode==='3D'?'3D · WebGL':mode==='2D'?'2D · 트랙 지도':'중계 연결 중'}</span></div>
+ return <><div className={'live-stage mode-'+mode} data-mode={mode}><div className="live-gl" ref={host}/><div className="live-map">{map}</div><div className="race-timer">{timer}</div><BroadcastHud view={view} selected={slot} onSelect={setSlot}/><span className="live-mode">{mode==='3D'?'3D · WebGL':mode==='2D'?'2D · 트랙 지도':'중계 연결 중'}</span></div>
  {mode==='3D'&&<div className="camera-bar"><label>중계 대상 <select value={slot} onChange={e=>setSlot(e.target.value)}><option value="">자동 중계</option>{view.entries?.map(e=><option key={e.slot} value={e.slot}>{e.name}</option>)}</select></label><label>시점 <select value={angle} onChange={e=>setAngle(e.target.value as Angle)}><option value="auto">자동</option><option value="chase">후방</option><option value="front">정면</option><option value="trackside">트랙사이드</option><option value="wide">전체</option></select></label></div>}</>;
 }

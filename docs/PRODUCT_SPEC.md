@@ -1,5 +1,9 @@
 # HOLOCRON Product Specification
 
+## 2026-12-03 · Phase 6-H.1 방송 HUD 복원 후보
+
+공개된 표시 프레임에 맞춰 예선 누적 최고·순위와 본경기 LAP·GAP·상태·궁극기를 표시한다. 기존 pack에서는 라운드별 완료 인원과 무효 시도를 판별할 수 없다. 사용자는 선수·카메라·화면 크기를 선택하며, 시간 탐색과 배속은 FINAL 다시보기에서 제공한다. [기능별 대조와 검증](operations/PHASE_6H1_HUD.md) · [기존 아키텍처 결정](architecture/adr/0001-client-side-racing-premiere.md)
+
 ## 2026-12-03 · Phase 6-G.2 관리자 Premiere v104
 
 관리자 수동 Premiere는 사전 생성한 공유 기록을 브라우저에서 재생한다. 서버의 시각과 권한에 따라 공개된 구간만 전달한다. LIVE에서는 시점·선수를 선택하고 FINAL Replay에서는 일시정지·배속·Seek를 사용한다. 이 계약은 v104 관리자 Alpha에 적용됐다. 일반 사용자는 COMING SOON이다. [v104 운영 기록](operations/PHASE_6G2_PREMIERE_RELEASE.md) · [ADR 0001](architecture/adr/0001-client-side-racing-premiere.md) · [포트폴리오 사례 연구](case-studies/racing-premiere.md)

@@ -1,0 +1,701 @@
+{
+  "fixedWindowChecks": [
+    {
+      "elapsedMs": 0,
+      "identical": true,
+      "bytes": [
+        29199,
+        29199
+      ]
+    },
+    {
+      "elapsedMs": 2000,
+      "identical": true,
+      "bytes": [
+        29399,
+        29399
+      ]
+    },
+    {
+      "elapsedMs": 4000,
+      "identical": true,
+      "bytes": [
+        29682,
+        29682
+      ]
+    },
+    {
+      "elapsedMs": 6000,
+      "identical": true,
+      "bytes": [
+        29981,
+        29981
+      ]
+    },
+    {
+      "elapsedMs": 8000,
+      "identical": true,
+      "bytes": [
+        30149,
+        30149
+      ]
+    },
+    {
+      "elapsedMs": 10000,
+      "identical": true,
+      "bytes": [
+        30185,
+        30185
+      ]
+    }
+  ],
+  "fixtureDigest": "3c880b5f37e12621dfe7ac8da54a81debe9c6e3d52a723e493f7ea84f7abc6ae",
+  "instrumentedBundleSha256": {
+    "pr26": "b952cbb320635592b2cc056247d3a7a97bd1ba1c7cfb69a6a666f04cef1784da",
+    "hud": "7c4f4101449bbaca40f8aa00d3678f170fe4114d9fcb60c997cf55112749ac67"
+  },
+  "platform": "linux x64",
+  "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+  "logicalCPUs": 9,
+  "stage": "gold",
+  "camera": "chase",
+  "width": 832,
+  "height": 468,
+  "dpr": 1,
+  "simulatedResponseDelayMs": 165,
+  "browser": "158.0.8127.0",
+  "headed": false,
+  "node": "v24.22.3",
+  "rendererRequested": "software",
+  "durationMs": 10000,
+  "results": [
+    {
+      "label": "pr26",
+      "network": {
+        "requests": 4,
+        "bodyBytes": 119217,
+        "gzipEstimatedBodyBytes": 30756,
+        "bodyBytesPerResponse": {
+          "n": 4,
+          "p50": 29682,
+          "p95": 30154,
+          "max": 30154
+        },
+        "rowsPerResponse": {
+          "n": 4,
+          "p50": 25,
+          "p95": 25,
+          "max": 25
+        },
+        "uniqueRiderFrames": 52,
+        "scheduleSelects": 4,
+        "nodeCpuMsPerResponse": {
+          "n": 4,
+          "p50": 1.4,
+          "p95": 1.53,
+          "max": 1.53
+        },
+        "nodeCpuMsTotal": 5.69,
+        "handlerWallMs": {
+          "n": 4,
+          "p50": 1.22,
+          "p95": 1.31,
+          "max": 1.31
+        }
+      },
+      "copiedMotion": {
+        "mode": "interpolating",
+        "bufferMs": 2729.9,
+        "sampleGapMs": 250
+      },
+      "copyVerified": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "softwareRendererReported": true,
+      "device": {
+        "dpr": 1,
+        "powerPreference": "default",
+        "antialias": true,
+        "shadowMap": false,
+        "timerQuery": true
+      },
+      "sizes": [
+        "832x468"
+      ],
+      "elapsedMs": 10000,
+      "frames": 298,
+      "fps": 29.8,
+      "frameGapMs": {
+        "n": 297,
+        "p50": 33.3,
+        "p95": 34.1,
+        "max": 162.4
+      },
+      "positionChanges": 297,
+      "positionChangesPerSecond": 29.7,
+      "positionChangeGapMs": {
+        "n": 296,
+        "p50": 33.3,
+        "p95": 34.1,
+        "max": 162.4
+      },
+      "yawChanges": 297,
+      "yawIncrementDegrees": {
+        "n": 297,
+        "p50": 1.14,
+        "p95": 4.94,
+        "max": 13.47
+      },
+      "cameraIncrementDegrees": {
+        "n": 297,
+        "p50": 1.22,
+        "p95": 4.44,
+        "max": 12.28
+      },
+      "samplesWithEffect": 31,
+      "receivedOffsetStepMs": {
+        "n": 51,
+        "p50": 250,
+        "p95": 250,
+        "max": 250
+      },
+      "receivedDistance": {
+        "n": 51,
+        "p50": 19.66,
+        "p95": 23.69,
+        "max": 23.75
+      },
+      "priorSnapConditions": {
+        "intervalOver800": 0,
+        "distanceAtLeast60": 0
+      },
+      "renderRafCpuMs": {
+        "n": 298,
+        "p50": 0.6,
+        "p95": 1.2,
+        "max": 6.4
+      },
+      "submissionCpuMs": {
+        "n": 298,
+        "p50": 0.4,
+        "p95": 0.9,
+        "max": 6.1
+      },
+      "gpuQueryMs": {
+        "n": 37,
+        "p50": 8.13,
+        "p95": 10.9,
+        "max": 11.57
+      },
+      "drawCalls": {
+        "n": 298,
+        "p50": 18,
+        "p95": 32,
+        "max": 32
+      },
+      "triangles": {
+        "n": 298,
+        "p50": 7926,
+        "p95": 8954,
+        "max": 8954
+      },
+      "geometries": {
+        "n": 298,
+        "p50": 17,
+        "p95": 17,
+        "max": 17
+      },
+      "textures": {
+        "n": 298,
+        "p50": 6,
+        "p95": 7,
+        "max": 7
+      },
+      "jsHeapBytes": 15457181,
+      "reactProfilerCommits": 45,
+      "trackedCarInstances": 1,
+      "requestGapMs": {
+        "n": 3,
+        "p50": 2250,
+        "p95": 2250.2,
+        "max": 2250.2
+      },
+      "rttToHeadersMs": {
+        "n": 4,
+        "p50": 170.3,
+        "p95": 173.1,
+        "max": 173.1
+      }
+    },
+    {
+      "label": "hud",
+      "network": {
+        "requests": 4,
+        "bodyBytes": 119101,
+        "gzipEstimatedBodyBytes": 30685,
+        "bodyBytesPerResponse": {
+          "n": 4,
+          "p50": 29649,
+          "p95": 30149,
+          "max": 30149
+        },
+        "rowsPerResponse": {
+          "n": 4,
+          "p50": 25,
+          "p95": 25,
+          "max": 25
+        },
+        "uniqueRiderFrames": 50,
+        "scheduleSelects": 4,
+        "nodeCpuMsPerResponse": {
+          "n": 4,
+          "p50": 1.07,
+          "p95": 5.34,
+          "max": 5.34
+        },
+        "nodeCpuMsTotal": 8.57,
+        "handlerWallMs": {
+          "n": 4,
+          "p50": 1.06,
+          "p95": 6.29,
+          "max": 6.29
+        }
+      },
+      "copiedMotion": {
+        "mode": "interpolating",
+        "bufferMs": 2741.3,
+        "sampleGapMs": 250
+      },
+      "copyVerified": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "softwareRendererReported": true,
+      "device": {
+        "dpr": 1,
+        "powerPreference": "default",
+        "antialias": true,
+        "shadowMap": false,
+        "timerQuery": true
+      },
+      "sizes": [
+        "832x468"
+      ],
+      "elapsedMs": 10000,
+      "frames": 300,
+      "fps": 30,
+      "frameGapMs": {
+        "n": 299,
+        "p50": 33.3,
+        "p95": 34.2,
+        "max": 56.3
+      },
+      "positionChanges": 299,
+      "positionChangesPerSecond": 29.9,
+      "positionChangeGapMs": {
+        "n": 298,
+        "p50": 33.3,
+        "p95": 34.2,
+        "max": 56.3
+      },
+      "yawChanges": 299,
+      "yawIncrementDegrees": {
+        "n": 299,
+        "p50": 1.14,
+        "p95": 4.94,
+        "max": 13.47
+      },
+      "cameraIncrementDegrees": {
+        "n": 299,
+        "p50": 1.2,
+        "p95": 4.44,
+        "max": 12.35
+      },
+      "samplesWithEffect": 29,
+      "receivedOffsetStepMs": {
+        "n": 49,
+        "p50": 250,
+        "p95": 250,
+        "max": 250
+      },
+      "receivedDistance": {
+        "n": 49,
+        "p50": 19.45,
+        "p95": 23.69,
+        "max": 23.75
+      },
+      "priorSnapConditions": {
+        "intervalOver800": 0,
+        "distanceAtLeast60": 0
+      },
+      "renderRafCpuMs": {
+        "n": 300,
+        "p50": 0.5,
+        "p95": 1.1,
+        "max": 13.2
+      },
+      "submissionCpuMs": {
+        "n": 300,
+        "p50": 0.4,
+        "p95": 0.8,
+        "max": 4.5
+      },
+      "gpuQueryMs": {
+        "n": 38,
+        "p50": 8.44,
+        "p95": 10.88,
+        "max": 22.92
+      },
+      "drawCalls": {
+        "n": 300,
+        "p50": 18,
+        "p95": 32,
+        "max": 32
+      },
+      "triangles": {
+        "n": 300,
+        "p50": 7926,
+        "p95": 8954,
+        "max": 8954
+      },
+      "geometries": {
+        "n": 300,
+        "p50": 17,
+        "p95": 17,
+        "max": 17
+      },
+      "textures": {
+        "n": 300,
+        "p50": 6,
+        "p95": 7,
+        "max": 7
+      },
+      "jsHeapBytes": 15759018,
+      "reactProfilerCommits": 45,
+      "trackedCarInstances": 1,
+      "requestGapMs": {
+        "n": 3,
+        "p50": 2000.6,
+        "p95": 2249.9,
+        "max": 2249.9
+      },
+      "rttToHeadersMs": {
+        "n": 4,
+        "p50": 171.9,
+        "p95": 180.5,
+        "max": 180.5
+      }
+    },
+    {
+      "label": "hud",
+      "network": {
+        "requests": 4,
+        "bodyBytes": 119255,
+        "gzipEstimatedBodyBytes": 30731,
+        "bodyBytesPerResponse": {
+          "n": 4,
+          "p50": 29682,
+          "p95": 30154,
+          "max": 30154
+        },
+        "rowsPerResponse": {
+          "n": 4,
+          "p50": 25,
+          "p95": 25,
+          "max": 25
+        },
+        "uniqueRiderFrames": 51,
+        "scheduleSelects": 4,
+        "nodeCpuMsPerResponse": {
+          "n": 4,
+          "p50": 0.93,
+          "p95": 1.51,
+          "max": 1.51
+        },
+        "nodeCpuMsTotal": 4.64,
+        "handlerWallMs": {
+          "n": 4,
+          "p50": 0.92,
+          "p95": 1.22,
+          "max": 1.22
+        }
+      },
+      "copiedMotion": {
+        "mode": "interpolating",
+        "bufferMs": 2771.4,
+        "sampleGapMs": 250
+      },
+      "copyVerified": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "softwareRendererReported": true,
+      "device": {
+        "dpr": 1,
+        "powerPreference": "default",
+        "antialias": true,
+        "shadowMap": false,
+        "timerQuery": true
+      },
+      "sizes": [
+        "832x468"
+      ],
+      "elapsedMs": 10000,
+      "frames": 299,
+      "fps": 29.9,
+      "frameGapMs": {
+        "n": 298,
+        "p50": 33.3,
+        "p95": 35.2,
+        "max": 55.6
+      },
+      "positionChanges": 298,
+      "positionChangesPerSecond": 29.8,
+      "positionChangeGapMs": {
+        "n": 297,
+        "p50": 33.3,
+        "p95": 35.2,
+        "max": 55.6
+      },
+      "yawChanges": 298,
+      "yawIncrementDegrees": {
+        "n": 298,
+        "p50": 1.14,
+        "p95": 4.78,
+        "max": 13.47
+      },
+      "cameraIncrementDegrees": {
+        "n": 298,
+        "p50": 1.2,
+        "p95": 4.61,
+        "max": 12.25
+      },
+      "samplesWithEffect": 31,
+      "receivedOffsetStepMs": {
+        "n": 50,
+        "p50": 250,
+        "p95": 250,
+        "max": 250
+      },
+      "receivedDistance": {
+        "n": 50,
+        "p50": 19.66,
+        "p95": 23.69,
+        "max": 23.75
+      },
+      "priorSnapConditions": {
+        "intervalOver800": 0,
+        "distanceAtLeast60": 0
+      },
+      "renderRafCpuMs": {
+        "n": 299,
+        "p50": 0.6,
+        "p95": 1.3,
+        "max": 31.1
+      },
+      "submissionCpuMs": {
+        "n": 299,
+        "p50": 0.4,
+        "p95": 0.9,
+        "max": 20.5
+      },
+      "gpuQueryMs": {
+        "n": 38,
+        "p50": 9.76,
+        "p95": 19.63,
+        "max": 20.51
+      },
+      "drawCalls": {
+        "n": 299,
+        "p50": 18,
+        "p95": 32,
+        "max": 32
+      },
+      "triangles": {
+        "n": 299,
+        "p50": 7926,
+        "p95": 8954,
+        "max": 8954
+      },
+      "geometries": {
+        "n": 299,
+        "p50": 17,
+        "p95": 17,
+        "max": 17
+      },
+      "textures": {
+        "n": 299,
+        "p50": 6,
+        "p95": 7,
+        "max": 7
+      },
+      "jsHeapBytes": 15729039,
+      "reactProfilerCommits": 45,
+      "trackedCarInstances": 1,
+      "requestGapMs": {
+        "n": 3,
+        "p50": 2249.9,
+        "p95": 2250.1,
+        "max": 2250.1
+      },
+      "rttToHeadersMs": {
+        "n": 4,
+        "p50": 169.6,
+        "p95": 170.1,
+        "max": 170.1
+      }
+    },
+    {
+      "label": "pr26",
+      "network": {
+        "requests": 4,
+        "bodyBytes": 119217,
+        "gzipEstimatedBodyBytes": 30753,
+        "bodyBytesPerResponse": {
+          "n": 4,
+          "p50": 29682,
+          "p95": 30154,
+          "max": 30154
+        },
+        "rowsPerResponse": {
+          "n": 4,
+          "p50": 25,
+          "p95": 25,
+          "max": 25
+        },
+        "uniqueRiderFrames": 52,
+        "scheduleSelects": 4,
+        "nodeCpuMsPerResponse": {
+          "n": 4,
+          "p50": 1.07,
+          "p95": 1.44,
+          "max": 1.44
+        },
+        "nodeCpuMsTotal": 4.55,
+        "handlerWallMs": {
+          "n": 4,
+          "p50": 0.88,
+          "p95": 1.41,
+          "max": 1.41
+        }
+      },
+      "copiedMotion": {
+        "mode": "interpolating",
+        "bufferMs": 2755.3,
+        "sampleGapMs": 250
+      },
+      "copyVerified": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "softwareRendererReported": true,
+      "device": {
+        "dpr": 1,
+        "powerPreference": "default",
+        "antialias": true,
+        "shadowMap": false,
+        "timerQuery": true
+      },
+      "sizes": [
+        "832x468"
+      ],
+      "elapsedMs": 10000,
+      "frames": 298,
+      "fps": 29.8,
+      "frameGapMs": {
+        "n": 297,
+        "p50": 33.3,
+        "p95": 35.2,
+        "max": 100.7
+      },
+      "positionChanges": 297,
+      "positionChangesPerSecond": 29.7,
+      "positionChangeGapMs": {
+        "n": 296,
+        "p50": 33.3,
+        "p95": 35.2,
+        "max": 100.7
+      },
+      "yawChanges": 297,
+      "yawIncrementDegrees": {
+        "n": 297,
+        "p50": 1.14,
+        "p95": 4.93,
+        "max": 13.47
+      },
+      "cameraIncrementDegrees": {
+        "n": 297,
+        "p50": 1.2,
+        "p95": 4.45,
+        "max": 12.19
+      },
+      "samplesWithEffect": 31,
+      "receivedOffsetStepMs": {
+        "n": 51,
+        "p50": 250,
+        "p95": 250,
+        "max": 250
+      },
+      "receivedDistance": {
+        "n": 51,
+        "p50": 19.66,
+        "p95": 23.69,
+        "max": 23.75
+      },
+      "priorSnapConditions": {
+        "intervalOver800": 0,
+        "distanceAtLeast60": 0
+      },
+      "renderRafCpuMs": {
+        "n": 298,
+        "p50": 0.6,
+        "p95": 1.4,
+        "max": 10.4
+      },
+      "submissionCpuMs": {
+        "n": 298,
+        "p50": 0.4,
+        "p95": 1,
+        "max": 7.2
+      },
+      "gpuQueryMs": {
+        "n": 38,
+        "p50": 10.1,
+        "p95": 22.41,
+        "max": 103.73
+      },
+      "drawCalls": {
+        "n": 298,
+        "p50": 18,
+        "p95": 32,
+        "max": 32
+      },
+      "triangles": {
+        "n": 298,
+        "p50": 7926,
+        "p95": 8954,
+        "max": 8954
+      },
+      "geometries": {
+        "n": 298,
+        "p50": 17,
+        "p95": 17,
+        "max": 17
+      },
+      "textures": {
+        "n": 298,
+        "p50": 6,
+        "p95": 7,
+        "max": 7
+      },
+      "jsHeapBytes": 14726743,
+      "reactProfilerCommits": 45,
+      "trackedCarInstances": 1,
+      "requestGapMs": {
+        "n": 3,
+        "p50": 2249.7,
+        "p95": 2250.2,
+        "max": 2250.2
+      },
+      "rttToHeadersMs": {
+        "n": 4,
+        "p50": 170.1,
+        "p95": 176.2,
+        "max": 176.2
+      }
+    }
+  ]
+}
