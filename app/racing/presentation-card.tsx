@@ -20,7 +20,7 @@ export default function PresentationCard({view}:{view:View}){
   const stage=phase.slice(7), rank=stage==='third'?3:stage==='second'?2:1;
   tag=['alert','evidence','verdict'].includes(stage)?'RACE CONTROL':view.cue?.kind==='DSQ'?'RECLASSIFIED PODIUM':'PROVISIONAL PODIUM';
   title=podium[stage]??'시상식';
-  detail=['third','second','first','winner'].includes(stage)?name(view.riders.find(r=>r.rank===rank)?.slot)??'':view.notice??'';
+  detail=['third','second','first','winner'].includes(stage)?name(view.riders.find(r=>r.rank===rank)?.slot)??'':['evidence','verdict'].includes(stage)?view.notice??'':'';
  }else if(phase==='FINAL'){tag='FINAL';title='공식 결과 확정';}
  else if(d?.retirement){tag='DNF';title=name(d.retirement)??'리타이어';}
  else if(d?.hyper){tag='HYPER';title=hyper[d.hyper];}

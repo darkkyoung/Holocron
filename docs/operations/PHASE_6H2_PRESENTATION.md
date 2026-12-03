@@ -43,3 +43,5 @@
 동일 시각별 응답 바이트와 프레임 원자료는 [예선](phase6h2/qualifying.json) · [GOLD](phase6h2/gold.json)에 있다. 추가 감독 필드 때문에 본문 크기가 증가했다. 짧은 소프트웨어 렌더링 실험으로 실물 GPU나 Sites 부하를 일반화할 수 없다. 재현 시 RACING_BENCH_SEGMENTS=1, RACING_BENCH_PRESENTATION=1, RACING_BENCH_STAGE=qualifying 또는 gold로 [계측기](../../scripts/racing/benchmark-viewer.mjs)를 PR #28 체크아웃과 함께 실행한다.
 
 같은 공개 시각 6개에서 응답 본문 합계는 예선 46,263 → 53,163 B(+14.9%), GOLD 178,595 → 182,945 B(+2.4%)였다. [구현 및 CI](https://github.com/darkkyoung/Holocron/pull/29/checks)
+
+기존 Snapshot 시청자 회귀에서 증거 문구가 영상 카드와 하단 문단에 중복되는 문제를 확인했다. 증거 공개·판정에서는 카드가 문구를 담당하고, 이후 단계에서는 하단 영역이 기록을 유지하도록 수정했다.
