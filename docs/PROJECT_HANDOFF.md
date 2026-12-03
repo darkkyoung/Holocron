@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-03 · Phase 6-G.2 관리자 Premiere v104
+
+운영 v104 / 환경 revision 66으로 PR #26을 방송 시작 전에 게시했다. 12/03 봉인 pack과 편성 revision 0을 확인했다. 운영 관리자의 예선 시험에서 구간 재생·WebGL·재접속·성능 진단 복사를 확인했다. 실물 GPU·모바일과 정규 방송 전체 동선은 다음 확인 대상이다. [v104 운영 기록](operations/PHASE_6G2_PREMIERE_RELEASE.md) · [ADR 0001](architecture/adr/0001-client-side-racing-premiere.md) · [포트폴리오 사례 연구](case-studies/racing-premiere.md)
+
 ## 2026-12-03 · Phase 6-G.1 브라우저 Premiere 후보
 
 운영은 Sites v103 / 환경 revision 66이다. 12/03 편성 revision 0의 공개 시각은 예선 20:00, 프리쇼 20:58, 본경기 21:00 KST다. PR #25 게시를 보류하고, 검증 HEAD `294dd0ed8090a92279c4f9f3dbfafd78964f4f69`에서 관리자 수동 Premiere 구간 재생 후보를 분기했다. 다음 판단에는 소유자 PC·모바일의 예선 주행 비교와 전송량 검토가 필요하다. [설계·관람 방법·검증 기록](operations/PHASE_6G1_CLIENT_PREMIERE.md) · [Draft PR #26 및 후보 SHA](https://github.com/darkkyoung/Holocron/pull/26/commits) · [후보 CI](https://github.com/darkkyoung/Holocron/pull/26/checks)
