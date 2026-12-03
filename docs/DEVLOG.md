@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-03 · Phase 6-G.2 관리자 Premiere v104
+
+13:09 KST Sites v104에 PR #26을 한 번 게시했다. 원본 pack과 migration 0000~0020을 유지했다. 예선 끊김의 관측·세 버전의 설계 비교·정량 결과를 사례 연구로 정리했다. 이후 주요 설계 결정은 ADR과 사례 연구에 남긴다. [v104 운영 기록](operations/PHASE_6G2_PREMIERE_RELEASE.md) · [ADR 0001](architecture/adr/0001-client-side-racing-premiere.md) · [포트폴리오 사례 연구](case-studies/racing-premiere.md)
+
 ## 2026-12-03 · Phase 6-G.1 브라우저 Premiere 후보
 
 기존 v103과 PR #25가 응답마다 한 장면을 받던 경로를 동일한 합성 경기로 비교했다. 새 수동 Premiere는 6초의 공개 구간, 브라우저 재생 시계, FINAL 이후 30초 단위 로컬 Replay를 사용한다. 서버 공개 경계·단계별 시험 재생·재접속·관리자 인증과 실제 패키지의 Chromium 화면을 격리 검증했다. 이번 작업의 운영 게시 횟수는 0회다. [설계·관람 방법·검증 기록](operations/PHASE_6G1_CLIENT_PREMIERE.md) · [Draft PR #26 및 후보 SHA](https://github.com/darkkyoung/Holocron/pull/26/commits) · [후보 CI](https://github.com/darkkyoung/Holocron/pull/26/checks)

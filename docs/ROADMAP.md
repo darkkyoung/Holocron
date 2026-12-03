@@ -1,5 +1,9 @@
 # HOLOCRON Roadmap
 
+## 2026-12-03 · Phase 6-G.2 관리자 Premiere v104
+
+v104는 관리자 수동 Premiere의 구간 재생을 제공한다. 정규 실방송과 소유자 PC·모바일 관람을 먼저 관측하고 공개 Beta 범위를 판단한다. 전송 중복, 캐시 계약, 경기 메타데이터·Replay·공통 자산의 분리는 실제 규모에 맞춰 검토한다. [v104 운영 기록](operations/PHASE_6G2_PREMIERE_RELEASE.md) · [ADR 0001](architecture/adr/0001-client-side-racing-premiere.md) · [포트폴리오 사례 연구](case-studies/racing-premiere.md)
+
 ## 2026-12-03 · Phase 6-G.1 브라우저 Premiere 후보
 
 관리자 Alpha의 다음 후보는 봉인 경기를 시청자 브라우저에서 재생한다. 실제 PC·모바일의 위치 갱신 빈도와 표시 지연, 본경기 구간 전송량, 동시 접속 시 정규 편성 조회량을 검토한 뒤 소유자가 운영 시험 여부를 결정한다. 현재 v103과 12/03 편성을 유지한다. 12/07 본체 및 12/09~11 공개 Beta는 기존 목표 일정이다. [설계·관람 방법·검증 기록](operations/PHASE_6G1_CLIENT_PREMIERE.md)

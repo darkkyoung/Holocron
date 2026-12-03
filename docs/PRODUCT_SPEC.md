@@ -1,5 +1,9 @@
 # HOLOCRON Product Specification
 
+## 2026-12-03 · Phase 6-G.2 관리자 Premiere v104
+
+관리자 수동 Premiere는 사전 생성한 공유 기록을 브라우저에서 재생한다. 서버의 시각과 권한에 따라 공개된 구간만 전달한다. LIVE에서는 시점·선수를 선택하고 FINAL Replay에서는 일시정지·배속·Seek를 사용한다. 이 계약은 v104 관리자 Alpha에 적용됐다. 일반 사용자는 COMING SOON이다. [v104 운영 기록](operations/PHASE_6G2_PREMIERE_RELEASE.md) · [ADR 0001](architecture/adr/0001-client-side-racing-premiere.md) · [포트폴리오 사례 연구](case-studies/racing-premiere.md)
+
 ## 2026-12-03 · Phase 6-G.1 브라우저 Premiere 후보
 
 관리자 수동 Premiere 후보는 모든 시청자에게 같은 봉인 기록을 제공한다. LIVE의 서버 시계가 공개 범위를 정하고, 각 브라우저는 약 3초 뒤의 표시 시계에서 차량·중계·이벤트를 재생한다. 접속·재접속은 현재 방송 구간으로 연결한다. LIVE 조작은 선수·카메라·그래픽 설정이며, 일시정지·배속·Seek는 FINAL을 화면에 표시한 뒤의 다시보기에서 제공한다. 단일 단계 시험에는 해당 단계만 표시한다. PR #25의 게시를 보류했고, 일반 사용자의 관람 상태는 COMING SOON이다. [설계·관람 방법·검증 기록](operations/PHASE_6G1_CLIENT_PREMIERE.md)
