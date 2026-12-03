@@ -1,5 +1,9 @@
 # HOLOCRON Product Specification
 
+## 2026-12-03 · Phase 6-G.1 브라우저 Premiere 후보
+
+관리자 수동 Premiere 후보는 모든 시청자에게 같은 봉인 기록을 제공한다. LIVE의 서버 시계가 공개 범위를 정하고, 각 브라우저는 약 3초 뒤의 표시 시계에서 차량·중계·이벤트를 재생한다. 접속·재접속은 현재 방송 구간으로 연결한다. LIVE 조작은 선수·카메라·그래픽 설정이며, 일시정지·배속·Seek는 FINAL을 화면에 표시한 뒤의 다시보기에서 제공한다. 단일 단계 시험에는 해당 단계만 표시한다. PR #25의 게시를 보류했고, 일반 사용자의 관람 상태는 COMING SOON이다. [설계·관람 방법·검증 기록](operations/PHASE_6G1_CLIENT_PREMIERE.md)
+
 ## 2026-12-02 · 관리자 Racing 편성 및 운영 v101
 
 봉인 경기의 수동 편성은 관리자 전용이다. 월~일 정규 경기는 KST 20:00 예선, 20:58 프리쇼, 21:00 본경기가 기본이고 특별 경기는 날짜·본경기 시각을 지정할 수 있다. 예선 시작 후 일정은 고정한다. 즉시 시험 방송은 독립 시계로 기존 기록을 재생한다. 시즌 순위와 Credit에는 반영하지 않는다. 일반 사용자는 COMING SOON을 본다. [운영 게시 증거](operations/PHASE_6D_MANUAL_ALPHA_RELEASE.md) · [후보 사용법 및 QA](operations/PHASE_6E_RACING_CONTROL.md)

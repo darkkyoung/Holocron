@@ -1,5 +1,9 @@
 # HOLOCRON Roadmap
 
+## 2026-12-03 · Phase 6-G.1 브라우저 Premiere 후보
+
+관리자 Alpha의 다음 후보는 봉인 경기를 시청자 브라우저에서 재생한다. 실제 PC·모바일의 위치 갱신 빈도와 표시 지연, 본경기 구간 전송량, 동시 접속 시 정규 편성 조회량을 검토한 뒤 소유자가 운영 시험 여부를 결정한다. 현재 v103과 12/03 편성을 유지한다. 12/07 본체 및 12/09~11 공개 Beta는 기존 목표 일정이다. [설계·관람 방법·검증 기록](operations/PHASE_6G1_CLIENT_PREMIERE.md)
+
 ## 2026-12-02 · Phase 6-G 운영 v103 및 성능 후보
 
 12/03 시험 방송은 v103 및 기존 편성으로 진행한다. 후보의 실제 PC·저사양 모바일 FPS, 움직임 간격, GPU 모델과 12/03 관람 피드백을 확인한 후 운영 반영을 판단한다. 본체 12/07 및 Racing Beta 12/09~11 목표는 별도로 관리한다. [배포·측정·실기기 확인법](operations/PHASE_6G_PERFORMANCE.md) · [원인 분석](operations/PHASE_6G_RENDER_PATHS.md) · [성능 Draft PR #25](https://github.com/darkkyoung/Holocron/pull/25) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/25/checks) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)

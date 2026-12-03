@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-03 · Phase 6-G.1 브라우저 Premiere 후보
+
+기존 v103과 PR #25가 응답마다 한 장면을 받던 경로를 동일한 합성 경기로 비교했다. 새 수동 Premiere는 6초의 공개 구간, 브라우저 재생 시계, FINAL 이후 30초 단위 로컬 Replay를 사용한다. 서버 공개 경계·단계별 시험 재생·재접속·관리자 인증과 실제 패키지의 Chromium 화면을 격리 검증했다. 이번 작업의 운영 게시 횟수는 0회다. [설계·관람 방법·검증 기록](operations/PHASE_6G1_CLIENT_PREMIERE.md) · [Draft PR #26 및 후보 SHA](https://github.com/darkkyoung/Holocron/pull/26/commits) · [후보 CI](https://github.com/darkkyoung/Holocron/pull/26/checks)
+
 ## 2026-12-02 · Phase 6-G 운영 v103 및 성능 후보
 
 23:13:27 KST v103 게시 1회. 기존 3,659행 전체 보존 및 신규 보상을 대조했다. 별도 후보는 800ms를 넘는 요청 간격에서 위치 보간이 끊기는 결함과 예선 자동 추적 대상을 수정했다. [배포·측정·실기기 확인법](operations/PHASE_6G_PERFORMANCE.md) · [원인 분석](operations/PHASE_6G_RENDER_PATHS.md) · [성능 Draft PR #25](https://github.com/darkkyoung/Holocron/pull/25) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/25/checks) · [운영 후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/46855260825)

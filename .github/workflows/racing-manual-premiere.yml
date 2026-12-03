@@ -1,7 +1,7 @@
 name: Manual Racing Premiere
 on:
   pull_request:
-    branches: [qa/phase-6b-hosted-readiness, feat/manual-racing-premiere, feat/racing-control-center, qa/phase-6f-broadcast]
+    branches: [qa/phase-6b-hosted-readiness, feat/manual-racing-premiere, feat/racing-control-center, qa/phase-6f-broadcast, perf/phase-6g-broadcast]
 permissions:
   contents: read
 jobs:
@@ -20,6 +20,8 @@ jobs:
       - run: pnpm exec tsc --noEmit && pnpm lint
       - name: Schedule persistence, weekly defaults, core backup and Credit regression
         run: |
+          node scripts/test-premiere-segments.mjs
+          node scripts/test-premiere-clock.mjs
           node scripts/test-racing-released-motion.mjs
           node scripts/test-manual-schedule.mjs
           pnpm test:backup

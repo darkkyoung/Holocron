@@ -1,8 +1,8 @@
 'use client';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import type {RacingPerformance,RacingQuality} from './performance';
-import type {Angle,liveScene,Snapshot} from '../../prototypes/galactic-racing-v2/live-scene';
-export default function LiveStage({view,map,metrics,quality,playback}:{view:Snapshot;map:ReactNode;metrics?:RacingPerformance;quality:RacingQuality;playback:string}){
+import type {Angle,liveScene,Snapshot,PlaybackSample} from '../../prototypes/galactic-racing-v2/live-scene';
+export default function LiveStage({view,map,metrics,quality,playback,sample}:{view:Snapshot;map:ReactNode;metrics?:RacingPerformance;quality:RacingQuality;playback:string;sample?:PlaybackSample}){
  const host=useRef<HTMLDivElement>(null),scene=useRef<ReturnType<typeof liveScene>|null>(null);
  const previousPlayback=useRef<string|null>(null);
  useEffect(()=>{metrics?.commit('stage');});
@@ -15,10 +15,11 @@ export default function LiveStage({view,map,metrics,quality,playback}:{view:Snap
  useEffect(()=>{
   metrics?.mode(mode);
   if(mode==='3D'){
+   scene.current?.timeline(sample);
    scene.current?.update(view,previousPlayback.current!==playback);
    previousPlayback.current=playback;
   }
- },[mode,view,playback,metrics]);
+ },[mode,view,playback,metrics,sample]);
  useEffect(()=>{if(mode==='3D')scene.current?.quality(quality);},[mode,quality]);
  useEffect(()=>{if(mode==='3D')scene.current?.camera(slot,angle);},[mode,slot,angle]);
  return <><div className={'live-stage mode-'+mode} data-mode={mode}><div className="live-gl" ref={host}/><div className="live-map">{map}</div><span className="live-mode">{mode==='3D'?'3D · WebGL':mode==='2D'?'2D · 트랙 지도':'중계 연결 중'}</span></div>

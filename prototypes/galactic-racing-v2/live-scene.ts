@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {buildTrack} from './track';
 import {fleetAssets} from './live-fleet';
-import {blendPose,createReleasedMotion,type MotionSnapshot} from './released-motion';
+import {blendPose,createReleasedMotion,type MotionSample,type MotionSnapshot} from './released-motion';
 import type {RacingPerformance,RacingQuality} from '../../app/racing/performance';
 import {passingLanes,gridBlend} from './visual-lanes';
 import {podiumStage} from './podium-stage';
@@ -15,6 +15,18 @@ function release(root:T.Object3D){
  root.traverse(o=>{const m=o as T.Mesh;if(m.geometry)geos.add(m.geometry);if(m.material)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>mats.add(x));});
  mats.forEach(m=>{(m as T.SpriteMaterial).map?.dispose();m.dispose();});geos.forEach(g=>g.dispose());
 }
+function withVisualLanes(v:Snapshot, entries:Entry[]|undefined):Snapshot {
+  // Eight cars, 28 pairs, once per snapshot. Preserve the actual staggered grid at launch.
+  if(v.phase==='RACE'&&v.riders.length===8){
+   const xy=new Float64Array(16),dir=new Float64Array(16),active=new Uint8Array(8);
+   const order=v.riders.map(r=>entries?.findIndex(e=>e.slot===r.slot)??0);
+   v.riders.forEach((r,i)=>{xy[2*i]=r.x??0;xy[2*i+1]=r.z??0;dir[2*i]=Math.sin(r.yaw??0);dir[2*i+1]=Math.cos(r.yaw??0);active[i]=Number(r.status==='RACING');});
+   const lanes=passingLanes(xy,dir,active,order,new Float64Array(8)),weight=1-gridBlend(v.offset??0);
+   return {...v,riders:v.riders.map((r,i)=>({...r,x:xy[2*i]-dir[2*i+1]*lanes[i]*weight,z:xy[2*i+1]+dir[2*i]*lanes[i]*weight}))};
+  }
+  return v;
+}
+export type PlaybackSample = (wall:number)=>MotionSample|null;
 export function liveScene(host:HTMLElement,onLoss:()=>void,metrics?:RacingPerformance){
  const gl=new T.WebGLRenderer({antialias:true}),canvas=gl.domElement;
  metrics?.attach(gl);
@@ -46,17 +58,31 @@ export function liveScene(host:HTMLElement,onLoss:()=>void,metrics?:RacingPerfor
   }
   windowStart=time;drawn=0;
  }
+ let player:PlaybackSample|undefined;
+ let laneCache=new WeakMap<Snapshot,Snapshot>();
+ function lanes(v:Snapshot){
+  const found=laneCache.get(v);
+  if(found)return found;
+  const result=withVisualLanes(v,now.entries);
+  laneCache.set(v,result);
+  return result;
+ }
  let measuredSlot='', measuredX=NaN, measuredZ=NaN;
  const previousCamera=new T.Vector3();
  let cameraKey='',drawnAt=0;
  const cars=new Map<string,ReturnType<typeof assets.vehicle>>(),aim=new T.Vector3();let stopped=false;
  function draw(time:number){
   id=requestAnimationFrame(draw);if(time-last<1000/30)return;last=time-(Number.isFinite(last)?(time-last)%(1000/30):0);
-  const started=metrics?.beginFrame(), sample=motion.sample(time);
-  const positions=sample?.current.riders??now.riders, previous=sample?.previous.riders;
+  const started=metrics?.beginFrame(), sample=player ? player(time) : motion.sample(time);
+  const current=sample && (player?lanes(sample.current):sample.current);
+  const prior=sample && (player?lanes(sample.previous):sample.previous);
+  // A rank, cue, warp or ceremony cut belongs to its timestamp.
+  const frame=(player && sample ? (sample.mix<1?prior:current) : null) ?? now;
+  const positions=current?.riders??frame.riders, previous=prior?.riders;
+  const cursor=sample && player ? sample.cursorMs : now.offset??0;
   previousCamera.copy(camera.position);
-  const ceremony=now.phase==='FINAL'||now.phase.startsWith('PODIUM');world.visible=!ceremony;podium.root.visible=ceremony;
-  const rows=now.riders??[],subject=slot||now.cameraSlot||now.cue?.slot||sample?.qualifyingSlot||rows.find(r=>r.rank===1&&r.x!==undefined)?.slot||rows.find(r=>r.x!==undefined)?.slot;
+  const ceremony=frame.phase==='FINAL'||frame.phase.startsWith('PODIUM');world.visible=!ceremony;podium.root.visible=ceremony;
+  const rows=frame.riders??[],subject=slot||frame.cameraSlot||frame.cue?.slot||sample?.qualifyingSlot||rows.find(r=>r.rank===1&&r.x!==undefined)?.slot||rows.find(r=>r.x!==undefined)?.slot;
 
   for(const [s,car] of cars){
    const r=rows.find(x=>x.slot===s);
@@ -69,17 +95,17 @@ export function liveScene(host:HTMLElement,onLoss:()=>void,metrics?:RacingPerfor
    }
    car.group.visible=true;
    for(const piece of car.group.children)if(piece!==car.ring)piece.visible=!r.warpHidden;
-   const effect=now.cue?.slot===s?now.cue.kind:'';
+   const effect=frame.cue?.slot===s?frame.cue.kind:'';
    car.trail.visible=effect==='GOLD'||effect==='HYPER';car.trail.material.color.setHex(effect==='GOLD'?0xffce35:0x87e8ff);
-   car.ring.scale.setScalar(r.warpHidden?1.7:1);car.ring.visible=!!r.warpHidden||now.cue?.slot===s||r.status==='DNF'||r.status==='DSQ';car.ring.material.color.setHex(r.status==='DNF'||r.status==='DSQ'?0xff5947:now.cue?.kind==='GOLD'?0xffce35:0x66e6ff);
+   car.ring.scale.setScalar(r.warpHidden?1.7:1);car.ring.visible=!!r.warpHidden||frame.cue?.slot===s||r.status==='DNF'||r.status==='DSQ';car.ring.material.color.setHex(r.status==='DNF'||r.status==='DSQ'?0xff5947:frame.cue?.kind==='GOLD'?0xffce35:0x66e6ff);
   }
   const car=subject?cars.get(subject):undefined;
   let cut=angle as string;
   if(ceremony){camera.position.set(0,25,Math.max(76,84/camera.aspect));aim.set(0,9,0);}
   else if(!car?.group.visible||angle==='wide'){camera.position.set(0,Math.max(400,540/camera.aspect),310);aim.set(0,0,0);}
-  else{const p=car.group.position,h=car.group.rotation.y;const front=angle==='front'||(angle==='auto'&&(!!now.cue||Math.floor((now.offset??0)/7000)%3===1));const d=front?29:-32;cut=front?'front':'chase';
+  else{const p=car.group.position,h=car.group.rotation.y;const front=angle==='front'||(angle==='auto'&&(!!frame.cue||Math.floor(cursor/7000)%3===1));const d=front?29:-32;cut=front?'front':'chase';
    camera.position.set(p.x+Math.sin(h)*d+Math.cos(h)*8,14,p.z+Math.cos(h)*d-Math.sin(h)*8);aim.copy(p).y=3;}
-  if(!ceremony&&car?.group.visible&&(angle==='trackside'||(angle==='auto'&&Math.floor((now.offset??0)/7000)%3===2))){
+  if(!ceremony&&car?.group.visible&&(angle==='trackside'||(angle==='auto'&&Math.floor(cursor/7000)%3===2))){
    const p=car.group.position,dist=(s:typeof TV_STATIONS[number])=>(s.position[0]-p.x)**2+(s.position[2]-p.z)**2;
    const station=TV_STATIONS.reduce((a,b)=>dist(a)<dist(b)?a:b);
    if(dist(station)<180**2){cut='station-'+TV_STATIONS.indexOf(station);camera.position.set(...station.position);aim.copy(p).y=3;}
@@ -103,20 +129,14 @@ export function liveScene(host:HTMLElement,onLoss:()=>void,metrics?:RacingPerfor
  function visibility(){
   cancelAnimationFrame(id);windowStart=drawn=fastWindows=0;last=-Infinity;cameraKey='';
   motion.reset();
-  if(!document.hidden&&!stopped){motion.push(now,performance.now(),true);id=requestAnimationFrame(draw);}
+  if(!document.hidden&&!stopped){if(!player)motion.push(now,performance.now(),true);id=requestAnimationFrame(draw);}
  }
  document.addEventListener('visibilitychange',visibility);
  canvas.addEventListener('webglcontextlost',loss);visibility();
- return {dispose,quality(value:RacingQuality){quality=value;resizeQuality();},update(v:Snapshot,restart=false){
-  const next=JSON.stringify([v.race,v.entries]);if(next!==key){key=next;for(const car of cars.values())assets.releaseVehicle(car);cars.clear();if(v.entries?.length)metrics?.rebuild();v.entries?.forEach((e,i)=>{const c=assets.vehicle(e,i);cars.set(e.slot,c);fleet.add(c.group);});}
-  // Eight cars, 28 pairs, once per snapshot. Preserve the actual staggered grid at launch.
-  if(v.phase==='RACE'&&v.riders.length===8){
-   const xy=new Float64Array(16),dir=new Float64Array(16),active=new Uint8Array(8);
-   const order=v.riders.map(r=>v.entries?.findIndex(e=>e.slot===r.slot)??0);
-   v.riders.forEach((r,i)=>{xy[2*i]=r.x??0;xy[2*i+1]=r.z??0;dir[2*i]=Math.sin(r.yaw??0);dir[2*i+1]=Math.cos(r.yaw??0);active[i]=Number(r.status==='RACING');});
-   const lanes=passingLanes(xy,dir,active,order,new Float64Array(8)),weight=1-gridBlend(v.offset??0);
-   v={...v,riders:v.riders.map((r,i)=>({...r,x:xy[2*i]-dir[2*i+1]*lanes[i]*weight,z:xy[2*i+1]+dir[2*i]*lanes[i]*weight}))};
-  }
-  now=v;motion.push(v,performance.now(),restart);if(restart)cameraKey='';
+ return {dispose,timeline(source:PlaybackSample|undefined){player=source;},quality(value:RacingQuality){quality=value;resizeQuality();},update(v:Snapshot,restart=false){
+  const next=JSON.stringify([v.race,v.entries]);if(next!==key){key=next;laneCache=new WeakMap();for(const car of cars.values())assets.releaseVehicle(car);cars.clear();if(v.entries?.length)metrics?.rebuild();v.entries?.forEach((e,i)=>{const c=assets.vehicle(e,i);cars.set(e.slot,c);fleet.add(c.group);});}
+  now=player?v:withVisualLanes(v,v.entries);
+  if(!player)motion.push(now,performance.now(),restart);
+  if(restart)cameraKey='';
  },camera(s:string,a:Angle){slot=s;angle=a;}};
 }
