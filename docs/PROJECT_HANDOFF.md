@@ -4,6 +4,8 @@
 
 운영은 Sites v104 / 환경 revision 66, 방송 코드는 PR #26이다. 이 후보는 관리자 관람 화면에만 적용한다. QA 재현에는 합성 pack을 사용하며 운영 일정과 봉인 기록을 유지한다. [기능별 대조와 검증](operations/PHASE_6H1_HUD.md) · [기존 아키텍처 결정](architecture/adr/0001-client-side-racing-premiere.md)
 
+구현 커밋 [13b2186](https://github.com/darkkyoung/Holocron/commit/13b2186a9d1e47fc6988c3bfa91a5fe17b79a1e7) · [Draft PR #28](https://github.com/darkkyoung/Holocron/pull/28) · [최종 HEAD와 검사 상태](https://github.com/darkkyoung/Holocron/pull/28/checks). 격리 Chromium에서 관리자 전체 방송·Replay와 일반 사용자 차단을 검증했다. 소유자 PC·모바일에서 HUD 가독성과 예선 프레임 간격을 확인하는 것이 다음 검토 항목이다.
+
 ## 2026-12-03 · Phase 6-G.2 관리자 Premiere v104
 
 운영 v104 / 환경 revision 66으로 PR #26을 방송 시작 전에 게시했다. 12/03 봉인 pack과 편성 revision 0을 확인했다. 운영 관리자의 예선 시험에서 구간 재생·WebGL·재접속·성능 진단 복사를 확인했다. 실물 GPU·모바일과 정규 방송 전체 동선은 다음 확인 대상이다. [v104 운영 기록](operations/PHASE_6G2_PREMIERE_RELEASE.md) · [ADR 0001](architecture/adr/0001-client-side-racing-premiere.md) · [포트폴리오 사례 연구](case-studies/racing-premiere.md)

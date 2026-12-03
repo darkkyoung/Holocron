@@ -4,6 +4,8 @@
 
 로컬 v0.14의 영상 위 순위표와 플레이어를 PR #26의 공개 구간 재생기에 복원했다. 예선은 공개된 누적 최고 기록을 기준으로 표시한다. 모든 비교에는 합성 경기를 사용한다. [기능별 대조와 검증](operations/PHASE_6H1_HUD.md) · [기존 아키텍처 결정](architecture/adr/0001-client-side-racing-premiere.md)
 
+구현 커밋 [13b2186](https://github.com/darkkyoung/Holocron/commit/13b2186a9d1e47fc6988c3bfa91a5fe17b79a1e7) · [Draft PR #28](https://github.com/darkkyoung/Holocron/pull/28) · [최종 HEAD와 검사 상태](https://github.com/darkkyoung/Holocron/pull/28/checks). 격리 Chromium에서 관리자 전체 방송·Replay와 일반 사용자 차단을 검증했다. 소유자 PC·모바일에서 HUD 가독성과 예선 프레임 간격을 확인하는 것이 다음 검토 항목이다.
+
 ## 2026-12-03 · Phase 6-G.2 관리자 Premiere v104
 
 13:09 KST Sites v104에 PR #26을 한 번 게시했다. 원본 pack과 migration 0000~0020을 유지했다. 예선 끊김의 관측·세 버전의 설계 비교·정량 결과를 사례 연구로 정리했다. 이후 주요 설계 결정은 ADR과 사례 연구에 남긴다. [v104 운영 기록](operations/PHASE_6G2_PREMIERE_RELEASE.md) · [ADR 0001](architecture/adr/0001-client-side-racing-premiere.md) · [포트폴리오 사례 연구](case-studies/racing-premiere.md)
