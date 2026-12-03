@@ -5,7 +5,7 @@ import {currentFrame, latestIndex, LIVE_WINDOW_MS, publishedFrames, REPLAY_CHUNK
 
 type Block = {at:number; data:string};
 export type Race = {id:string; start:number; end:number; podiumAt:number; blocks:Block[]};
-export type Pack = {packId:string; mode:'manual-premiere-v1'; entries:Entry[]; races:Race[]};
+export type Pack = {packId:string; mode:'manual-premiere-v1'|'manual-premiere-v2'; entries:Entry[]; races:Race[]};
 declare const __MANUAL_PREMIERE__: Pack | null;
 export const manualPack = __MANUAL_PREMIERE__;
 

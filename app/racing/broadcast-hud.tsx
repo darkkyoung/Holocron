@@ -20,11 +20,12 @@ export default function BroadcastHud({view,selected,onSelect}:{view:View;selecte
    <div className="tower-head">{result?'CLASSIFICATION':grid?'STARTING GRID':'POSITION'} <span>{race?'GAP':round?'BEST':''}</span></div>
    <ol>{rows.map((r,i)=>{
     const entry=entries.get(r.slot);
+    const attempt=view.direction?.attempts?.find(a=>a.slot===r.slot);
     const rank=r.warpHidden?'—':r.rank??(round&&r.best!==undefined?i+1:'·');
     const name=entry?.name??r.slot;
     return <li key={r.slot} style={{'--racer-color':entry?.color??'#aaa'} as CSSProperties}>
      <button type="button" aria-label={name+' 카메라로 전환'} aria-pressed={selected===r.slot} onClick={()=>onSelect(r.slot)}>
-      <b>{rank}　{name}</b><small>{r.warpHidden?'WARP':r.points!==undefined?r.points+'점':r.best!==undefined?(r.best/1000).toFixed(3)+'초':r.lap?'LAP '+r.lap:''} {r.warpHidden?'':r.gap} {r.status}</small>
+      <b>{rank}　{name}</b><small>{r.warpHidden?'WARP':r.points!==undefined?r.points+'점':r.best!==undefined?(r.best/1000).toFixed(3)+'초':r.lap?'LAP '+r.lap:''} {r.warpHidden?'':r.gap} {r.status}{attempt&&<span> · 이번 시도 {attempt.ms===null?'무효':(attempt.ms/1000).toFixed(3)+'초'}</span>}</small>
      </button>{entry&&<button type="button" className="profile-info" aria-label={name+' 선수 정보'} aria-expanded={profile===r.slot} onClick={()=>setProfile(profile===r.slot?'':r.slot)}>ⓘ</button>}
     </li>;
    })}</ol>

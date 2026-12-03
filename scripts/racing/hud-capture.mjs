@@ -18,6 +18,13 @@ const frames=race.blocks.flatMap(b=>JSON.parse(gunzipSync(Buffer.from(b.data,'ba
 const qualifying=frames.find(([,s])=>s.phase.startsWith('QUALIFYING R')&&s.riders.some(r=>r.best)&&s.riders.some(r=>r.x!==undefined))?.[0];
 const ultimate=frames.find(([,s])=>s.cue?.kind==='GOLD'||s.cue?.kind==='HYPER')?.[0];
 assert(Number.isFinite(qualifying)&&Number.isFinite(ultimate),'Select a synthetic rehearsal with a released ultimate');
+const presentationStages=pack.mode==='manual-premiere-v2'?[
+ ['opening',-3599500],['round-result',frames.find(([,s])=>s.direction?.roundOver)[0]+500],
+ ['shortcut',-90500],['grid-intro',-80500],['lights',-2600],
+ ...['overview','third','second','first','winner','celebration','alert','evidence','verdict'].flatMap(stage=>{
+   const row=frames.find(([,s])=>s.phase==='PODIUM '+stage);return row?[[stage,row[0]+500]]:[];
+ }),...frames.filter(([,s])=>s.phase==='PODIUM third'&&s.cue?.kind==='DSQ').slice(0,1).map(([at])=>['reaward',at+500])
+]:[];
 const raceAt=70000;
 await mkdir(out,{recursive:true});
 async function save(page,name,anchor){
@@ -63,6 +70,11 @@ if(mode==='reference'){
       await page.waitForTimeout(450);
     }
     const raceOffset=m.raceStartMs-m.raceBroadcast.preshowStartMs;
+    for(const [label,at] of presentationStages){
+      const ceremony=at>=m.ceremonyStartMs-m.raceStartMs;
+      await seek(at< -120000?'퀄리파잉':ceremony?'시상식':'본경기',at< -120000?3600000+at:ceremony?at+m.raceStartMs-m.ceremonyStartMs:raceOffset+at);
+      await save(page,label,'.player-screen');
+    }
     for(const [name,segment,at] of [
       ['qualifying','퀄리파잉',3600000+qualifying],['race','본경기',raceOffset+raceAt],
       ['ultimate','본경기',raceOffset+ultimate+500],['final','시상식',m.durationMs-m.ceremonyStartMs],
@@ -101,6 +113,9 @@ if(mode==='reference'){
         await page.goto(origin+'/racing');
         await phase.filter({hasText:expected}).waitFor();
         await page.waitForFunction(()=>Number(document.querySelector('.live-gl')?.dataset.frames)>0);
+      }
+      for(const [label,at] of presentationStages){
+        await live(at,/./);await page.getByTestId('broadcast-presentation').waitFor();await save(page,label,'.live-gl');
       }
       for(const [name,at,expected] of [['qualifying',qualifying,'QUALIFYING R'],['race',raceAt,'본경기'],['ultimate',ultimate+500,'본경기']]){
         await live(at,expected);

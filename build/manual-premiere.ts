@@ -13,7 +13,7 @@ export function manualPremiereDefine() {
   const bytes=readFileSync(path);
   if (createHash('sha256').update(bytes).digest('hex')!==expected) throw Error('Manual pack digest mismatch');
   const pack=JSON.parse(bytes.toString());
-  if (pack.mode!=='manual-premiere-v1'||pack.engine!=='galactic-racing-0.14.0'||
+  if (!['manual-premiere-v1','manual-premiere-v2'].includes(pack.mode)||pack.engine!=='galactic-racing-0.14.0'||
       pack.entries?.length!==8||!Array.isArray(pack.races)||pack.races.length<1||pack.races.length>7)
     throw Error('Unexpected manual pack format');
   // Index the sealed podium cue at build time. Runtime previews only decode their current block.
