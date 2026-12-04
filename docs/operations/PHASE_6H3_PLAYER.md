@@ -29,7 +29,7 @@ PR #29 `43bc96bb5545019f1dadacb105517e3190c3e566` 기준의 관리자 전용 후
 
 ## 용량과 성능
 
-신규 v2 합성 7경기는 4,954,167 B로 6 MiB(6,291,456 B) 상한의 78.7%를 사용했다. 여유는 1,337,289 B다. 경기별 크기는 기록에 따라 달라지므로 실제 편성마다 기존 빌드 상한 검사를 적용한다. 후보에는 limit을 넘었을 때 실제 바이트 수도 오류에 표시한다. 재현은 `node scripts/racing/measure-weekly-pack.mjs`로 가능하다. [1~7경기별 용량 및 digest](phase6h3/week.json)
+신규 v2 합성 7경기는 4,954,167 B로 6 MiB(6,291,456 B) 상한의 78.7%를 사용했다. 여유는 1,337,289 B다. 이 7경기 pack으로 Sites 빌드를 완료했고, 별도 v1 합성 pack의 빌드와 Chromium 방송 회귀도 통과했다. 경기별 크기는 기록에 따라 달라지므로 실제 편성마다 기존 빌드 상한 검사를 적용한다. 후보에는 limit을 넘었을 때 실제 바이트 수도 오류에 표시한다. 재현은 `node scripts/racing/measure-weekly-pack.mjs`로 가능하다. [1~7경기별 용량 및 digest](phase6h3/week.json)
 
 동일 v2 GOLD 구간, 후방 카메라, High, 832×468, DPR 1, 로컬 응답 대기 165ms에서 PR #29 → 후보 → 후보 → PR #29 순으로 각 10초 측정했다. 후보 30.0 / 30.0 FPS, 프레임 간격 p95 35.5 / 49.3ms였고 기준은 29.4 / 30.0 FPS, 49.7 / 34.6ms였다. 모든 실행에서 LIVE 응답은 4개였고 같은 공개 시각 6개에서 본문이 전부 일치했다. 실물 GPU·모바일·Sites 동시 관람 부하는 미측정이다. 재현 변수는 RACING_BENCH_VIEWING=1, RACING_BENCH_SEGMENTS=1, RACING_BENCH_STAGE=gold다. [원자료](phase6h3/gold.json) · [계측기](../../scripts/racing/benchmark-viewer.mjs)
 
