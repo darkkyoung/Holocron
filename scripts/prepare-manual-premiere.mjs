@@ -69,7 +69,7 @@ try {
     races.push({id,start,end,recordHash:hash(JSON.stringify([q,m])),blocks});
   }
   const bytes = JSON.stringify({mode:'manual-premiere-v'+recipe.version,engine:engine.ENGINE_VERSION,entries,races});
-  if (Buffer.byteLength(bytes) > 6 * 1024 * 1024) throw Error('Pack exceeds the manual build budget');
+  if (Buffer.byteLength(bytes) > 6 * 1024 * 1024) throw Error('Pack exceeds the manual build budget: '+Buffer.byteLength(bytes)+' bytes / '+(6*1024*1024)+' bytes');
   await mkdir(dir,{mode:0o700}); // Never overwrite a sealed race or its recipe.
   const save = (name,value) => writeFile(resolve(dir,name),value,{mode:0o600,flag:'wx'});
   await save('recipe.json',JSON.stringify(recipe));

@@ -1,15 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { RacingPerformance, RacingQuality } from './performance';
 
 type Report = ReturnType<RacingPerformance['read']>;
-type Props = { metrics: RacingPerformance; quality: RacingQuality; onQuality: (value:RacingQuality)=>void };
+type Props = { metrics: RacingPerformance; quality: RacingQuality; clock?: ReactNode };
 const value = (n: number | null, unit = '') => n === null ? '미측정' : n + unit;
 const timing = (s: Report['frameMs'] | null) => s?.n
   ? value(s.p50, ' / ') + value(s.p95, ' ms') + ' (' + s.n + '회)' : '미측정';
 
-function Readings({metrics,quality,onQuality}: Props) {
+function Readings({metrics,quality}: Props) {
   const [report,setReport] = useState(()=>metrics.read());
   const [copyMessage,setCopyMessage] = useState('');
   const [manualCopy,setManualCopy] = useState('');
@@ -55,12 +55,6 @@ function Readings({metrics,quality,onQuality}: Props) {
     ['버퍼 지연 / 좌표 표본 간격',value(report.bufferMs,' ms')+' / '+value(report.sampleGapMs,' ms')],
   ];
   return <div>
-    <label>그래픽 품질{' '}
-      <select value={quality} onChange={event=>onQuality(event.target.value as RacingQuality)}>
-        <option value="auto">자동</option><option value="low">Low</option>
-        <option value="medium">Medium</option><option value="high">High</option>
-      </select>
-    </label>
     <p>최근 5초 동안의 중앙값 / p95와 표본 수를 표시합니다. CPU 시간에는 브라우저의 렌더 명령 제출이 포함됩니다.</p>
     <dl style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1.5fr)',gap:'.3rem .75rem',overflowWrap:'anywhere'}}>
       {rows.map(([label,reading])=><div key={label} style={{display:'contents'}}>
@@ -77,7 +71,7 @@ export default function PerformancePanel(props: Props) {
   const [open,setOpen] = useState(false);
   return <details onToggle={event=>setOpen(event.currentTarget.open)}>
     <summary>관리자 성능 진단</summary>
-    {open && <Readings {...props}/>}
+    {open && <>{props.clock}<Readings {...props}/></>}
   </details>;
 }
 export { PerformancePanel };

@@ -13,6 +13,7 @@ export type SegmentResponse = {
   entries: Entry[];
   frames: FrameRow[];
   replayEnd?: number;
+  podiumAt?: number;
 };
 
 export const LIVE_WINDOW_MS = 6000;

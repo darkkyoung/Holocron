@@ -1,7 +1,7 @@
 name: Manual Racing Premiere
 on:
   pull_request:
-    branches: [qa/phase-6b-hosted-readiness, feat/manual-racing-premiere, feat/racing-control-center, qa/phase-6f-broadcast, perf/phase-6g-broadcast, docs/premiere-engineering-case, feat/original-racing-hud]
+    branches: [qa/phase-6b-hosted-readiness, feat/manual-racing-premiere, feat/racing-control-center, qa/phase-6f-broadcast, perf/phase-6g-broadcast, docs/premiere-engineering-case, feat/original-racing-hud, feat/original-broadcast-presentation]
 permissions:
   contents: read
 jobs:
@@ -47,4 +47,5 @@ jobs:
           node scripts/test-racing-phase3c-assets.mjs
           node --import ./scripts/sites-env.mjs scripts/test-core-4d-packaged.mjs
           node --import ./scripts/sites-env.mjs scripts/test-manual-premiere.mjs
+          node scripts/racing/viewing-qa.mjs after "$RUNNER_TEMP/viewing-screens"
           node scripts/test-racing-phase3c-http.mjs --browser

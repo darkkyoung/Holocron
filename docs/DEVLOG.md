@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-04 · Phase 6-H.3 관람 경험
+
+PR #29의 연출 위에 관람 컨트롤, HUD 설정 저장, 종료 후 장면 이동을 구현했다. 7경기 합성 pack과 비교 화면을 기록했다. [관람 절차·비교 화면·검증](operations/PHASE_6H3_PLAYER.md) · [검토 브랜치](https://github.com/darkkyoung/Holocron/tree/feat/premiere-viewing)
+
 ## 2026-12-03 · Phase 6-H.2 단계별 방송 연출
 
 PR #28 HUD에 단계별 방송 표현을 추가했다. 합성 구형 레시피 재빌드가 PR #28과 바이트 단위로 일치했고, 예선·HYPER·DSQ의 공개 경계를 검증했다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [Draft PR #29](https://github.com/darkkyoung/Holocron/pull/29) · [구현 405c73f](https://github.com/darkkyoung/Holocron/commit/405c73fd2eb65d319829acfad6179c366e0fd09f) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/29/checks)

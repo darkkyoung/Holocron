@@ -1,5 +1,9 @@
 # HOLOCRON Product Specification
 
+## 2026-12-04 · Phase 6-H.3 관람 경험
+
+LIVE는 감독·선수·시점·그래픽과 HUD를 조작한다. FINAL에서는 공개 완료된 예선·경기·시상식 장면 이동, Seek·일시정지·배속을 허용한다. 관리자 진단은 플레이어 아래에서 연다. [관람 절차·비교 화면·검증](operations/PHASE_6H3_PLAYER.md) · [검토 브랜치](https://github.com/darkkyoung/Holocron/tree/feat/premiere-viewing)
+
 ## 2026-12-03 · Phase 6-H.2 단계별 방송 연출
 
 관리자 Premiere는 예선 결과, 서킷 투어, 카운트다운, 궁극기와 포디엄을 공통 표시 시계로 재생한다. 라운드 완료 기록과 상세 카메라는 해당 데이터가 담긴 pack에서만 제공한다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [Draft PR #29](https://github.com/darkkyoung/Holocron/pull/29)

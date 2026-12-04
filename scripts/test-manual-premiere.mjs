@@ -51,7 +51,7 @@ await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {
   await checkControl(fixture,race,frameRows);
   assert.equal((await dispatch(origin+'/api/admin/racing')).status,401);
   assert.deepEqual(await json(),{phase:'SCHEDULED'});
-  assert.deepEqual(await json('?segment=live'),{phase:'SCHEDULED'});
+  assert.deepEqual(await json('?segment=live'),{phase:'SCHEDULED',start});
   assert.deepEqual(await json('?segment=replay&from=0',409),{error:'LIVE_ONLY'});
   assert.deepEqual(await json('?archive=1'),{races:[]});
   assert.deepEqual(await json('?offset=0',409),{error:'LIVE_ONLY'});
@@ -78,7 +78,7 @@ await checkAlphaBrowser(null,()=>{},start,end,()=>{}, {
   // This catches early release of podium, DSQ, official results and private source fields.
   function checkSegment(chunk,kind,elapsed) {
     const fields=['kind','race','start','serverMs','offset','from','through','entries','frames'];
-    if(elapsed>=race.end) fields.push('replayEnd');
+    if(elapsed>=race.end) fields.push('replayEnd','podiumAt');
     assert.deepEqual(Object.keys(chunk).sort(),fields.sort(),'segment contains an unreviewed public field');
     assert.equal(chunk.kind,kind);
     assert.equal(chunk.race,race.id);assert.equal(chunk.start,start);
