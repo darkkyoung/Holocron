@@ -1,5 +1,9 @@
 # HOLOCRON Roadmap
 
+## 2026-12-04 · Phase 6-H.4 통합 운영 게시
+
+관리자 통합 플레이어를 v105에 반영했다. 다음 검토는 소유자 PC·모바일 관람 및 독립 합성 v2 연출이다. 신규 pack 교체·공개 Beta는 각각 별도 결정한다. [운영 근거·관람 절차](operations/PHASE_6H4_RELEASE.md) · [후보 PR #30](https://github.com/darkkyoung/Holocron/pull/30) · [후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/47249068668)
+
 ## 2026-12-04 · Phase 6-H.3 관람 경험
 
 v1/v2 호환 플레이어를 격리 검토한다. 합성 주간 pack은 6 MiB 이내였고 실편성은 pack별 크기를 검증한다. 공개 Beta와 운영 반영은 별도 결정이다. [관람 절차·비교 화면·검증](operations/PHASE_6H3_PLAYER.md) · [검토 브랜치](https://github.com/darkkyoung/Holocron/tree/feat/premiere-viewing)

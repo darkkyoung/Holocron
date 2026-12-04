@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-04 · Phase 6-H.4 통합 운영 게시
+
+운영은 Sites v105 / 환경 revision 66이다. PR #30을 기존 12/03 v1 pack과 편성 revision 0으로 게시했다. 신규 v2는 로컬 합성 관람과 별도 운영 승인 대상으로 관리한다. [운영 근거·관람 절차](operations/PHASE_6H4_RELEASE.md) · [후보 PR #30](https://github.com/darkkyoung/Holocron/pull/30) · [후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/47249068668)
+
 ## 2026-12-04 · Phase 6-H.3 관람 경험
 
 운영 기준은 v104 / 환경 revision 66이다. 이 플레이어는 관리자 검토 후 별도 배포 승인이 필요한 후보다. 소유자의 실물 PC·모바일 입력과 가독성 검토가 남았다. [관람 절차·비교 화면·검증](operations/PHASE_6H3_PLAYER.md) · [Draft PR #30](https://github.com/darkkyoung/Holocron/pull/30) · [구현 75ae025](https://github.com/darkkyoung/Holocron/commit/75ae025e6769e1a9d37f15a7e5af88ff0092f2fe) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/30/checks)

@@ -1,5 +1,9 @@
 # HOLOCRON Product Specification
 
+## 2026-12-04 · Phase 6-H.4 통합 운영 게시
+
+운영 관리자 Alpha는 원본 v1의 공개 장면으로 HUD와 FINAL Replay를 제공한다. 라운드별 시도·세부 감독 cue는 v2 전용이다. 일반 화면은 COMING SOON을 표시한다. [운영 근거·관람 절차](operations/PHASE_6H4_RELEASE.md) · [후보 PR #30](https://github.com/darkkyoung/Holocron/pull/30) · [후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/47249068668)
+
 ## 2026-12-04 · Phase 6-H.3 관람 경험
 
 LIVE는 감독·선수·시점·그래픽과 HUD를 조작한다. FINAL에서는 공개 완료된 예선·경기·시상식 장면 이동, Seek·일시정지·배속을 허용한다. 관리자 진단은 플레이어 아래에서 연다. [관람 절차·비교 화면·검증](operations/PHASE_6H3_PLAYER.md) · [검토 브랜치](https://github.com/darkkyoung/Holocron/tree/feat/premiere-viewing)
