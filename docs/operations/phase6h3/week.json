@@ -1,0 +1,16 @@
+{
+  "mode": "manual-premiere-v2",
+  "firstDay": "2090-01-02",
+  "limitBytes": 6291456,
+  "prefixBytes": [
+    691418,
+    1413648,
+    2140174,
+    2831143,
+    3512048,
+    4230950,
+    4954167
+  ],
+  "packBytes": 4954167,
+  "sha256": "622cbaf8f1e54c70110e12bad569c822bddb59669c5a86c9a78ab78200a94ebf"
+}

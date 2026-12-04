@@ -51,7 +51,8 @@ const paths=['lib/racing/phase3a/engine.ts','lib/racing-broadcast/projection.ts'
 if(segmentPair)process.chdir(baseline);
 const domain=await loadTestModules(paths);
 process.chdir(candidate);
-const presentationPair=process.env.RACING_BENCH_PRESENTATION==='1';
+const viewingPair=process.env.RACING_BENCH_VIEWING==='1';
+const presentationPair=viewingPair||process.env.RACING_BENCH_PRESENTATION==='1';
 assert(!presentationPair||segmentPair);
 const additions=presentationPair?await loadTestModules(['lib/racing-manual/presentation.ts']):null;
 const enriched=additions?.modules['lib/racing-manual/presentation.ts'];
@@ -244,14 +245,14 @@ const requestedGpu=process.env.RACING_BENCH_GPU??'software';
 assert(['native','software'].includes(requestedGpu),'RACING_BENCH_GPU must be native or software');
 const gpuArgs=requestedGpu==='software'?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:[];
 const compiled=await Promise.all(roots.map(sources));
-const labels=intermediate?['v103','pr25','segments']:presentationPair?['pr28','presentation']:segmentPair?['pr26','hud']:['before','after'];
+const labels=viewingPair?['pr29','player']:intermediate?['v103','pr25','segments']:presentationPair?['pr28','presentation']:segmentPair?['pr26','hud']:['before','after'];
 async function compareReleasedWindows() {
   const checks=[];
   for(let elapsed=0;elapsed<=duration;elapsed+=2000){
     const now=()=>stamp+offset+elapsed;
     const query=new Request('http://localhost/api/racing/watch?segment=live&race='+raceId);
     const bodies=await Promise.all(compiled.map(async (code,i)=>{
-      const response=await code.gateway(query,code.manualReader((i&&updatedPack)||pack,now));
+      const response=await code.gateway(query,code.manualReader(((viewingPair||i)&&updatedPack)||pack,now));
       assert.equal(response.status,200);
       const raw=await response.text(),window=JSON.parse(raw);
       assert.equal(window.kind,'live');
@@ -284,10 +285,10 @@ function steadyStateModel(results) {
 try{
   const results=[];
   for(const [label,code] of [...arms,...arms.toReversed()]){
-    const result=await run(browser,code,label,label==='presentation'?updatedPack:pack); results.push(result);
+    const result=await run(browser,code,label,viewingPair||label==='presentation'?updatedPack:pack); results.push(result);
     console.error(label,result.fps,'drawn fps,',result.positionChangesPerSecond,'position changes/s');
   }
-  const report={fixedWindowChecks,fixtureDigest:pack.packId,instrumentedBundleSha256:Object.fromEntries(arms.map(([label,code])=>[label,code.bundleSha256])),
+  const report={fixedWindowChecks,fixtureDigest:viewingPair?updatedPack.packId:pack.packId,instrumentedBundleSha256:Object.fromEntries(arms.map(([label,code])=>[label,code.bundleSha256])),
     platform:process.platform+' '+process.arch,cpuModel:cpus()[0]?.model??null,logicalCPUs:availableParallelism(),stage,camera:'chase',width,height,dpr:1,simulatedResponseDelayMs:simulatedRTT,
     browser:browser.version(),headed,node:process.version,rendererRequested:requestedGpu,durationMs:duration,results,
     ...(intermediate?{steadyStateLinearModel:steadyStateModel(results)}:{})};

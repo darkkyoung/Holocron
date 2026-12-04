@@ -22,3 +22,26 @@
 .presentation-card{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);max-width:48%;padding:.45em .9em;border-top:2px solid #ffd75c;background:#09121ceb;color:white;text-align:center;font-size:var(--hud-unit);pointer-events:none}.presentation-card strong,.presentation-card span{display:block}.presentation-card strong{font-size:1.45em}.presentation-card small{color:#ffd75c}.live-stage:has(.broadcast-cue) .presentation-card{bottom:22%}.start-lights{display:flex;justify-content:center;gap:.25em}.start-lights i{width:1em;height:1em;border-radius:50%;background:#423639}.start-lights i[data-lit=true]{background:#ff4039}
 @media(max-width:600px){.presentation-card,.live-stage:has(.broadcast-cue) .presentation-card{position:static;transform:none;max-width:none}}
 .round-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15em .6em;text-align:left;font-variant-numeric:tabular-nums}
+
+.race-watch{max-width:68rem;background:#0a111b;border:1px solid #27354a}
+.race-watch header{padding:.25rem 0;font-size:1.05rem}
+.on-air{background:#a12535;border-radius:4px;padding:.15em .5em;font-weight:750;letter-spacing:.08em;color:white;font-size:.75em}
+.player-frame{position:relative;background:#070c14;border-radius:.65rem;overflow:hidden}.player-frame .live-stage{margin:0}
+.transport{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .9rem;padding:.45rem .65rem;background:#0f1926;transition:opacity .18s}
+.transport .camera-bar,.transport .player-options{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:0}
+.transport label{display:inline-flex;align-items:center;gap:.3em;font-size:.8rem}.transport :is(select,button){background:#1c293b;color:#eef4ff;border:1px solid #3d4c62;border-radius:5px;min-height:36px;padding:.25rem .5rem}.transport button[aria-pressed=true]{border-color:#66ddca}.race-watch :focus-visible{outline:2px solid #ffdc70;outline-offset:2px}
+.transport footer{width:100%;border-top:1px solid #3d4c62;padding-top:.4rem}.transport input[type=range]{flex:1 1 10rem;accent-color:#75dfc9}
+.race-watch[data-idle=true] .transport:not(:focus-within):not(:hover){opacity:0}.rank-switch{display:none}
+.race-watch[data-hud=off] .live-stage :is(.broadcast-tower,.presentation-card,.race-timer,.live-mode,.lap-hud,.qualifying-chip,.broadcast-cue,.racer-profile),.race-watch[data-hud=off] .mode-3D .live-map{display:none}
+.race-watch:fullscreen,.race-watch.expanded-player{background:#05090f}.race-watch:fullscreen .live-gl,.race-watch.expanded-player .live-gl{height:calc(100dvh - 11rem);min-height:180px}
+@media(max-width:700px),(max-height:520px){.rank-switch{display:inline-block}.race-watch[data-ranks=false] .broadcast-tower{display:none}.transport :is(button,select){min-height:44px}.transport{gap:.4rem}.race-watch{padding:.5rem}.transport .player-options{gap:.4rem}}
+@media(prefers-reduced-motion:reduce){.transport{transition:none}}
+@media(min-width:900px) and (min-height:521px){
+ .player-frame>.transport{position:absolute;z-index:3;inset:auto 0 0;background:linear-gradient(transparent,#04080fe8 26%);padding:1.3rem .8rem .55rem}
+ .player-frame:has(.transport:hover) .live-map,.race-watch[data-idle=false] .mode-3D .live-map,.player-frame:focus-within .mode-3D .live-map{bottom:4rem}
+ .player-frame:has(footer) .mode-3D .live-map{bottom:7rem}
+ .player-frame .broadcast-cue,.player-frame .presentation-card{bottom:16%}.player-frame:has(footer) .presentation-card{bottom:25%}
+}
+.replay-library{margin-top:.75rem}.replay-library a{text-decoration:underline;text-underline-offset:.2em}.replay-library li{border-radius:.3rem;margin:.25em 0}
+.standby-screen{min-height:clamp(9rem,36vh,20rem);display:grid;place-content:center;justify-items:center;gap:.5rem;color:#d3e2ee;background:#101a29}.standby-screen span{font-size:2rem;color:#75dfc9}
+@media(orientation:landscape) and (max-height:520px){.race-watch .live-gl,.race-watch:fullscreen .live-gl,.race-watch.expanded-player .live-gl{height:55dvh;min-height:120px;aspect-ratio:auto}.transport{padding:.25rem}.live-stage.mode-3D .live-map{left:auto;right:0;width:12%}.live-stage .broadcast-tower{max-height:calc(100% - 3em)}}

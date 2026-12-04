@@ -42,7 +42,7 @@ export function manualReader(pack:Pack, clock=Date.now, options:ReaderOptions={}
     const elapsed=now-race.start, edge=Math.min(elapsed,ceiling);
     const canReplay=elapsed>=race.end && floor===-HOUR && ceiling===race.end && options.allowReplay!==false;
     if ((seek!==null||kind==='replay')&&!canReplay) return liveOnly();
-    if (edge<floor) return reply({phase:'SCHEDULED'});
+    if (edge<floor) return reply({phase:'SCHEDULED',...(kind==='live'?{start:race.start}:{})});
 
     try {
       if (kind!==null) {
@@ -51,7 +51,7 @@ export function manualReader(pack:Pack, clock=Date.now, options:ReaderOptions={}
         const through=kind==='live' ? edge : Math.min(from+REPLAY_CHUNK_MS,edge);
         const frames=await publishedFrames(race,from,through);
         const segment:SegmentResponse={kind,race:race.id,start:race.start,serverMs:now,offset:elapsed,
-          from,through,entries:pack.entries,frames,...(canReplay?{replayEnd:race.end}:{})};
+          from,through,entries:pack.entries,frames,...(canReplay?{replayEnd:race.end,podiumAt:race.podiumAt}:{})};
         return reply(segment);
       }
       const cursor=seek===null ? edge : Number(seek);

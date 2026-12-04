@@ -81,6 +81,7 @@ export class PremiereClock {
     const end=this.liveWindow?.replayEnd;
     return end!==undefined && (this.replaying || this.cursor>=end) ? end : undefined;
   }
+  get podiumAt(){return this.replayEnd===undefined?undefined:this.liveWindow?.podiumAt;}
   get position() {return this.cursor;}
   official(now:number) {
     const w=this.liveWindow;

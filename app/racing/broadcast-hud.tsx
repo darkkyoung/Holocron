@@ -4,7 +4,7 @@ import type {View} from './watch-screen';
 export default function BroadcastHud({view,selected,onSelect}:{view:View;selected:string;onSelect:(id:string)=>void}){
  const [profile,setProfile]=useState('');
  const entries=new Map(view.entries?.map(e=>[e.slot,e]));
- const rows=[...view.riders].sort((a,b)=>(a.rank??99)-(b.rank??99));
+ const rows=[...(view.riders??[])].sort((a,b)=>(a.rank??99)-(b.rank??99));
  if(!rows.length)return null;
  const round=view.phase.match(/^QUALIFYING R(\d+)$/)?.[1];
  const race=view.phase==='RACE'||view.phase==='FINISH';

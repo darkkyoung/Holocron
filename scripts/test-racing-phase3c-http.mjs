@@ -92,9 +92,9 @@ try{
   const fps=await a.locator('.live-gl').evaluate(async el=>{const t=performance.now(),f=Number(el.dataset.frames);await new Promise(r=>setTimeout(r,2000));return (Number(el.dataset.frames)-f)*1000/(performance.now()-t);});assert(fps>0&&fps<=31);console.log('2s software WebGL FPS, manual view:',fps.toFixed(2));
  }
  const picture=await a.locator('.live-gl canvas').screenshot();await a.screenshot({path:'out/live-3d-'+width+'.png'});
- await a.getByText('화면 일시정지').click();const held=await a.locator('time').innerText();now+=2000;
- await b.waitForFunction(t=>document.querySelector('time').innerText!==t,held);assert.equal(await a.locator('time').innerText(),held);
- await a.getByText('실시간으로 복귀').click();await a.waitForFunction(t=>document.querySelector('time').innerText!==t,held);
+ assert.equal(await a.getByRole('button',{name:/일시정지|실시간으로 복귀/}).count(),0);
+ const before=await a.locator('time').innerText();now+=2000;
+ for(const viewer of [a,b])await viewer.waitForFunction(t=>document.querySelector('time').innerText!==t,before);
  assert(!picture.equals(await a.locator('.live-gl canvas').screenshot()));
  await a.getByLabel('중계 대상').selectOption('');
  await b.locator('.live-gl canvas').evaluate(c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
@@ -106,12 +106,10 @@ try{
  now=start+end+1200;
  const clockText=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
  await a.waitForFunction(t=>document.querySelector('time').textContent===t,clockText(end+1200));
- await a.getByText('화면 일시정지').click();
  final=true;now=start+end+1300;
  await b.reload();await b.getByText('공식 최종 순위').waitFor();
  assert.equal(await b.locator('time').innerText(),clockText(end+1300));
- assert.equal(await a.locator('time').innerText(),clockText(end+1200));
- await a.getByText('실시간으로 복귀').click();
+ await a.waitForFunction(t=>document.querySelector('time').innerText===t,clockText(end+1300));
  await Promise.all([a.getByText('공식 최종 순위').waitFor(),b.getByText('공식 최종 순위').waitFor()]);assert.deepEqual(await a.locator('ol li').allTextContents(),await b.locator('ol li').allTextContents());await a.getByText('본경기 다시보기').click();await a.getByText('본경기',{exact:true}).waitFor();
  await a.getByText('일시정지',{exact:true}).click();const slider=a.getByRole('slider');await slider.fill('18000');await a.waitForFunction(()=>document.querySelector('time').innerText==='0:18');await new Promise(r=>setTimeout(r,650));assert.equal(await a.locator('time').innerText(),'0:18');if(width===390){const fallback=await ctx.newPage();await fallback.addInitScript(()=>{const orig=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){return kind.startsWith('webgl')?null:orig.call(this,kind,...args);};});await fallback.goto(url);await fallback.locator('.mode-2D').waitFor();assert.equal(await fallback.locator('.live-gl canvas').count(),0);await fallback.close();}
  await ctx.close();final=false;

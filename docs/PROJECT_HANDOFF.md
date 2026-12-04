@@ -1,5 +1,9 @@
 # HOLOCRON 프로젝트 인계
 
+## 2026-12-04 · Phase 6-H.3 관람 경험
+
+운영 기준은 v104 / 환경 revision 66이다. 이 플레이어는 관리자 검토 후 별도 배포 승인이 필요한 후보다. 소유자의 실물 PC·모바일 입력과 가독성 검토가 남았다. [관람 절차·비교 화면·검증](operations/PHASE_6H3_PLAYER.md) · [Draft PR #30](https://github.com/darkkyoung/Holocron/pull/30) · [구현 75ae025](https://github.com/darkkyoung/Holocron/commit/75ae025e6769e1a9d37f15a7e5af88ff0092f2fe) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/30/checks)
+
 ## 2026-12-03 · Phase 6-H.2 단계별 방송 연출
 
 현재 운영 v104 / 환경 revision 66. 이 후보의 기존 pack은 공개 필드만으로 재생하며 신규 v2 pack은 완료된 시도와 공개 감독 cue를 포함한다. 다음 관람 검토 대상은 실기기 성능과 연출 가독성이다. [기능·화면·검증](operations/PHASE_6H2_PRESENTATION.md) · [Draft PR #29](https://github.com/darkkyoung/Holocron/pull/29) · [구현 405c73f](https://github.com/darkkyoung/Holocron/commit/405c73fd2eb65d319829acfad6179c366e0fd09f) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/29/checks)

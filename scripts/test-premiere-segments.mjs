@@ -40,6 +40,7 @@ try {
     [1000,shot('RACE B')],[5250,shot('RACE C')],[6999,shot('RACE D')],[7000,shot('RACE E')],
   ]);
   assert.equal(segment.replayEnd, undefined);
+  assert.equal(segment.podiumAt,undefined);
 
   // Earlier independent preview clocks must still filter a warm cache at the exact release edge.
   elapsed = 6998;
@@ -62,6 +63,7 @@ try {
   assert.equal(final.offset, race.end + 100);
   assert.equal(final.through, race.end);
   assert.equal(final.replayEnd, race.end);
+  assert.equal(final.podiumAt,race.podiumAt);
   assert.equal(final.frames.at(-1)[1].phase, 'FINAL');
   const [, chunk] = await read('segment=replay&from=5251');
   assert.equal(chunk.through, 35251);
@@ -75,6 +77,7 @@ try {
   const [, podium] = await read('segment=live', trial);
   assert.deepEqual(podium.frames, [[59000,shot('PODIUM AWARDS')],[60000,shot('FINAL')]]);
   assert.equal(podium.replayEnd, undefined);
+  assert.equal(podium.podiumAt,undefined);
   for (const query of ['offset=0','segment=replay&from=0','archive=1']) {
     assert.equal((await read(query, trial))[0], 409);
   }
