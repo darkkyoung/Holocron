@@ -1,5 +1,9 @@
 # HOLOCRON Development Chronicle
 
+## 2026-12-04 · Phase 6-H.4 통합 운영 게시
+
+PR #28~30의 HUD·단계별 연출·플레이어를 11:37 KST에 한 번 게시했다. 원본의 81개 블록과 패키지 357개 파일을 확인했다. [운영 근거·관람 절차](operations/PHASE_6H4_RELEASE.md) · [후보 PR #30](https://github.com/darkkyoung/Holocron/pull/30) · [후보 CI](https://github.com/darkkyoung/Holocron/actions/runs/47249068668)
+
 ## 2026-12-04 · Phase 6-H.3 관람 경험
 
 PR #29의 연출 위에 관람 컨트롤, HUD 설정 저장, 종료 후 장면 이동을 구현했다. 7경기 합성 pack과 비교 화면을 기록했다. [관람 절차·비교 화면·검증](operations/PHASE_6H3_PLAYER.md) · [Draft PR #30](https://github.com/darkkyoung/Holocron/pull/30) · [구현 75ae025](https://github.com/darkkyoung/Holocron/commit/75ae025e6769e1a9d37f15a7e5af88ff0092f2fe) · [최종 HEAD 검사](https://github.com/darkkyoung/Holocron/pull/30/checks)
